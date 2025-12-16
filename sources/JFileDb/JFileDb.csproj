@@ -26,6 +26,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="DustInTheWind.JFileDb.Tests" />
+		<InternalsVisibleTo Include="DustInTheWind.JFileDb.Tests.Infrastructure" />
 	</ItemGroup>
 
 </Project>
