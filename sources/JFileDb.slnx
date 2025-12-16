@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/SolutionItems/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Project Path="JFileDb.Tests/JFileDb.Tests.csproj" />
+  <Project Path="JFileDb/JFileDb.csproj" />
+</Solution>
