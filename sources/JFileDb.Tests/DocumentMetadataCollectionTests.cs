@@ -1,4 +1,5 @@
 using DustInTheWind.JFileDb.New;
+using FluentAssertions;
 
 namespace DustInTheWind.JFileDb.Tests;
 
@@ -15,7 +16,7 @@ public class DocumentMetadataCollectionTests
         parent.Children.Add(child);
 
         // Assert
-        Assert.Equal(parent, child.Parent);
+        child.Parent.Should().Be(parent);
     }
 
     [Fact]
@@ -32,8 +33,8 @@ public class DocumentMetadataCollectionTests
         parent.Children[0] = child2;
 
         // Assert
-        Assert.Equal(parent, child2.Parent);
-        Assert.Null(child1.Parent); // Old child should have parent cleared
+        child2.Parent.Should().Be(parent);
+        child1.Parent.Should().BeNull();
     }
 
     [Fact]
@@ -49,7 +50,7 @@ public class DocumentMetadataCollectionTests
         parent.Children.Remove(child);
 
         // Assert
-        Assert.Null(child.Parent);
+        child.Parent.Should().BeNull();
     }
 
     [Fact]
@@ -67,8 +68,8 @@ public class DocumentMetadataCollectionTests
         parent.Children.Clear();
 
         // Assert
-        Assert.Null(child1.Parent);
-        Assert.Null(child2.Parent);
+        child1.Parent.Should().BeNull();
+        child2.Parent.Should().BeNull();
     }
 
     [Fact]
@@ -91,10 +92,10 @@ public class DocumentMetadataCollectionTests
         child.Parent = parent;
 
         // Assert
-        Assert.Equal(1, eventCallCount);
-        Assert.NotNull(eventArgs);
-        Assert.Null(eventArgs.OldParent);
-        Assert.Equal(parent, eventArgs.NewParent);
+        eventCallCount.Should().Be(1);
+        eventArgs.Should().NotBeNull();
+        eventArgs.OldParent.Should().BeNull();
+        eventArgs.NewParent.Should().Be(parent);
     }
 
     [Fact]
@@ -120,10 +121,10 @@ public class DocumentMetadataCollectionTests
         child.Parent = newParent;
 
         // Assert
-        Assert.Equal(1, eventCallCount);
-        Assert.NotNull(eventArgs);
-        Assert.Equal(oldParent, eventArgs.OldParent);
-        Assert.Equal(newParent, eventArgs.NewParent);
+        eventCallCount.Should().Be(1);
+        eventArgs.Should().NotBeNull();
+        eventArgs.OldParent.Should().Be(oldParent);
+        eventArgs.NewParent.Should().Be(newParent);
     }
 
     [Fact]
@@ -148,7 +149,7 @@ public class DocumentMetadataCollectionTests
         child.Parent = parent; // Set to same value
 
         // Assert
-        Assert.Equal(0, eventCallCount);
+        eventCallCount.Should().Be(0);
     }
 
     [Fact]
@@ -173,10 +174,10 @@ public class DocumentMetadataCollectionTests
         child.Parent = null;
 
         // Assert
-        Assert.Equal(1, eventCallCount);
-        Assert.NotNull(eventArgs);
-        Assert.Equal(parent, eventArgs.OldParent);
-        Assert.Null(eventArgs.NewParent);
+        eventCallCount.Should().Be(1);
+        eventArgs.Should().NotBeNull();
+        eventArgs.OldParent.Should().Be(parent);
+        eventArgs.NewParent.Should().BeNull();
     }
 
     [Fact]
@@ -193,9 +194,9 @@ public class DocumentMetadataCollectionTests
         child.Parent = parent2;
 
         // Assert
-        Assert.DoesNotContain(child, parent1.Children);
-        Assert.Empty(parent1.Children);
-        Assert.Equal(parent2, child.Parent);
+        parent1.Children.Should().NotContain(child);
+        parent1.Children.Should().BeEmpty();
+        child.Parent.Should().Be(parent2);
     }
 
     [Fact]
@@ -211,9 +212,9 @@ public class DocumentMetadataCollectionTests
         child.Parent = null;
 
         // Assert
-        Assert.DoesNotContain(child, parent.Children);
-        Assert.Empty(parent.Children);
-        Assert.Null(child.Parent);
+        parent.Children.Should().NotContain(child);
+        parent.Children.Should().BeEmpty();
+        child.Parent.Should().BeNull();
     }
 
     [Fact]
@@ -232,11 +233,11 @@ public class DocumentMetadataCollectionTests
         child1.Parent = parent2;
 
         // Assert
-        Assert.DoesNotContain(child1, parent1.Children);
-        Assert.Contains(child2, parent1.Children);
-        Assert.Single(parent1.Children);
-        Assert.Equal(parent2, child1.Parent);
-        Assert.Equal(parent1, child2.Parent);
+        parent1.Children.Should().NotContain(child1);
+        parent1.Children.Should().Contain(child2);
+        parent1.Children.Should().ContainSingle();
+        child1.Parent.Should().Be(parent2);
+        child2.Parent.Should().Be(parent1);
     }
 
     [Fact]
@@ -253,11 +254,11 @@ public class DocumentMetadataCollectionTests
         parent2.Children.Add(child);
 
         // Assert
-        Assert.DoesNotContain(child, parent1.Children);
-        Assert.Contains(child, parent2.Children);
-        Assert.Empty(parent1.Children);
-        Assert.Single(parent2.Children);
-        Assert.Equal(parent2, child.Parent);
+        parent1.Children.Should().NotContain(child);
+        parent2.Children.Should().Contain(child);
+        parent1.Children.Should().BeEmpty();
+        parent2.Children.Should().ContainSingle();
+        child.Parent.Should().Be(parent2);
     }
 
     [Fact]
@@ -277,6 +278,6 @@ public class DocumentMetadataCollectionTests
         child.Parent = new DocumentMetadata { TypeId = "otherParent" };
 
         // Assert - Collection count should remain the same
-        Assert.Equal(originalCount, parent.Children.Count);
+        parent.Children.Count.Should().Be(originalCount);
     }
 }

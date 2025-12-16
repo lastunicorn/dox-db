@@ -1,5 +1,6 @@
 using DustInTheWind.JFileDb.New;
 using DustInTheWind.JFileDb.Tests.Infrastructure;
+using FluentAssertions;
 
 namespace DustInTheWind.JFileDb.Tests.StorageCrawlerTests;
 
@@ -20,21 +21,21 @@ public class AutomaticParentAssignmentTests
         storageCrawler.Open();
 
         // Assert
-        Assert.Single(storageCrawler.Items);
+        storageCrawler.Items.Should().ContainSingle();
         
         DocumentMetadata issuer = storageCrawler.Items[0];
-        Assert.Equal("issuer", issuer.TypeId);
-        Assert.Null(issuer.Parent); // Root document has no parent
+        issuer.TypeId.Should().Be("issuer");
+        issuer.Parent.Should().BeNull();
         
-        Assert.Equal(2, issuer.Children.Count);
+        issuer.Children.Should().HaveCount(2);
         
         DocumentMetadata emission = issuer.Children.FirstOrDefault(x => x.TypeId == "emission");
-        Assert.NotNull(emission);
-        Assert.Equal(issuer, emission.Parent); // Parent set automatically by collection
+        emission.Should().NotBeNull();
+        emission.Parent.Should().Be(issuer);
         
         DocumentMetadata coin = issuer.Children.FirstOrDefault(x => x.TypeId == "coin");
-        Assert.NotNull(coin);
-        Assert.Equal(issuer, coin.Parent); // Parent set automatically by collection
+        coin.Should().NotBeNull();
+        coin.Parent.Should().Be(issuer);
     }
     
     [Fact]
@@ -57,8 +58,8 @@ public class AutomaticParentAssignmentTests
         DocumentMetadata banknote = emission.Children[0];
 
         // Verify the entire parent chain was set automatically
-        Assert.Null(issuer.Parent);
-        Assert.Equal(issuer, emission.Parent);
-        Assert.Equal(emission, banknote.Parent);
+        issuer.Parent.Should().BeNull();
+        emission.Parent.Should().Be(issuer);
+        banknote.Parent.Should().Be(emission);
     }
 }

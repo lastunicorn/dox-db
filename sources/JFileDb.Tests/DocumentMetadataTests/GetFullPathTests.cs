@@ -1,4 +1,5 @@
 using DustInTheWind.JFileDb.New;
+using FluentAssertions;
 
 namespace DustInTheWind.JFileDb.Tests.DocumentMetadataTests;
 
@@ -17,7 +18,7 @@ public class GetFullPathTests
         string result = documentMetadata.GetFullPath();
 
         // Assert
-        Assert.Equal("m-mydocument.json", result);
+        result.Should().Be("m-mydocument.json");
     }
 
     [Fact]
@@ -34,7 +35,7 @@ public class GetFullPathTests
         string result = documentMetadata.GetFullPath();
 
         // Assert
-        Assert.Equal(Path.Combine("folder1", "folder2", "m-mydocument.json"), result);
+        result.Should().Be(Path.Combine("folder1", "folder2", "m-mydocument.json"));
     }
 
     [Fact]
@@ -55,7 +56,7 @@ public class GetFullPathTests
         string result = child.GetFullPath();
 
         // Assert
-        Assert.Equal("c-child.json", result);
+        result.Should().Be("c-child.json");
     }
 
     [Fact]
@@ -77,7 +78,7 @@ public class GetFullPathTests
         string result = child.GetFullPath();
 
         // Assert
-        Assert.Equal(Path.Combine("subfolder", "m-child.json"), result);
+        result.Should().Be(Path.Combine("subfolder", "m-child.json"));
     }
 
     [Fact]
@@ -101,7 +102,7 @@ public class GetFullPathTests
 
         // Assert
         string expected = Path.Combine("parentfolder1", "parentfolder2", "childfolder", "m-child.json");
-        Assert.Equal(expected, result);
+        result.Should().Be(expected);
     }
 
     [Fact]
@@ -131,7 +132,7 @@ public class GetFullPathTests
 
         // Assert
         string expected = Path.Combine("rootdir", "middledir", "leafdir", "m-leaf.json");
-        Assert.Equal(expected, result);
+        result.Should().Be(expected);
     }
 
     [Fact]
@@ -160,7 +161,7 @@ public class GetFullPathTests
 
         // Assert
         string expected = Path.Combine("parentdir", "childdir", "m-child.json");
-        Assert.Equal(expected, result);
+        result.Should().Be(expected);
     }
 
     [Fact]
@@ -177,7 +178,7 @@ public class GetFullPathTests
         string result = documentMetadata.GetFullPath();
 
         // Assert
-        Assert.Equal("m-document.json", result);
+        result.Should().Be("m-document.json");
     }
 
     [Fact]
@@ -193,7 +194,7 @@ public class GetFullPathTests
         string result = documentMetadata.GetFullPath();
 
         // Assert
-        Assert.Equal("m-my-document_type.json", result);
+        result.Should().Be("m-my-document_type.json");
     }
 
     [Fact]
@@ -216,7 +217,7 @@ public class GetFullPathTests
 
         // Assert
         string expected = Path.Combine("dir1", "dir2", "c-child.json");
-        Assert.Equal(expected, result);
+        result.Should().Be(expected);
     }
 
     [Fact]
@@ -240,6 +241,6 @@ public class GetFullPathTests
 
         // Assert
         string expected = Path.Combine("parentdir", "dir1", "dir2", "m-child.json");
-        Assert.Equal(expected, result);
+        result.Should().Be(expected);
     }
 }

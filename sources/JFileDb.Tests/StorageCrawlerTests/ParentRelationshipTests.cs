@@ -1,5 +1,6 @@
 using DustInTheWind.JFileDb.New;
 using DustInTheWind.JFileDb.Tests.Infrastructure;
+using FluentAssertions;
 
 namespace DustInTheWind.JFileDb.Tests.StorageCrawlerTests;
 
@@ -29,9 +30,9 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
-        Assert.Null(result[0].Parent);
-        Assert.Equal("issuer", result[0].TypeId);
+        result.Should().ContainSingle();
+        result[0].Parent.Should().BeNull();
+        result[0].TypeId.Should().Be("issuer");
     }
 
     [Fact]
@@ -47,14 +48,14 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
+        result.Should().ContainSingle();
         DocumentMetadata issuer = result[0];
-        Assert.Null(issuer.Parent);
+        issuer.Parent.Should().BeNull();
         
-        Assert.Single(issuer.Children);
+        issuer.Children.Should().ContainSingle();
         DocumentMetadata emission = issuer.Children[0];
-        Assert.Same(issuer, emission.Parent);
-        Assert.Equal("emission", emission.TypeId);
+        emission.Parent.Should().BeSameAs(issuer);
+        emission.TypeId.Should().Be("emission");
     }
 
     [Fact]
@@ -73,31 +74,31 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
+        result.Should().ContainSingle();
         
         // Level 1: Issuer (root)
         DocumentMetadata issuer = result[0];
-        Assert.Null(issuer.Parent);
-        Assert.Equal("issuer", issuer.TypeId);
-        Assert.Single(issuer.Children);
+        issuer.Parent.Should().BeNull();
+        issuer.TypeId.Should().Be("issuer");
+        issuer.Children.Should().ContainSingle();
 
         // Level 2: Emission
         DocumentMetadata emission = issuer.Children[0];
-        Assert.Same(issuer, emission.Parent);
-        Assert.Equal("emission", emission.TypeId);
-        Assert.Single(emission.Children);
+        emission.Parent.Should().BeSameAs(issuer);
+        emission.TypeId.Should().Be("emission");
+        emission.Children.Should().ContainSingle();
 
         // Level 3: Coin 
         DocumentMetadata coin = emission.Children[0];
-        Assert.Same(emission, coin.Parent);
-        Assert.Equal("coin", coin.TypeId);
-        Assert.Single(coin.Children);
+        coin.Parent.Should().BeSameAs(emission);
+        coin.TypeId.Should().Be("coin");
+        coin.Children.Should().ContainSingle();
 
         // Level 4: Banknote under coin
         DocumentMetadata banknote = coin.Children[0];
-        Assert.Same(coin, banknote.Parent);
-        Assert.Equal("banknote", banknote.TypeId);
-        Assert.Empty(banknote.Children);
+        banknote.Parent.Should().BeSameAs(coin);
+        banknote.TypeId.Should().Be("banknote");
+        banknote.Children.Should().BeEmpty();
     }
 
     [Fact]
@@ -116,28 +117,28 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
+        result.Should().ContainSingle();
         
         // Level 1: Issuer (root)
         DocumentMetadata issuer = result[0];
-        Assert.Null(issuer.Parent);
-        Assert.Equal("issuer", issuer.TypeId);
-        Assert.Single(issuer.Children);
+        issuer.Parent.Should().BeNull();
+        issuer.TypeId.Should().Be("issuer");
+        issuer.Children.Should().ContainSingle();
 
         // Level 2: Emission
         DocumentMetadata emission = issuer.Children[0];
-        Assert.Same(issuer, emission.Parent);
-        Assert.Equal("emission", emission.TypeId);
-        Assert.Equal(2, emission.Children.Count);
+        emission.Parent.Should().BeSameAs(issuer);
+        emission.TypeId.Should().Be("emission");
+        emission.Children.Should().HaveCount(2);
 
         // Level 3: Coin and Banknote (sibling directories)
         DocumentMetadata coin = emission.Children.First(x => x.TypeId == "coin");
         DocumentMetadata banknote = emission.Children.First(x => x.TypeId == "banknote");
         
-        Assert.Same(emission, coin.Parent);
-        Assert.Same(emission, banknote.Parent);
-        Assert.Empty(coin.Children);
-        Assert.Empty(banknote.Children);
+        coin.Parent.Should().BeSameAs(emission);
+        banknote.Parent.Should().BeSameAs(emission);
+        coin.Children.Should().BeEmpty();
+        banknote.Children.Should().BeEmpty();
     }
 
     [Fact]
@@ -153,14 +154,14 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
+        result.Should().ContainSingle();
         DocumentMetadata issuer = result[0];
-        Assert.Null(issuer.Parent);
-        Assert.Single(issuer.Children);
+        issuer.Parent.Should().BeNull();
+        issuer.Children.Should().ContainSingle();
 
         DocumentMetadata emission = issuer.Children[0];
-        Assert.Same(issuer, emission.Parent);
-        Assert.Equal("emission", emission.TypeId);
+        emission.Parent.Should().BeSameAs(issuer);
+        emission.TypeId.Should().Be("emission");
     }
 
     [Fact]
@@ -179,16 +180,16 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
+        result.Should().ContainSingle();
         DocumentMetadata issuer = result[0];
-        Assert.Single(issuer.Children);
+        issuer.Children.Should().ContainSingle();
 
         DocumentMetadata emission = issuer.Children[0];
-        Assert.Equal(2, emission.Children.Count);
+        emission.Children.Should().HaveCount(2);
 
         foreach (DocumentMetadata child in emission.Children)
         {
-            Assert.Same(emission, child.Parent);
+            child.Parent.Should().BeSameAs(emission);
         }
     }
 
@@ -207,14 +208,14 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
+        result.Should().ContainSingle();
         DocumentMetadata issuer = result[0];
         DocumentMetadata emission = issuer.Children[0];
         
-        Assert.Single(emission.Children);
+        emission.Children.Should().ContainSingle();
         DocumentMetadata coin = emission.Children[0];
-        Assert.Same(emission, coin.Parent);
-        Assert.Equal("coin", coin.TypeId);
+        coin.Parent.Should().BeSameAs(emission);
+        coin.TypeId.Should().Be("coin");
     }
 
     [Fact]
@@ -229,9 +230,9 @@ public class ParentRelationshipTests : IDisposable
         List<DocumentMetadata> result = crawler.Items;
 
         // Assert
-        Assert.Single(result);
+        result.Should().ContainSingle();
         DocumentMetadata emission = result[0];
-        Assert.Null(emission.Parent);
-        Assert.Equal("emission", emission.TypeId);
+        emission.Parent.Should().BeNull();
+        emission.TypeId.Should().Be("emission");
     }
 }
