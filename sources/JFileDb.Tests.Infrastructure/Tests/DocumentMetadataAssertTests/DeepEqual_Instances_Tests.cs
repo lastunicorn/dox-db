@@ -1,7 +1,7 @@
 using DustInTheWind.JFileDb.New;
 using Xunit.Sdk;
 
-namespace DustInTheWind.JFileDb.Tests.Helpers.Tests.DocumentMetadataAssertTests;
+namespace DustInTheWind.JFileDb.Tests.Infrastructure.Tests.DocumentMetadataAssertTests;
 
 public class DeepEqual_Instances_Tests
 {

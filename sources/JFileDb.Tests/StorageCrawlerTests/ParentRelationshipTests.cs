@@ -1,5 +1,5 @@
 using DustInTheWind.JFileDb.New;
-using DustInTheWind.JFileDb.Tests.Helpers;
+using DustInTheWind.JFileDb.Tests.Infrastructure;
 
 namespace DustInTheWind.JFileDb.Tests.StorageCrawlerTests;
 

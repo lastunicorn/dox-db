@@ -1,6 +1,6 @@
 using DustInTheWind.JFileDb.New;
 
-namespace DustInTheWind.JFileDb.Tests.Helpers.Tests.DocumentMetadataAssertTests;
+namespace DustInTheWind.JFileDb.Tests.Infrastructure.Tests.DocumentMetadataAssertTests;
 
 /// <summary>
 /// Tests specifically focused on verifying that order of items in collections doesn't matter.

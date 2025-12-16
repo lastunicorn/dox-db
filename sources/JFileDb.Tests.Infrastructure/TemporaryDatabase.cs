@@ -1,9 +1,9 @@
-namespace DustInTheWind.JFileDb.Tests.Helpers;
+namespace DustInTheWind.JFileDb.Tests.Infrastructure;
 
 /// <summary>
 /// Creates a temporary database directory in the user's temp directory for testing purposes.
 /// </summary>
-public class TemporaryDatabase : IDisposable
+public sealed class TemporaryDatabase : IDisposable
 {
     private const string MainDocumentPrefix = "m-";
     private const string ChildDocumentPrefix = "c-";
@@ -21,7 +21,7 @@ public class TemporaryDatabase : IDisposable
     public TemporaryDatabase()
     {
         RootPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
-        Directory.CreateDirectory(RootPath);
+        _ = Directory.CreateDirectory(RootPath);
     }
 
     /// <summary>
@@ -70,7 +70,7 @@ public class TemporaryDatabase : IDisposable
             ? RootPath
             : Path.Combine(RootPath, subdirectoryPath);
 
-        Directory.CreateDirectory(targetDirectory);
+        _ = Directory.CreateDirectory(targetDirectory);
 
         string fullPath = Path.Combine(targetDirectory, fileName);
         File.WriteAllText(fullPath, "{}");
@@ -89,7 +89,7 @@ public class TemporaryDatabase : IDisposable
             throw new ArgumentException("Subdirectory path cannot be null or empty", nameof(subdirectoryPath));
 
         string fullPath = Path.Combine(RootPath, subdirectoryPath);
-        Directory.CreateDirectory(fullPath);
+        _ = Directory.CreateDirectory(fullPath);
         return fullPath;
     }
 
@@ -110,7 +110,7 @@ public class TemporaryDatabase : IDisposable
             ? RootPath
             : Path.Combine(RootPath, subdirectoryPath);
 
-        Directory.CreateDirectory(targetDirectory);
+        _ = Directory.CreateDirectory(targetDirectory);
 
         string fullPath = Path.Combine(targetDirectory, fileName);
         File.WriteAllText(fullPath, content);
@@ -134,7 +134,7 @@ public class TemporaryDatabase : IDisposable
             ? RootPath
             : Path.Combine(RootPath, subdirectoryPath);
 
-        Directory.CreateDirectory(targetDirectory);
+        _ = Directory.CreateDirectory(targetDirectory);
 
         string fullPath = Path.Combine(targetDirectory, fileName);
         File.WriteAllText(fullPath, jsonContent);

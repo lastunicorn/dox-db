@@ -1,12 +1,12 @@
 using DustInTheWind.JFileDb.New;
 using Xunit.Sdk;
 
-namespace DustInTheWind.JFileDb.Tests.Helpers;
+namespace DustInTheWind.JFileDb.Tests.Infrastructure;
 
 /// <summary>
 /// Custom assertions for DocumentMetadata instances providing deep comparison functionality.
 /// </summary>
-internal static class DocumentMetadataAssert
+public static class DocumentMetadataAssert
 {
     /// <summary>
     /// Verifies that two DocumentMetadata instances are deeply equal.
@@ -18,7 +18,7 @@ internal static class DocumentMetadataAssert
     /// <exception cref="XunitException">Thrown when the instances are not deeply equal</exception>
     public static void DeepEqual(DocumentMetadata expected, DocumentMetadata actual)
     {
-        DeepEqual(expected, actual, string.Empty, new HashSet<DocumentMetadata>(), new HashSet<DocumentMetadata>());
+        DeepEqual(expected, actual, string.Empty, [], []);
     }
 
     /// <summary>
@@ -36,7 +36,9 @@ internal static class DocumentMetadataAssert
 
     private static void DeepEqual(DocumentMetadata expected, DocumentMetadata actual, string path, HashSet<DocumentMetadata> visitedExpected, HashSet<DocumentMetadata> visitedActual)
     {
-        string currentPath = string.IsNullOrEmpty(path) ? "Root" : path;
+        string currentPath = string.IsNullOrEmpty(path)
+            ? "Root"
+            : path;
 
         if (expected == null && actual == null)
             return;
@@ -51,8 +53,8 @@ internal static class DocumentMetadataAssert
         if (visitedExpected.Contains(expected) || visitedActual.Contains(actual))
             return; // Skip circular references
 
-        visitedExpected.Add(expected);
-        visitedActual.Add(actual);
+        _ = visitedExpected.Add(expected);
+        _ = visitedActual.Add(actual);
 
         try
         {
@@ -71,8 +73,8 @@ internal static class DocumentMetadataAssert
         }
         finally
         {
-            visitedExpected.Remove(expected);
-            visitedActual.Remove(actual);
+            _ = visitedExpected.Remove(expected);
+            _ = visitedActual.Remove(actual);
         }
     }
 
