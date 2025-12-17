@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/SolutionItems/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Project Path="DoxDb.Tests.Infrastructure/DoxDb.Tests.Infrastructure.csproj" Id="5b04deca-a0ac-4ff0-9a2e-4cd73eb75e81" />
+  <Project Path="DoxDb.Tests/DoxDb.Tests.csproj" />
+  <Project Path="DoxDb/DoxDb.csproj" />
+</Solution>
