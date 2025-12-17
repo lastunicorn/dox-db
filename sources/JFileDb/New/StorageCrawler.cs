@@ -150,7 +150,7 @@ public class StorageCrawler
             yield return documentMetadata;
         }
 
-        // If no main documents were found, attach orphaned child documents to the parent main document
+        // If no main documents were found, yield orphaned child documents to be attached to the parent main document
         if (!mainDocuments.Any() && childDocuments.Any())
         {
             foreach (DocumentFile childDocument in childDocuments)
@@ -161,11 +161,11 @@ public class StorageCrawler
                     Directories = GetDirectoriesRelativeToParent(directoryPath, parentMainDocument),
                     Parent = parentMainDocument
                 };
-                parentMainDocument.Children.Add(childMetadata);
+                yield return childMetadata;
             }
         }
 
-        // If no main documents were found, still search subdirectories but attach any found documents to parent
+        // If no main documents were found, still search subdirectories but yield any found documents
         if (!mainDocuments.Any())
         {
             string[] subDirectories = Directory.GetDirectories(directoryPath);
