@@ -1,5 +1,6 @@
 using DustInTheWind.DoxDb.New;
 using DustInTheWind.DoxDb.Tests.Infrastructure;
+using FluentAssertions;
 
 namespace DustInTheWind.DoxDb.Tests.Infrastructure.Tests.DocumentMetadataAssertTests;
 
@@ -27,7 +28,7 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -47,7 +48,7 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -75,7 +76,7 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -105,7 +106,7 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -135,7 +136,7 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -205,7 +206,7 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -265,7 +266,7 @@ public class DeepEqual_OrderIndependence_Tests
         ];
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -291,7 +292,7 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -313,6 +314,6 @@ public class DeepEqual_OrderIndependence_Tests
         };
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 }

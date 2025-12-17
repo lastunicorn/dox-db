@@ -1,6 +1,6 @@
 using DustInTheWind.DoxDb.New;
 using DustInTheWind.DoxDb.Tests.Infrastructure;
-using Xunit.Sdk;
+using FluentAssertions;
 
 namespace DustInTheWind.DoxDb.Tests.Infrastructure.Tests.DocumentMetadataAssertTests;
 
@@ -21,7 +21,7 @@ public class DeepEqual_Collections_Tests
         ];
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -43,7 +43,7 @@ public class DeepEqual_Collections_Tests
         ];
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -91,7 +91,7 @@ public class DeepEqual_Collections_Tests
         ];
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -108,12 +108,10 @@ public class DeepEqual_Collections_Tests
         ];
 
         // Act & Assert
-        XunitException exception = Assert.Throws<XunitException>(() =>
-        {
-            DocumentMetadataAssert.DeepEqual(expected, actual);
-        });
+        Action act = () => actual.Should().BeDeepEqualTo(expected);
 
-        Assert.Contains("Expected  to have 2 items, but had 1 items", exception.Message);
+        act.Should().Throw<Exception>()
+            .WithMessage("*Expected*to have 2 items, but had 1 items*");
     }
 
     [Fact]
@@ -132,12 +130,10 @@ public class DeepEqual_Collections_Tests
         ];
 
         // Act & Assert
-        XunitException exception = Assert.Throws<XunitException>(() =>
-        {
-            DocumentMetadataAssert.DeepEqual(expected, actual);
-        });
+        Action act = () => actual.Should().BeDeepEqualTo(expected);
 
-        Assert.Contains("Expected  to have 3 items, but had 2 items", exception.Message);
+        act.Should().Throw<Exception>()
+            .WithMessage("*Expected*to have 3 items, but had 2 items*");
     }
 
     [Fact]
@@ -155,12 +151,10 @@ public class DeepEqual_Collections_Tests
         ];
 
         // Act & Assert
-        XunitException exception = Assert.Throws<XunitException>(() =>
-        {
-            DocumentMetadataAssert.DeepEqual(expected, actual);
-        });
+        Action act = () => actual.Should().BeDeepEqualTo(expected);
 
-        Assert.Contains("Expected item at [1] with TypeId 'emission' was not found in the actual collection", exception.Message);
+        act.Should().Throw<Exception>()
+            .WithMessage("*Expected item at*[1]*with TypeId \"emission\"*was not found in the actual collection*");
     }
 
     [Fact]
@@ -208,7 +202,7 @@ public class DeepEqual_Collections_Tests
         ];
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -219,7 +213,7 @@ public class DeepEqual_Collections_Tests
         List<DocumentMetadata> actual = [];
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -230,7 +224,7 @@ public class DeepEqual_Collections_Tests
         List<DocumentMetadata> actual = null;
 
         // Act & Assert
-        DocumentMetadataAssert.DeepEqual(expected, actual);
+        actual.Should().BeDeepEqualTo(expected);
     }
 
     [Fact]
@@ -241,11 +235,9 @@ public class DeepEqual_Collections_Tests
         List<DocumentMetadata> actual = null;
 
         // Act & Assert
-        XunitException exception = Assert.Throws<XunitException>(() =>
-        {
-            DocumentMetadataAssert.DeepEqual(expected, actual);
-        });
+        Action act = () => actual.Should().BeDeepEqualTo(expected);
 
-        Assert.Contains("Expected  to have 1 items, but had 0 items", exception.Message);
+        act.Should().Throw<Exception>()
+            .WithMessage("*Expected*to*non-null*but found <null>*");
     }
 }
