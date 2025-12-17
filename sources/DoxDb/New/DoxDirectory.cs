@@ -79,13 +79,24 @@ public class DoxDirectory
         foreach (DoxFile doxFile in doxFiles)
         {
             if (doxFile.IsDoxData)
+            {
                 DirectoryType = DoxDirectoryType.Document;
+            }
             else if (doxFile.IsDoxDocument)
+            {
+                doxFile.Parent = this;
                 documentFiles.Add(doxFile);
+            }
             else if (DirectoryType == DoxDirectoryType.Document)
+            {
+                doxFile.Parent = this;
                 attachmentFiles.Add(doxFile);
+            }
             else
+            {
+                doxFile.Parent = this;
                 orphanFiles.Add(doxFile);
+            }
         }
 
         IEnumerable<DoxDirectory> doxDirectories = Directory.GetDirectories(path)
@@ -93,6 +104,8 @@ public class DoxDirectory
 
         foreach (DoxDirectory doxDirectory in doxDirectories)
         {
+            doxDirectory.Parent = this;
+            
             if (doxDirectory.DirectoryType == DoxDirectoryType.Document)
                 documentDirectories.Add(doxDirectory);
             else
