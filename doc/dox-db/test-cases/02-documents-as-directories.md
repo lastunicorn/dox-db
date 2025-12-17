@@ -1,5 +1,7 @@
 # IV) Documents as Directories
 
+A directory is considered a document only if it contains the  `dox-data.json` file.
+
 ## One Document Directory in Root
 
 ```
@@ -64,12 +66,3 @@ database/
 
 **Expected Behavior:** Documents can be nested multiple levels deep, forming a hierarchy.
 
-## Document Directory Without dox-data.json
-
-```
-database/
-	customer-john/
-		image.png
-```
-
-**Expected Behavior:** A directory without `dox-data.json` is not a document, it's a label (even if the name suggests it's a document).
