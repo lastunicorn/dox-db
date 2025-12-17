@@ -57,8 +57,4 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 		<ProjectReference Include="..\DoxDb\DoxDb.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <Folder Include="DoxRootDirectoryTests\" />
-	</ItemGroup>
-
 </Project>

@@ -4,11 +4,11 @@ using FluentAssertions;
 
 namespace DustInTheWind.DoxDb.Tests.DoxRootDirectoryTests;
 
-public sealed class Create_NoDatabaseTests : IDisposable
+public sealed class NoDatabaseTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
 
-    public Create_NoDatabaseTests()
+    public NoDatabaseTests()
     {
         temporaryDatabase = new TemporaryDatabase();
     }
