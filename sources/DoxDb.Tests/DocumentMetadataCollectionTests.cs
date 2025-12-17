@@ -9,8 +9,8 @@ public class DocumentMetadataCollectionTests
     public void Add_WhenChildIsAdded_ParentIsSetAutomatically()
     {
         // Arrange
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
+        DocumentMetadata child = new() { TypeId = "child" };
 
         // Act
         parent.Children.Add(child);
@@ -23,9 +23,9 @@ public class DocumentMetadataCollectionTests
     public void Indexer_WhenChildIsSetByIndex_ParentIsSetAutomatically()
     {
         // Arrange
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
-        DocumentMetadata child1 = new DocumentMetadata { TypeId = "child1" };
-        DocumentMetadata child2 = new DocumentMetadata { TypeId = "child2" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
+        DocumentMetadata child1 = new() { TypeId = "child1" };
+        DocumentMetadata child2 = new() { TypeId = "child2" };
 
         parent.Children.Add(child1);
 
@@ -41,8 +41,8 @@ public class DocumentMetadataCollectionTests
     public void Remove_WhenChildIsRemoved_ParentIsCleared()
     {
         // Arrange
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
+        DocumentMetadata child = new() { TypeId = "child" };
 
         parent.Children.Add(child);
 
@@ -57,9 +57,9 @@ public class DocumentMetadataCollectionTests
     public void Clear_WhenCollectionIsCleared_AllParentsAreCleared()
     {
         // Arrange
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
-        DocumentMetadata child1 = new DocumentMetadata { TypeId = "child1" };
-        DocumentMetadata child2 = new DocumentMetadata { TypeId = "child2" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
+        DocumentMetadata child1 = new() { TypeId = "child1" };
+        DocumentMetadata child2 = new() { TypeId = "child2" };
 
         parent.Children.Add(child1);
         parent.Children.Add(child2);
@@ -76,8 +76,8 @@ public class DocumentMetadataCollectionTests
     public void ParentChanged_WhenParentIsSet_EventIsRaised()
     {
         // Arrange
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
+        DocumentMetadata child = new() { TypeId = "child" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
         
         ParentChangedEventArgs eventArgs = null;
         int eventCallCount = 0;
@@ -102,9 +102,9 @@ public class DocumentMetadataCollectionTests
     public void ParentChanged_WhenParentIsChanged_EventIsRaisedWithCorrectValues()
     {
         // Arrange
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
-        DocumentMetadata oldParent = new DocumentMetadata { TypeId = "oldParent" };
-        DocumentMetadata newParent = new DocumentMetadata { TypeId = "newParent" };
+        DocumentMetadata child = new() { TypeId = "child" };
+        DocumentMetadata oldParent = new() { TypeId = "oldParent" };
+        DocumentMetadata newParent = new() { TypeId = "newParent" };
         
         child.Parent = oldParent;
         
@@ -131,8 +131,8 @@ public class DocumentMetadataCollectionTests
     public void ParentChanged_WhenParentIsSetToSameValue_EventIsNotRaised()
     {
         // Arrange
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
+        DocumentMetadata child = new() { TypeId = "child" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
         
         child.Parent = parent;
         
@@ -156,8 +156,8 @@ public class DocumentMetadataCollectionTests
     public void ParentChanged_WhenParentIsClearedToNull_EventIsRaised()
     {
         // Arrange
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
+        DocumentMetadata child = new() { TypeId = "child" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
         
         child.Parent = parent;
         
@@ -184,9 +184,9 @@ public class DocumentMetadataCollectionTests
     public void AutoRemoval_WhenChildParentIsChangedToDifferentParent_ChildIsRemovedFromCollection()
     {
         // Arrange
-        DocumentMetadata parent1 = new DocumentMetadata { TypeId = "parent1" };
-        DocumentMetadata parent2 = new DocumentMetadata { TypeId = "parent2" };
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
+        DocumentMetadata parent1 = new() { TypeId = "parent1" };
+        DocumentMetadata parent2 = new() { TypeId = "parent2" };
+        DocumentMetadata child = new() { TypeId = "child" };
 
         parent1.Children.Add(child);
 
@@ -203,8 +203,8 @@ public class DocumentMetadataCollectionTests
     public void AutoRemoval_WhenChildParentIsSetToNull_ChildIsRemovedFromCollection()
     {
         // Arrange
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
+        DocumentMetadata child = new() { TypeId = "child" };
 
         parent.Children.Add(child);
 
@@ -221,10 +221,10 @@ public class DocumentMetadataCollectionTests
     public void AutoRemoval_WhenMultipleChildrenAndOneParentChanges_OnlyThatChildIsRemoved()
     {
         // Arrange
-        DocumentMetadata parent1 = new DocumentMetadata { TypeId = "parent1" };
-        DocumentMetadata parent2 = new DocumentMetadata { TypeId = "parent2" };
-        DocumentMetadata child1 = new DocumentMetadata { TypeId = "child1" };
-        DocumentMetadata child2 = new DocumentMetadata { TypeId = "child2" };
+        DocumentMetadata parent1 = new() { TypeId = "parent1" };
+        DocumentMetadata parent2 = new() { TypeId = "parent2" };
+        DocumentMetadata child1 = new() { TypeId = "child1" };
+        DocumentMetadata child2 = new() { TypeId = "child2" };
 
         parent1.Children.Add(child1);
         parent1.Children.Add(child2);
@@ -244,9 +244,9 @@ public class DocumentMetadataCollectionTests
     public void AutoRemoval_WhenChildIsMovedToAnotherCollection_BothCollectionsAreUpdatedCorrectly()
     {
         // Arrange
-        DocumentMetadata parent1 = new DocumentMetadata { TypeId = "parent1" };
-        DocumentMetadata parent2 = new DocumentMetadata { TypeId = "parent2" };
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
+        DocumentMetadata parent1 = new() { TypeId = "parent1" };
+        DocumentMetadata parent2 = new() { TypeId = "parent2" };
+        DocumentMetadata child = new() { TypeId = "child" };
 
         parent1.Children.Add(child);
 
@@ -265,8 +265,8 @@ public class DocumentMetadataCollectionTests
     public void EventSubscription_WhenChildIsRemovedExplicitly_EventHandlerIsUnsubscribed()
     {
         // Arrange
-        DocumentMetadata parent = new DocumentMetadata { TypeId = "parent" };
-        DocumentMetadata child = new DocumentMetadata { TypeId = "child" };
+        DocumentMetadata parent = new() { TypeId = "parent" };
+        DocumentMetadata child = new() { TypeId = "child" };
 
         parent.Children.Add(child);
 
@@ -275,7 +275,7 @@ public class DocumentMetadataCollectionTests
         
         // Act - Change parent after removal - should not affect the collection
         int originalCount = parent.Children.Count;
-        child.Parent = new DocumentMetadata { TypeId = "otherParent" };
+        child.Parent = new() { TypeId = "otherParent" };
 
         // Assert - Collection count should remain the same
         parent.Children.Count.Should().Be(originalCount);

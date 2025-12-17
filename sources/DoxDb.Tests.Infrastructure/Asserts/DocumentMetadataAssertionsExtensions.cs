@@ -3,7 +3,7 @@ using FluentAssertions;
 using FluentAssertions.Execution;
 using FluentAssertions.Primitives;
 
-namespace DustInTheWind.DoxDb.Tests.Infrastructure;
+namespace DustInTheWind.DoxDb.Tests.Infrastructure.Asserts;
 
 /// <summary>
 /// Extension methods to enable FluentAssertions syntax for DocumentMetadata deep equality assertions.

@@ -1,3 +1,5 @@
+using Newtonsoft.Json;
+
 namespace DustInTheWind.DoxDb.Tests.Infrastructure;
 
 /// <summary>
@@ -5,10 +7,6 @@ namespace DustInTheWind.DoxDb.Tests.Infrastructure;
 /// </summary>
 public sealed class TemporaryDatabase : IDisposable
 {
-    private const string MainDocumentPrefix = "m-";
-    private const string ChildDocumentPrefix = "c-";
-    private const string Extension = ".json";
-
     /// <summary>
     /// Gets the full path of the temporary database directory.
     /// </summary>
@@ -20,61 +18,11 @@ public sealed class TemporaryDatabase : IDisposable
     /// </summary>
     public TemporaryDatabase()
     {
-        RootPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+        string tempDirectoryPath = Path.GetTempPath();
+        string tempFileName = Guid.NewGuid().ToString();
+
+        RootPath = Path.Combine(tempDirectoryPath, tempFileName);
         _ = Directory.CreateDirectory(RootPath);
-    }
-
-    /// <summary>
-    /// Creates a main document file (m-prefix) in the root directory or specified subdirectory
-    /// </summary>
-    /// <param name="typeId">The type identifier for the document</param>
-    /// <param name="subdirectoryPath">Optional subdirectory path relative to root</param>
-    /// <returns>Full path to the created file</returns>
-    /// <exception cref="ArgumentException">Thrown when <paramref name="typeId"/> is null or empty.</exception>
-    public string CreateMainDocument(string typeId, string subdirectoryPath = null)
-    {
-        if (string.IsNullOrEmpty(typeId))
-            throw new ArgumentException("TypeId cannot be null or empty", nameof(typeId));
-
-        return CreateDocumentFile(MainDocumentPrefix + typeId + Extension, subdirectoryPath);
-    }
-
-    /// <summary>
-    /// Creates a child document file (c-prefix) in the root directory or specified subdirectory
-    /// </summary>
-    /// <param name="typeId">The type identifier for the document</param>
-    /// <param name="subdirectoryPath">Optional subdirectory path relative to root</param>
-    /// <returns>Full path to the created file</returns>
-    /// <exception cref="ArgumentException">Thrown when <paramref name="typeId"/> is null or empty.</exception>
-    public string CreateChildDocument(string typeId, string subdirectoryPath = null)
-    {
-        if (string.IsNullOrEmpty(typeId))
-            throw new ArgumentException("TypeId cannot be null or empty", nameof(typeId));
-
-        return CreateDocumentFile(ChildDocumentPrefix + typeId + Extension, subdirectoryPath);
-    }
-
-    /// <summary>
-    /// Creates a document file with custom filename
-    /// </summary>
-    /// <param name="fileName">The filename including extension</param>
-    /// <param name="subdirectoryPath">Optional subdirectory path relative to root</param>
-    /// <returns>Full path to the created file</returns>
-    /// <exception cref="ArgumentException">Thrown when <paramref name="fileName"/> is null or empty.</exception>
-    public string CreateDocumentFile(string fileName, string subdirectoryPath = null)
-    {
-        if (string.IsNullOrEmpty(fileName))
-            throw new ArgumentException("FileName cannot be null or empty", nameof(fileName));
-
-        string targetDirectory = string.IsNullOrEmpty(subdirectoryPath)
-            ? RootPath
-            : Path.Combine(RootPath, subdirectoryPath);
-
-        _ = Directory.CreateDirectory(targetDirectory);
-
-        string fullPath = Path.Combine(targetDirectory, fileName);
-        File.WriteAllText(fullPath, "{}");
-        return fullPath;
     }
 
     /// <summary>
@@ -93,15 +41,22 @@ public sealed class TemporaryDatabase : IDisposable
         return fullPath;
     }
 
-    /// <summary>
-    /// Creates a non-JSON file for testing purposes
-    /// </summary>
-    /// <param name="fileName">The filename including extension</param>
-    /// <param name="content">Optional file content</param>
-    /// <param name="subdirectoryPath">Optional subdirectory path relative to root</param>
-    /// <returns>Full path to the created file</returns>
-    /// <exception cref="ArgumentException">Thrown when <paramref name="fileName"/> is null or empty.</exception>
-    public string CreateNonJsonFile(string fileName, string content = "test content", string subdirectoryPath = null)
+    public string CreateDocumentFile(string documentType, string documentName, string content = "{}", string subdirectoryPath = null)
+    {
+        string fileName = "dox-" + documentType + "-" + documentName + ".json";
+        return CreateTextFile(fileName, content, subdirectoryPath);
+    }
+
+    public string CreateJsonFile(string fileName, object content = null, string subdirectoryPath = null)
+    {
+        string json = content == null
+            ? "{}"
+            : JsonConvert.SerializeObject(content);
+
+        return CreateTextFile(fileName, json, subdirectoryPath);
+    }
+
+    public string CreateTextFile(string fileName, string subdirectoryPath = null, string content = null)
     {
         if (string.IsNullOrEmpty(fileName))
             throw new ArgumentException("FileName cannot be null or empty", nameof(fileName));
@@ -114,30 +69,6 @@ public sealed class TemporaryDatabase : IDisposable
 
         string fullPath = Path.Combine(targetDirectory, fileName);
         File.WriteAllText(fullPath, content);
-        return fullPath;
-    }
-
-    /// <summary>
-    /// Creates a JSON file with custom content
-    /// </summary>
-    /// <param name="fileName">The filename including extension</param>
-    /// <param name="jsonContent">The JSON content to write</param>
-    /// <param name="subdirectoryPath">Optional subdirectory path relative to root</param>
-    /// <returns>Full path to the created file</returns>
-    /// <exception cref="ArgumentException">Thrown when <paramref name="fileName"/> is null or empty.</exception>
-    public string CreateJsonFile(string fileName, string jsonContent, string subdirectoryPath = null)
-    {
-        if (string.IsNullOrEmpty(fileName))
-            throw new ArgumentException("FileName cannot be null or empty", nameof(fileName));
-
-        string targetDirectory = string.IsNullOrEmpty(subdirectoryPath)
-            ? RootPath
-            : Path.Combine(RootPath, subdirectoryPath);
-
-        _ = Directory.CreateDirectory(targetDirectory);
-
-        string fullPath = Path.Combine(targetDirectory, fileName);
-        File.WriteAllText(fullPath, jsonContent);
         return fullPath;
     }
 

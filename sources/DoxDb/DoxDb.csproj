@@ -25,6 +25,24 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="ChangeEntry.cs" />
+	  <Compile Remove="ChangeTracker.cs" />
+	  <Compile Remove="DbContext.cs" />
+	  <Compile Remove="EntityEntry.cs" />
+	  <Compile Remove="EntityPersisterFactory.cs" />
+	  <Compile Remove="EntityState.cs" />
+	  <Compile Remove="IEntity.cs" />
+	  <Compile Remove="IEntityPersister.cs" />
+	  <Compile Remove="New\DocumentFile2.cs" />
+	  <Compile Remove="New\DocumentMetadata.cs" />
+	  <Compile Remove="New\DocumentMetadataCollection.cs" />
+	  <Compile Remove="New\ParentChangedEventArgs.cs" />
+	  <Compile Remove="New\StorageCrawler.cs" />
+	  <Compile Remove="ObservableEntityCollection.cs" />
+	  <Compile Remove="SnapshotChangeTracker.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<InternalsVisibleTo Include="DustInTheWind.DoxDb.Tests" />
 		<InternalsVisibleTo Include="DustInTheWind.DoxDb.Tests.Infrastructure" />
 	</ItemGroup>

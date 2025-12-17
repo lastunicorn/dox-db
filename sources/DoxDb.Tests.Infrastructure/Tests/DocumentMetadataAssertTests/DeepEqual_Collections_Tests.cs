@@ -1,5 +1,6 @@
 using DustInTheWind.DoxDb.New;
 using DustInTheWind.DoxDb.Tests.Infrastructure;
+using DustInTheWind.DoxDb.Tests.Infrastructure.Asserts;
 using FluentAssertions;
 
 namespace DustInTheWind.DoxDb.Tests.Infrastructure.Tests.DocumentMetadataAssertTests;
@@ -54,7 +55,6 @@ public class DeepEqual_Collections_Tests
             new DocumentMetadata 
             { 
                 TypeId = "issuer",
-                Directories = ["romania", "series1"],
                 Children = [
                     new DocumentMetadata { TypeId = "coin" },
                     new DocumentMetadata { TypeId = "banknote" }
@@ -63,7 +63,6 @@ public class DeepEqual_Collections_Tests
             new DocumentMetadata 
             { 
                 TypeId = "emission",
-                Directories = ["vintage", "modern"],
                 Children = [
                     new DocumentMetadata { TypeId = "collectible" }
                 ]
@@ -74,7 +73,6 @@ public class DeepEqual_Collections_Tests
             new DocumentMetadata 
             { 
                 TypeId = "emission",
-                Directories = ["modern", "vintage"], // Different order in directories
                 Children = [
                     new DocumentMetadata { TypeId = "collectible" }
                 ]
@@ -82,9 +80,8 @@ public class DeepEqual_Collections_Tests
             new DocumentMetadata 
             { 
                 TypeId = "issuer",
-                Directories = ["series1", "romania"], // Different order in directories
                 Children = [
-                    new DocumentMetadata { TypeId = "banknote" }, // Different order in children
+                    new DocumentMetadata { TypeId = "banknote" },
                     new DocumentMetadata { TypeId = "coin" }
                 ]
             }
@@ -169,7 +166,6 @@ public class DeepEqual_Collections_Tests
                     new DocumentMetadata 
                     { 
                         TypeId = "child1",
-                        Directories = ["dir1", "dir2"],
                         Children = [
                             new DocumentMetadata { TypeId = "grandchild1" },
                             new DocumentMetadata { TypeId = "grandchild2" }
@@ -182,18 +178,17 @@ public class DeepEqual_Collections_Tests
         ];
 
         List<DocumentMetadata> actual = [
-            new DocumentMetadata { TypeId = "parent2" }, // Different order at root level
+            new DocumentMetadata { TypeId = "parent2" },
             new DocumentMetadata 
             { 
                 TypeId = "parent1",
                 Children = [
-                    new DocumentMetadata { TypeId = "child2" }, // Different order in children
+                    new DocumentMetadata { TypeId = "child2" },
                     new DocumentMetadata 
                     { 
                         TypeId = "child1",
-                        Directories = ["dir2", "dir1"], // Different order in directories
                         Children = [
-                            new DocumentMetadata { TypeId = "grandchild2" }, // Different order in grandchildren
+                            new DocumentMetadata { TypeId = "grandchild2" },
                             new DocumentMetadata { TypeId = "grandchild1" }
                         ]
                     }

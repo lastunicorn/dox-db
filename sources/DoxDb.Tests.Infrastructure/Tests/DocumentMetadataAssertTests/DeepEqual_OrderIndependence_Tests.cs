@@ -1,5 +1,5 @@
 using DustInTheWind.DoxDb.New;
-using DustInTheWind.DoxDb.Tests.Infrastructure;
+using DustInTheWind.DoxDb.Tests.Infrastructure.Asserts;
 using FluentAssertions;
 
 namespace DustInTheWind.DoxDb.Tests.Infrastructure.Tests.DocumentMetadataAssertTests;
@@ -7,50 +7,10 @@ namespace DustInTheWind.DoxDb.Tests.Infrastructure.Tests.DocumentMetadataAssertT
 /// <summary>
 /// Tests specifically focused on verifying that order of items in collections doesn't matter.
 /// These tests ensure that the DeepEqual method performs order-independent comparisons
-/// for both Directories and Children collections.
+/// for Children collections.
 /// </summary>
 public class DeepEqual_OrderIndependence_Tests
 {
-    [Fact]
-    public void DeepEqual_DirectoriesInReverseOrder_DoesNotThrow()
-    {
-        // Arrange
-        DocumentMetadata expected = new()
-        {
-            TypeId = "issuer",
-            Directories = ["first", "second", "third", "fourth"]
-        };
-
-        DocumentMetadata actual = new()
-        {
-            TypeId = "issuer",
-            Directories = ["fourth", "third", "second", "first"]
-        };
-
-        // Act & Assert
-        actual.Should().BeDeepEqualTo(expected);
-    }
-
-    [Fact]
-    public void DeepEqual_DirectoriesInRandomOrder_DoesNotThrow()
-    {
-        // Arrange
-        DocumentMetadata expected = new()
-        {
-            TypeId = "issuer",
-            Directories = ["alpha", "beta", "gamma", "delta", "epsilon"]
-        };
-
-        DocumentMetadata actual = new()
-        {
-            TypeId = "issuer",
-            Directories = ["gamma", "alpha", "epsilon", "beta", "delta"]
-        };
-
-        // Act & Assert
-        actual.Should().BeDeepEqualTo(expected);
-    }
-
     [Fact]
     public void DeepEqual_ChildrenInReverseOrder_DoesNotThrow()
     {
@@ -110,13 +70,12 @@ public class DeepEqual_OrderIndependence_Tests
     }
 
     [Fact]
-    public void DeepEqual_BothDirectoriesAndChildrenInDifferentOrder_DoesNotThrow()
+    public void DeepEqual_ChildrenInDifferentOrder_DoesNotThrow()
     {
         // Arrange
         DocumentMetadata expected = new()
         {
             TypeId = "issuer",
-            Directories = ["dir1", "dir2", "dir3"],
             Children = [
                 new DocumentMetadata { TypeId = "child1" },
                 new DocumentMetadata { TypeId = "child2" },
@@ -127,7 +86,6 @@ public class DeepEqual_OrderIndependence_Tests
         DocumentMetadata actual = new()
         {
             TypeId = "issuer",
-            Directories = ["dir3", "dir1", "dir2"],
             Children = [
                 new DocumentMetadata { TypeId = "child2" },
                 new DocumentMetadata { TypeId = "child3" },
@@ -146,29 +104,24 @@ public class DeepEqual_OrderIndependence_Tests
         DocumentMetadata expected = new()
         {
             TypeId = "root",
-            Directories = ["root-dir1", "root-dir2"],
             Children = [
                 new DocumentMetadata
                 {
                     TypeId = "level1-a",
-                    Directories = ["l1a-dir1", "l1a-dir2"],
                     Children = [
                         new DocumentMetadata 
                         { 
-                            TypeId = "level2-a1",
-                            Directories = ["l2a1-dir1", "l2a1-dir2"]
+                            TypeId = "level2-a1"
                         },
                         new DocumentMetadata 
                         { 
-                            TypeId = "level2-a2",
-                            Directories = ["l2a2-dir1", "l2a2-dir2"]
+                            TypeId = "level2-a2"
                         }
                     ]
                 },
                 new DocumentMetadata
                 {
                     TypeId = "level1-b",
-                    Directories = ["l1b-dir1", "l1b-dir2"],
                     Children = []
                 }
             ]
@@ -177,28 +130,23 @@ public class DeepEqual_OrderIndependence_Tests
         DocumentMetadata actual = new()
         {
             TypeId = "root",
-            Directories = ["root-dir2", "root-dir1"], // Different order
             Children = [
                 new DocumentMetadata
                 {
-                    TypeId = "level1-b", // Different order
-                    Directories = ["l1b-dir2", "l1b-dir1"], // Different order
+                    TypeId = "level1-b",
                     Children = []
                 },
                 new DocumentMetadata
                 {
                     TypeId = "level1-a",
-                    Directories = ["l1a-dir2", "l1a-dir1"], // Different order
                     Children = [
                         new DocumentMetadata 
                         { 
-                            TypeId = "level2-a2", // Different order
-                            Directories = ["l2a2-dir2", "l2a2-dir1"] // Different order
+                            TypeId = "level2-a2"
                         },
                         new DocumentMetadata 
                         { 
-                            TypeId = "level2-a1",
-                            Directories = ["l2a1-dir2", "l2a1-dir1"] // Different order
+                            TypeId = "level2-a1"
                         }
                     ]
                 }
@@ -217,7 +165,6 @@ public class DeepEqual_OrderIndependence_Tests
             new DocumentMetadata
             {
                 TypeId = "first-doc",
-                Directories = ["first-dir1", "first-dir2", "first-dir3"],
                 Children = [
                     new DocumentMetadata { TypeId = "first-child1" },
                     new DocumentMetadata { TypeId = "first-child2" }
@@ -226,7 +173,6 @@ public class DeepEqual_OrderIndependence_Tests
             new DocumentMetadata
             {
                 TypeId = "second-doc",
-                Directories = ["second-dir1", "second-dir2"],
                 Children = [
                     new DocumentMetadata { TypeId = "second-child1" }
                 ]
@@ -234,7 +180,6 @@ public class DeepEqual_OrderIndependence_Tests
             new DocumentMetadata
             {
                 TypeId = "third-doc",
-                Directories = ["third-dir1"],
                 Children = []
             }
         ];
@@ -242,23 +187,20 @@ public class DeepEqual_OrderIndependence_Tests
         List<DocumentMetadata> actual = [
             new DocumentMetadata
             {
-                TypeId = "third-doc", // Different position
-                Directories = ["third-dir1"],
+                TypeId = "third-doc",
                 Children = []
             },
             new DocumentMetadata
             {
-                TypeId = "first-doc", // Different position
-                Directories = ["first-dir3", "first-dir1", "first-dir2"], // Different order
+                TypeId = "first-doc",
                 Children = [
-                    new DocumentMetadata { TypeId = "first-child2" }, // Different order
+                    new DocumentMetadata { TypeId = "first-child2" },
                     new DocumentMetadata { TypeId = "first-child1" }
                 ]
             },
             new DocumentMetadata
             {
-                TypeId = "second-doc", // Different position
-                Directories = ["second-dir2", "second-dir1"], // Different order
+                TypeId = "second-doc",
                 Children = [
                     new DocumentMetadata { TypeId = "second-child1" }
                 ]
@@ -272,11 +214,10 @@ public class DeepEqual_OrderIndependence_Tests
     [Fact]
     public void DeepEqual_SingleItemCollections_DoesNotThrow()
     {
-        // Arrange - Even with single items, order should not matter
+        // Arrange
         DocumentMetadata expected = new()
         {
             TypeId = "issuer",
-            Directories = ["single-directory"],
             Children = [
                 new DocumentMetadata { TypeId = "single-child" }
             ]
@@ -285,7 +226,6 @@ public class DeepEqual_OrderIndependence_Tests
         DocumentMetadata actual = new()
         {
             TypeId = "issuer",
-            Directories = ["single-directory"],
             Children = [
                 new DocumentMetadata { TypeId = "single-child" }
             ]
@@ -302,14 +242,12 @@ public class DeepEqual_OrderIndependence_Tests
         DocumentMetadata expected = new()
         {
             TypeId = "issuer",
-            Directories = [],
             Children = []
         };
 
         DocumentMetadata actual = new()
         {
             TypeId = "issuer",
-            Directories = [],
             Children = []
         };
 

@@ -3,7 +3,7 @@ using FluentAssertions;
 using FluentAssertions.Collections;
 using FluentAssertions.Execution;
 
-namespace DustInTheWind.DoxDb.Tests.Infrastructure;
+namespace DustInTheWind.DoxDb.Tests.Infrastructure.Asserts;
 
 /// <summary>
 /// FluentAssertions assertion helper for collections of DocumentMetadata instances.

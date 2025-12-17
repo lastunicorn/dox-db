@@ -28,6 +28,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Asserts\**" />
+	  <Compile Remove="Tests\**" />
+	  <EmbeddedResource Remove="Asserts\**" />
+	  <EmbeddedResource Remove="Tests\**" />
+	  <None Remove="Asserts\**" />
+	  <None Remove="Tests\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="coverlet.collector" Version="6.0.0" />
 		<PackageReference Include="FluentAssertions" Version="8.8.0" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />

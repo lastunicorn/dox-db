@@ -3,7 +3,7 @@ using FluentAssertions;
 using FluentAssertions.Execution;
 using FluentAssertions.Primitives;
 
-namespace DustInTheWind.DoxDb.Tests.Infrastructure;
+namespace DustInTheWind.DoxDb.Tests.Infrastructure.Asserts;
 
 /// <summary>
 /// FluentAssertions assertions for DocumentMetadata instances providing deep comparison functionality.
@@ -19,7 +19,7 @@ public class DocumentMetadataAssertions : ReferenceTypeAssertions<DocumentMetada
 
     /// <summary>
     /// Asserts that the current DocumentMetadata is deeply equal to the expected DocumentMetadata.
-    /// Compares TypeId, Directories collection, and Children collection recursively.
+    /// Compares TypeId and Children collection recursively.
     /// Order of items in collections is not considered.
     /// </summary>
     /// <param name="expected">The expected DocumentMetadata instance</param>
@@ -92,9 +92,6 @@ public class DocumentMetadataAssertions : ReferenceTypeAssertions<DocumentMetada
                 AssertionChain.GetOrCreate()
                     .FailWith("Expected TypeId at {0} to be {1}, but was {2}.", currentPath, expected.TypeId, actual.TypeId);
             }
-
-            // Compare Directories (order-independent)
-            DeepEqualOrderIndependent(expected.Directories, actual.Directories, $"{currentPath}.Directories");
 
             // Compare Parent references (but only TypeId to avoid infinite recursion)
             CompareParentReferences(expected.Parent, actual.Parent, $"{currentPath}.Parent");
@@ -189,45 +186,6 @@ public class DocumentMetadataAssertions : ReferenceTypeAssertions<DocumentMetada
                 AssertionChain.GetOrCreate()
                     .FailWith("Expected item at {0}[{1}] with TypeId {2} was not found in the actual collection.", path, i, expectedItem?.TypeId);
             }
-        }
-    }
-
-    private static void DeepEqualOrderIndependent(IEnumerable<string> expected, IEnumerable<string> actual, string path)
-    {
-        List<string> expectedList = expected?.ToList() ?? [];
-        List<string> actualList = actual?.ToList() ?? [];
-
-        if (expectedList.Count != actualList.Count)
-        {
-            AssertionChain.GetOrCreate()
-                .FailWith("Expected {0} to have {1} items, but had {2} items.", path, expectedList.Count, actualList.Count);
-            return;
-        }
-
-        // Use HashSet for efficient order-independent comparison
-        HashSet<string> expectedSet = new(expectedList);
-        HashSet<string> actualSet = new(actualList);
-
-        // Check for items in expected but not in actual
-        HashSet<string> missingInActual = new(expectedSet);
-        missingInActual.ExceptWith(actualSet);
-
-        if (missingInActual.Count > 0)
-        {
-            string missing = string.Join(", ", missingInActual.Select(x => $"'{x}'"));
-            AssertionChain.GetOrCreate()
-                .FailWith("Expected {0} to contain items: {1}, but they were not found.", path, missing);
-        }
-
-        // Check for items in actual but not in expected
-        HashSet<string> extraInActual = new(actualSet);
-        extraInActual.ExceptWith(expectedSet);
-
-        if (extraInActual.Count > 0)
-        {
-            string extra = string.Join(", ", extraInActual.Select(x => $"'{x}'"));
-            AssertionChain.GetOrCreate()
-                .FailWith("Found unexpected items in {0}: {1}.", path, extra);
         }
     }
 }
