@@ -40,6 +40,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
     {
         // Assert
         doxRootDirectory.LabelDirectories.Should().ContainSingle();
+
         doxRootDirectory.DocumentDirectories.Should().BeEmpty();
         doxRootDirectory.DocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
@@ -51,6 +52,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
     {
         // Assert
         DoxDirectory archiveLabel = doxRootDirectory.LabelDirectories[0];
+
         archiveLabel.Should().NotBeNull();
         archiveLabel.DirectoryType.Should().Be(DoxDirectoryType.Label);
         archiveLabel.Parent.Should().BeNull();
@@ -61,6 +63,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
     {
         // Assert
         DoxDirectory archiveLabel = doxRootDirectory.LabelDirectories[0];
+
         archiveLabel.DocumentFiles.Should().ContainSingle();
         archiveLabel.DocumentDirectories.Should().ContainSingle();
         archiveLabel.LabelDirectories.Should().ContainSingle();

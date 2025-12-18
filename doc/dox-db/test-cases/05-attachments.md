@@ -27,7 +27,7 @@ database/
 
 **Expected Behavior:** A document can have multiple attached files.
 
-## Attachments with Various Extensions
+## Multiple Attachments with Various Extensions
 
 ```
 database/
@@ -43,7 +43,7 @@ All files except `dox-data.json` are attachments.
 
 **Expected Behavior:** Attachments can have any file extension.
 
-## Attachment with Child Document
+## Document with Attachment and Child Document
 
 ```
 database/
@@ -58,7 +58,7 @@ database/
 
 **Expected Behavior:** A document can have both attachments and child documents.
 
-## Multiple Attachments with Multiple Child Documents
+## Document with Multiple Attachments and Multiple Child Documents
 
 ```
 database/

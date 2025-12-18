@@ -107,7 +107,6 @@ All three directories are labels organizing different types of documents.
 database/
 	customer-jane/
 		dox-data.json
-		image.png
 		orders/
 			order-12/
 				dox-data.json
