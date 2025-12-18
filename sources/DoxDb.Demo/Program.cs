@@ -5,7 +5,7 @@ namespace DoxDb.Demo;
 
 internal class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         DemoDatabase database = new("C:\\Projects.pet\\dox-db - local\\db-example");
 
@@ -14,6 +14,7 @@ internal class Program
         foreach (Customer customer in customers)
         {
             Console.WriteLine("customer: " + customer);
+            customer.Age += 1;
         }
 
         IEnumerable<Order> orders = database.GetAll<Order>();
@@ -22,5 +23,7 @@ internal class Program
         {
             Console.WriteLine("order: " + order);
         }
+
+        await database.CommitChangesAsync();
     }
 }

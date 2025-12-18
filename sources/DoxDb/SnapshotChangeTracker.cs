@@ -7,9 +7,9 @@ namespace DustInTheWind.DoxDb;
 /// </summary>
 /// <typeparam name="TEntity">The entity type that implements IEntity</typeparam>
 public class SnapshotChangeTracker<TEntity>
-    where TEntity : class, IEntity
+    where TEntity : class
 {
-    private readonly Dictionary<string, EntityEntry<TEntity>> entries = [];
+    private readonly Dictionary<object, EntityEntry<TEntity>> entries = [];
 
     /// <summary>
     /// Gets whether there are any tracked changes.
@@ -31,27 +31,21 @@ public class SnapshotChangeTracker<TEntity>
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        if (string.IsNullOrEmpty(entity.Id))
-            throw new ArgumentException("Entity must have an Id", nameof(entity));
-
-        entries[entity.Id] = new EntityEntry<TEntity>(entity, EntityState.Added);
+        entries[entity] = new EntityEntry<TEntity>(entity, null, EntityState.Added);
     }
 
     /// <summary>
     /// Starts tracking an entity for changes. Takes an initial snapshot.
     /// </summary>
     /// <param name="entity">The entity to track for changes.</param>
-    public void TrackEntity(TEntity entity)
+    public void TrackEntity(TEntity entity, DoxDocument doxDocument)
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        if (string.IsNullOrEmpty(entity.Id))
-            throw new ArgumentException("Entity must have an Id", nameof(entity));
-
-        if (entries.ContainsKey(entity.Id))
+        if (entries.ContainsKey(entity))
             return;
 
-        entries[entity.Id] = new EntityEntry<TEntity>(entity, EntityState.Unchanged);
+        entries[entity] = new EntityEntry<TEntity>(entity, doxDocument, EntityState.Unchanged);
     }
 
     /// <summary>
@@ -61,24 +55,13 @@ public class SnapshotChangeTracker<TEntity>
     public void TrackRemove(TEntity entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
-        TrackRemove(entity.Id);
-    }
 
-    /// <summary>
-    /// Marks an entity as deleted by its ID.
-    /// </summary>
-    /// <param name="entityId">The ID of the entity to mark as deleted.</param>
-    public void TrackRemove(string entityId)
-    {
-        if (string.IsNullOrEmpty(entityId))
-            throw new ArgumentException("Entity Id cannot be null or empty", nameof(entityId));
-
-        if (entries.TryGetValue(entityId, out EntityEntry<TEntity> existingEntry))
+        if (entries.TryGetValue(entity, out EntityEntry<TEntity> existingEntry))
         {
             switch (existingEntry.State)
             {
                 case EntityState.Added:
-                    entries.Remove(entityId);
+                    entries.Remove(entity);
                     return;
 
                 case EntityState.Modified:
@@ -95,7 +78,7 @@ public class SnapshotChangeTracker<TEntity>
         }
         else
         {
-            throw new InvalidOperationException($"Cannot delete untracked entity with ID: {entityId}");
+            throw new InvalidOperationException($"Cannot delete untracked entity: {entity.GetType().FullName}");
         }
     }
 
@@ -122,9 +105,9 @@ public class SnapshotChangeTracker<TEntity>
             .Select(x => new ChangeEntry<TEntity>
             {
                 Entity = x.Entity,
+                DoxDocument = x.DoxDocument,
                 State = x.State
-            })
-            .ToList();
+            });
     }
 
     /// <summary>
@@ -146,7 +129,7 @@ public class SnapshotChangeTracker<TEntity>
     public EntityEntry<TEntity> GetEntry(TEntity entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
-        return GetEntry(entity.Id);
+        return GetEntry(entity);
     }
 
     /// <summary>
@@ -155,9 +138,9 @@ public class SnapshotChangeTracker<TEntity>
     /// </summary>
     public void AcceptChanges()
     {
-        List<string> entriesToRemove = [];
+        List<object> entriesToRemove = [];
 
-        foreach (KeyValuePair<string, EntityEntry<TEntity>> kvp in entries)
+        foreach (KeyValuePair<object, EntityEntry<TEntity>> kvp in entries)
         {
             EntityEntry<TEntity> entry = kvp.Value;
 
@@ -178,8 +161,8 @@ public class SnapshotChangeTracker<TEntity>
             }
         }
 
-        foreach (string id in entriesToRemove)
-            entries.Remove(id);
+        foreach (object o in entriesToRemove)
+            entries.Remove(o);
     }
 
     /// <summary>
@@ -202,21 +185,11 @@ public class SnapshotChangeTracker<TEntity>
     /// <summary>
     /// Stops tracking a specific entity.
     /// </summary>
-    /// <param name="entityId">The ID of the entity to stop tracking.</param>
-    /// <returns>True if the entity was being tracked and is now removed, false otherwise.</returns>
-    public bool StopTracking(string entityId)
-    {
-        return entries.Remove(entityId);
-    }
-
-    /// <summary>
-    /// Stops tracking a specific entity.
-    /// </summary>
     /// <param name="entity">The entity to stop tracking.</param>
     /// <returns>True if the entity was being tracked and is now removed, false otherwise.</returns>
     public bool StopTracking(TEntity entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
-        return StopTracking(entity.Id);
+        return entries.Remove(entity);
     }
 }

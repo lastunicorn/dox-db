@@ -11,6 +11,8 @@ public class ChangeEntry<T>
     /// </summary>
     public T Entity { get; set; }
 
+    public DoxDocument DoxDocument { get; set; }
+
     /// <summary>
     /// Gets or sets the state of the entity (Added, Modified, Deleted, etc.).
     /// </summary>

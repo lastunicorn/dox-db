@@ -1,18 +1,43 @@
 ﻿using System.Text.Json;
 using DoxDb.Demo.Domain;
 using DustInTheWind.DoxDb;
+using DustInTheWind.DoxDb.DoxFileSystem;
 
 namespace DoxDb.Demo.DataAccess;
 
 public class OrderPersister : IEntityPersister<Order>
 {
+    private readonly JsonSerializerOptions jsonSerializerOptions = new()
+    {
+        WriteIndented = true
+    };
+
     public Order ReadEntity(DoxDocument doxDocument)
     {
-        using Stream stream = doxDocument.OpenDataStream();
+        using Stream stream = doxDocument.OpenDataStream(StreamAccessMode.Read);
 
-        Order order = JsonSerializer.Deserialize<Order>(stream);
-        order.Id = doxDocument.Name;
+        JOrder order = JsonSerializer.Deserialize<JOrder>(stream);
 
-        return order;
+        return new Order
+        {
+            Id = doxDocument.Name,
+            Date = order.Date,
+            Product = order.Product,
+            Price = order.Price
+        };
+    }
+
+    public void WriteEntity(DoxDocument doxDocument, Order entity)
+    {
+        using Stream stream = doxDocument.OpenDataStream(StreamAccessMode.Write);
+
+        JOrder order = new()
+        {
+            Date = entity.Date,
+            Product = entity.Product,
+            Price = entity.Price
+        };
+
+        JsonSerializer.Serialize(stream, entity, jsonSerializerOptions);
     }
 }

@@ -8,7 +8,7 @@ namespace DustInTheWind.DoxDb;
 /// </summary>
 /// <typeparam name="T">The type of entities in the collection.</typeparam>
 public class ObservableEntityCollection<T> : ICollection<T>
-    where T : class, IEntity
+    where T : class
 {
     private readonly List<T> items = [];
     private readonly SnapshotChangeTracker<T> changeTracker;
@@ -22,25 +22,25 @@ public class ObservableEntityCollection<T> : ICollection<T>
         changeTracker = new SnapshotChangeTracker<T>();
     }
 
-    /// <summary>
-    /// Initializes the collection with a set of entities from the data source.
-    /// These entities are tracked as unchanged initially.
-    /// </summary>
-    /// <param name="initialItems">The entities loaded from the data source.</param>
-    public void InitializeWith(IEnumerable<T> initialItems)
-    {
-        items.Clear();
-        changeTracker.Clear();
+    ///// <summary>
+    ///// Initializes the collection with a set of entities from the data source.
+    ///// These entities are tracked as unchanged initially.
+    ///// </summary>
+    ///// <param name="initialItems">The entities loaded from the data source.</param>
+    //public void InitializeWith(IEnumerable<T> initialItems)
+    //{
+    //    items.Clear();
+    //    changeTracker.Clear();
 
-        if (initialItems != null)
-        {
-            foreach (T item in initialItems)
-            {
-                items.Add(item);
-                changeTracker.TrackEntity(item);
-            }
-        }
-    }
+    //    if (initialItems != null)
+    //    {
+    //        foreach (T item in initialItems)
+    //        {
+    //            items.Add(item);
+    //            changeTracker.TrackEntity(item);
+    //        }
+    //    }
+    //}
 
     public void Add(T item)
     {
@@ -48,7 +48,7 @@ public class ObservableEntityCollection<T> : ICollection<T>
 
         items.Add(item);
 
-        EntityEntry<T> existingEntry = changeTracker.GetEntry(item.Id);
+        EntityEntry<T> existingEntry = changeTracker.GetEntry(item);
 
         if (existingEntry?.State == EntityState.Deleted)
             existingEntry.State = EntityState.Unchanged;
@@ -62,29 +62,18 @@ public class ObservableEntityCollection<T> : ICollection<T>
     public bool Remove(T item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        return RemoveById(item.Id);
-    }
-
-    public bool RemoveById(string id)
-    {
-        if (string.IsNullOrEmpty(id))
-            return false;
-
-        T item = items.FirstOrDefault(x => x.Id == id);
-        if (item == null)
-            return false;
 
         bool isRemoved = items.Remove(item);
 
         if (isRemoved)
         {
-            EntityEntry<T> entry = changeTracker.GetEntry(id);
+            EntityEntry<T> entry = changeTracker.GetEntry(item);
             if (entry != null)
             {
                 if (entry.State == EntityState.Added)
-                    changeTracker.StopTracking(id);
+                    changeTracker.StopTracking(item);
                 else
-                    changeTracker.TrackRemove(id);
+                    changeTracker.TrackRemove(item);
             }
         }
 
@@ -98,12 +87,12 @@ public class ObservableEntityCollection<T> : ICollection<T>
 
         foreach (T item in trackedEntities)
         {
-            EntityEntry<T> entry = changeTracker.GetEntry(item.Id);
+            EntityEntry<T> entry = changeTracker.GetEntry(item);
 
             if (entry?.State == EntityState.Added)
-                changeTracker.StopTracking(item.Id);
+                changeTracker.StopTracking(item);
             else if (entry != null)
-                changeTracker.TrackRemove(item.Id);
+                changeTracker.TrackRemove(item);
         }
 
         items.Clear();
@@ -180,18 +169,5 @@ public class ObservableEntityCollection<T> : ICollection<T>
     public EntityEntry<T> GetEntry(T entity)
     {
         return changeTracker.GetEntry(entity);
-    }
-
-    /// <summary>
-    /// Legacy method for backward compatibility.
-    /// In snapshot-based tracking, this is equivalent to calling DetectChanges() first.
-    /// </summary>
-    /// <param name="entity">The entity to track for updates.</param>
-    public void TrackUpdate(T entity)
-    {
-        if (changeTracker.GetEntry(entity) == null)
-            changeTracker.TrackEntity(entity);
-
-        changeTracker.DetectChanges();
     }
 }

@@ -6,7 +6,7 @@ namespace DustInTheWind.DoxDb;
 /// Represents the state and change tracking information for an entity.
 /// </summary>
 /// <typeparam name="T">The entity type that implements IEntity</typeparam>
-public class EntityEntry<T> where T : class, IEntity
+public class EntityEntry<T> where T : class
 {
     private readonly Dictionary<string, object> originalValues = [];
     private readonly Dictionary<string, PropertyInfo> propertyInfoCache = [];
@@ -15,11 +15,14 @@ public class EntityEntry<T> where T : class, IEntity
 
     public EntityState State { get; set; }
 
+    public DoxDocument DoxDocument { get; }
+
     public IReadOnlyDictionary<string, object> OriginalValues => originalValues;
 
-    public EntityEntry(T entity, EntityState state = EntityState.Unchanged)
+    public EntityEntry(T entity, DoxDocument doxDocument, EntityState state = EntityState.Unchanged)
     {
         Entity = entity ?? throw new ArgumentNullException(nameof(entity));
+        DoxDocument = doxDocument ?? throw new ArgumentNullException(nameof(doxDocument));
         State = state;
 
         PropertyInfo[] properties = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance)

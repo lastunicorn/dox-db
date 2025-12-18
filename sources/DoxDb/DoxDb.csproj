@@ -7,19 +7,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Remove="ChangeEntry.cs" />
-		<Compile Remove="ChangeTracker.cs" />
-		<Compile Remove="DbContext.cs" />
-		<Compile Remove="EntityEntry.cs" />
-		<Compile Remove="EntityPersisterFactory.cs" />
-		<Compile Remove="EntityState.cs" />
-		<Compile Remove="IEntity.cs" />
-		<Compile Remove="DoxFileSystem\DocumentFile2.cs" />
-		<Compile Remove="DoxFileSystem\DocumentMetadata.cs" />
 		<Compile Remove="DoxFileSystem\DocumentMetadataCollection.cs" />
-		<Compile Remove="DoxFileSystem\ParentChangedEventArgs.cs" />
-		<Compile Remove="ObservableEntityCollection.cs" />
-		<Compile Remove="SnapshotChangeTracker.cs" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -6,9 +6,9 @@ namespace DustInTheWind.DoxDb;
 /// </summary>
 /// <typeparam name="TEntity">The entity type that implements IEntity</typeparam>
 public class ChangeTracker<TEntity>
-    where TEntity : class, IEntity
+    where TEntity : class
 {
-    private readonly Dictionary<string, ChangeEntry<TEntity>> changes = [];
+    private readonly Dictionary<object, ChangeEntry<TEntity>> changes = [];
 
     /// <summary>
     /// Gets whether there are any tracked changes.
@@ -23,10 +23,7 @@ public class ChangeTracker<TEntity>
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        if (string.IsNullOrEmpty(entity.Id))
-            throw new ArgumentException("Entity must have an Id", nameof(entity));
-
-        changes[entity.Id] = new ChangeEntry<TEntity>
+        changes[entity] = new ChangeEntry<TEntity>
         {
             Entity = entity,
             State = EntityState.Added
@@ -41,15 +38,12 @@ public class ChangeTracker<TEntity>
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        if (string.IsNullOrEmpty(entity.Id))
-            throw new ArgumentException("Entity must have an Id", nameof(entity));
-
-        bool changeItemExists = changes.ContainsKey(entity.Id);
+        bool changeItemExists = changes.ContainsKey(entity);
 
         if (changeItemExists)
             return;
 
-        changes[entity.Id] = new ChangeEntry<TEntity>
+        changes[entity] = new ChangeEntry<TEntity>
         {
             Entity = entity,
             State = EntityState.Modified
@@ -63,30 +57,19 @@ public class ChangeTracker<TEntity>
     public void TrackRemove(TEntity entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
-        TrackRemove(entity.Id);
-    }
 
-    /// <summary>
-    /// Tracks an entity as removed by its ID.
-    /// </summary>
-    /// <param name="entityId">The ID of the entity to track as removed.</param>
-    public void TrackRemove(string entityId)
-    {
-        if (string.IsNullOrEmpty(entityId))
-            throw new ArgumentException("Entity Id cannot be null or empty", nameof(entityId));
-
-        bool changeItemExists = changes.TryGetValue(entityId, out ChangeEntry<TEntity> existingEntry);
+        bool changeItemExists = changes.TryGetValue(entity, out ChangeEntry<TEntity> existingEntry);
 
         if (changeItemExists)
         {
             switch (existingEntry.State)
             {
                 case EntityState.Added:
-                    changes.Remove(entityId);
+                    changes.Remove(entity);
                     return;
 
                 case EntityState.Modified:
-                    changes[entityId] = new ChangeEntry<TEntity>
+                    changes[entity] = new ChangeEntry<TEntity>
                     {
                         Entity = existingEntry?.Entity,
                         State = EntityState.Deleted
@@ -101,7 +84,7 @@ public class ChangeTracker<TEntity>
             }
         }
 
-        changes[entityId] = new ChangeEntry<TEntity>
+        changes[entity] = new ChangeEntry<TEntity>
         {
             Entity = existingEntry?.Entity,
             State = EntityState.Deleted

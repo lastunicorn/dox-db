@@ -53,13 +53,13 @@ public class DoxDocument
         Children = new DoxDocumentCollection(this);
     }
 
-    public Stream OpenDataStream()
+    public Stream OpenDataStream(StreamAccessMode streamAccessMode)
     {
         if (underlyingFile != null)
-            return underlyingFile.OpenDataStream();
+            return underlyingFile.OpenDataStream(streamAccessMode);
 
         if (underlyingDirectory != null)
-            return underlyingDirectory.OpenDataStream();
+            return underlyingDirectory.OpenDataStream(streamAccessMode);
 
         throw new InvalidOperationException("Document has no associated file or directory.");
     }
