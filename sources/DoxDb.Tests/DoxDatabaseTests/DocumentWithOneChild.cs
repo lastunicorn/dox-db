@@ -22,7 +22,7 @@ public sealed class DocumentWithOneChild : IDisposable
         doxDatabase = new DoxDatabase(temporaryDatabase.RootPath);
 
         // Act
-        doxDatabase.Open();
+        doxDatabase.Load();
     }
 
     public void Dispose()

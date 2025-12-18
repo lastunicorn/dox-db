@@ -8,7 +8,6 @@ internal class Program
     static void Main(string[] args)
     {
         DemoDatabase database = new("C:\\Projects.pet\\dox-db - local\\db-example");
-        database.Open();
 
         IEnumerable<Customer> customers = database.GetAll<Customer>();
 

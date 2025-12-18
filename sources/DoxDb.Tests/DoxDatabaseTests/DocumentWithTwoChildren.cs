@@ -25,7 +25,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
         doxDatabase = new DoxDatabase(temporaryDatabase.RootPath);
 
         // Act
-        doxDatabase.Open();
+        doxDatabase.Load();
     }
 
     public void Dispose()

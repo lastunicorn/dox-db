@@ -19,7 +19,7 @@ public sealed class OneDocumentInRoot : IDisposable
         doxDatabase = new DoxDatabase(temporaryDatabase.RootPath);
 
         // Act
-        doxDatabase.Open();
+        doxDatabase.Load();
     }
 
     public void Dispose()

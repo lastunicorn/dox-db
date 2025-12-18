@@ -3,17 +3,31 @@
 public class DoxDatabase
 {
     private readonly string rootPath;
+    private bool isLoaded;
 
-    protected PersisterCollection Persisters { get; } = new();
+    protected PersisterPool Persisters { get; }
 
     public List<DoxDocument> Documents { get; } = [];
 
     public DoxDatabase(string rootPath)
     {
         this.rootPath = rootPath ?? throw new ArgumentNullException(nameof(rootPath));
+
+        IPersisterFactory persisterFactory = new DefaultPersisterFactory();
+        Persisters = new PersisterPool(persisterFactory);
     }
 
-    public void Open()
+    public DoxDatabase(DoxDatabaseOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        rootPath = options.RootPath ?? throw new ArgumentNullException(nameof(options.RootPath));
+
+        IPersisterFactory persisterFactory = options.PersisterFactory ?? new DefaultPersisterFactory();
+        Persisters = new PersisterPool(persisterFactory);
+    }
+
+    public void Load()
     {
         StorageCrawler storageCrawler = new(rootPath);
         storageCrawler.Run();
@@ -23,46 +37,17 @@ public class DoxDatabase
 
     public IEnumerable<T> GetAll<T>()
     {
-        foreach (DoxDocument doxDocument in Documents)
-        {
-            IEnumerable<T> childEntities = ToEntities<T>(doxDocument);
+        if (!isLoaded)
+            Load();
 
-            foreach (T childEntity in childEntities)
-                yield return childEntity;
-        }
+        return Documents
+            .Where(x => x.IsOfType<T>())
+            .Select(ToEntity<T>);
     }
 
-    private IEnumerable<T> ToEntities<T>(DoxDocument doxDocument)
+    private T ToEntity<T>(DoxDocument doxDocument)
     {
-        if (doxDocument.IsOfType<T>())
-        {
-            IEntityPersister<T> persister = InstantiatePersister<T>();
-
-            T entity = persister.ReadEntity(doxDocument);
-            yield return entity;
-        }
-
-        foreach (DoxDocument childDocument in doxDocument.Children)
-        {
-            IEnumerable<T> childEntities = ToEntities<T>(childDocument);
-
-            foreach (T childEntity in childEntities)
-                yield return childEntity;
-        }
-    }
-
-    private IEntityPersister<T> InstantiatePersister<T>()
-    {
-        Type persisterType = Persisters.GetPersisterFor(typeof(T));
-
-        if (persisterType == null)
-            persisterType = typeof(JsonPersister<T>);
-
-        IEntityPersister<T> persister = Activator.CreateInstance(persisterType) as IEntityPersister<T>;
-
-        if (persister == null)
-            throw new EntityPersisterCreateException(typeof(T));
-
-        return persister;
+        IEntityPersister<T> persister = Persisters.GetPersisterInstance<T>();
+        return persister.ReadEntity(doxDocument);
     }
 }
