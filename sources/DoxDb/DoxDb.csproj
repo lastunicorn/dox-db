@@ -33,11 +33,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 	  <Compile Remove="EntityState.cs" />
 	  <Compile Remove="IEntity.cs" />
 	  <Compile Remove="IEntityPersister.cs" />
-	  <Compile Remove="New\DocumentFile2.cs" />
-	  <Compile Remove="New\DocumentMetadata.cs" />
-	  <Compile Remove="New\DocumentMetadataCollection.cs" />
-	  <Compile Remove="New\ParentChangedEventArgs.cs" />
-	  <Compile Remove="New\StorageCrawler.cs" />
+	  <Compile Remove="DoxFileSystem\DocumentFile2.cs" />
+	  <Compile Remove="DoxFileSystem\DocumentMetadata.cs" />
+	  <Compile Remove="DoxFileSystem\DocumentMetadataCollection.cs" />
+	  <Compile Remove="DoxFileSystem\ParentChangedEventArgs.cs" />
+	  <Compile Remove="DoxFileSystem\StorageCrawler.cs" />
 	  <Compile Remove="ObservableEntityCollection.cs" />
 	  <Compile Remove="SnapshotChangeTracker.cs" />
 	</ItemGroup>
