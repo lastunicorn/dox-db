@@ -37,6 +37,7 @@ public sealed class DeeplyNestedDocumentsTests : IDisposable
     public void Create_DeeplyNestedDocuments_RecognizesCorrectCountsAtRoot()
     {
         doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+
         doxRootDirectory.DocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();

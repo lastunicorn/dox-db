@@ -1,6 +1,6 @@
 # Test Cases - Label Directories
 
-## Single Label with One Document
+## Single Label Contains One Document
 
 ```
 database/
@@ -13,7 +13,7 @@ database/
 
 **Expected Behavior:** A label directory (no `dox-data.json`) can contain document directories.
 
-## Single Label with Multiple Documents
+## Single Label Contains Multiple Documents
 
 ```
 database/
@@ -26,7 +26,19 @@ database/
 
 **Expected Behavior:** A label can contain multiple documents.
 
-## Single Label with Document Files
+## Single Label Contains One Document File
+
+```
+database/
+	customers/
+		dox-customer-john.json
+```
+
+`customers` is a label directory containing one document file.
+
+**Expected Behavior:** Labels contains the document file.
+
+## Single Label Contains Multiple Document Files
 
 ```
 database/
@@ -39,7 +51,7 @@ database/
 
 **Expected Behavior:** Labels can contain document files (not just document directories).
 
-## Nested Labels with Document
+## Nested Labels Contains One Document
 
 ```
 database/
@@ -53,7 +65,7 @@ database/
 
 **Expected Behavior:** Labels can be nested, creating a hierarchical categorization system.
 
-## Label with Mixed Content
+## Label Contains Mixed Content
 
 ```
 database/
