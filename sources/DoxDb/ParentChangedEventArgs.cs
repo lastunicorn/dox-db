@@ -1,4 +1,4 @@
-namespace DustInTheWind.DoxDb.New;
+namespace DustInTheWind.DoxDb;
 
 /// <summary>
 /// Provides data for the ParentChanged event.
@@ -8,19 +8,19 @@ public class ParentChangedEventArgs : EventArgs
     /// <summary>
     /// Gets the previous parent document metadata.
     /// </summary>
-    public DocumentMetadata OldParent { get; }
+    public DoxDocument OldParent { get; }
 
     /// <summary>
     /// Gets the new parent document metadata.
     /// </summary>
-    public DocumentMetadata NewParent { get; }
+    public DoxDocument NewParent { get; }
 
     /// <summary>
     /// Initializes a new instance of the ParentChangedEventArgs class.
     /// </summary>
     /// <param name="oldParent">The previous parent document metadata.</param>
     /// <param name="newParent">The new parent document metadata.</param>
-    public ParentChangedEventArgs(DocumentMetadata oldParent, DocumentMetadata newParent)
+    public ParentChangedEventArgs(DoxDocument oldParent, DoxDocument newParent)
     {
         OldParent = oldParent;
         NewParent = newParent;

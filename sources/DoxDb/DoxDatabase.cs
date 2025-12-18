@@ -4,7 +4,7 @@ public class DoxDatabase
 {
     private readonly string rootPath;
 
-    private readonly Dictionary<Type, Type> persisters = [];
+    protected PersisterCollection Persisters { get; } = new();
 
     public List<DoxDocument> Documents { get; } = [];
 
@@ -13,30 +13,11 @@ public class DoxDatabase
         this.rootPath = rootPath ?? throw new ArgumentNullException(nameof(rootPath));
     }
 
-    protected void AddPersister<TPersister>()
-    {
-        AddPersister(typeof(TPersister));
-    }
-
-    protected void AddPersister(Type persisterType)
-    {
-        ArgumentNullException.ThrowIfNull(persisterType);
-
-        Type entityPersisterInterface = persisterType.GetInterfaces()
-            .FirstOrDefault(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IEntityPersister<>));
-
-        if (entityPersisterInterface == null)
-            throw new NotEntityPersisterException(persisterType);
-
-        Type entityType = entityPersisterInterface.GetGenericArguments()[0];
-
-        persisters.Add(entityType, persisterType);
-    }
-
     public void Open()
     {
         StorageCrawler storageCrawler = new(rootPath);
         storageCrawler.Run();
+
         Documents.AddRange(storageCrawler.Documents);
     }
 
@@ -72,9 +53,9 @@ public class DoxDatabase
 
     private IEntityPersister<T> InstantiatePersister<T>()
     {
-        bool persisterTypeFound = persisters.TryGetValue(typeof(T), out Type persisterType);
+        Type persisterType = Persisters.GetPersisterFor(typeof(T));
 
-        if (!persisterTypeFound)
+        if (persisterType == null)
             persisterType = typeof(JsonPersister<T>);
 
         IEntityPersister<T> persister = Activator.CreateInstance(persisterType) as IEntityPersister<T>;

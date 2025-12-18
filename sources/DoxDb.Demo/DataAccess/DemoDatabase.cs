@@ -7,7 +7,7 @@ internal class DemoDatabase : DoxDatabase
     public DemoDatabase(string rootPath)
         : base(rootPath)
     {
-        AddPersister<CustomerPersister>();
-        AddPersister<OrderPersister>();
+        Persisters.Add<CustomerPersister>();
+        Persisters.Add<OrderPersister>();
     }
 }

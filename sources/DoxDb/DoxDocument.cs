@@ -4,45 +4,68 @@ namespace DustInTheWind.DoxDb;
 
 public class DoxDocument
 {
-    private readonly DoxFile doxFile;
-    private readonly DoxDirectory doxDirectory;
+    private readonly DoxFile underlyingFile;
+    private readonly DoxDirectory underlyingDirectory;
+
+    private DoxDocument parent;
 
     public string Type { get; }
 
     public string Name { get; }
 
-    public DoxDocument Parent { get; set; }
-
-    public List<DoxDocument> Children { get; } = [];
-
-    public DoxDocument(DoxFile doxFile)
+    public DoxDocument Parent
     {
-        this.doxFile = doxFile ?? throw new ArgumentNullException(nameof(doxFile));
+        get => parent;
+        set
+        {
+            DoxDocument oldParent = parent;
+            parent = value;
 
-        Type = doxFile.DocumentType;
-        Name = doxFile.DocumentName;
+            ParentChangedEventArgs args = new(oldParent, parent);
+            OnParentChanged(args);
+        }
     }
 
-    public DoxDocument(DoxDirectory doxDirectory)
-    {
-        this.doxDirectory = doxDirectory ?? throw new ArgumentNullException(nameof(doxDirectory));
+    public DoxDocumentCollection Children { get; }
 
-        Type = doxDirectory.DocumentType;
-        Name = doxDirectory.DocumentName;
+    public event EventHandler<ParentChangedEventArgs> ParentChanged;
+
+    public DoxDocument(DoxFile underlyingFile)
+    {
+        this.underlyingFile = underlyingFile ?? throw new ArgumentNullException(nameof(underlyingFile));
+
+        Children = new DoxDocumentCollection(this);
+        Type = underlyingFile.DocumentType;
+        Name = underlyingFile.DocumentName;
+    }
+
+    public DoxDocument(DoxDirectory underlyingDirectory)
+    {
+        this.underlyingDirectory = underlyingDirectory ?? throw new ArgumentNullException(nameof(underlyingDirectory));
+
+        Children = new DoxDocumentCollection(this);
+        Type = underlyingDirectory.DocumentType;
+        Name = underlyingDirectory.DocumentName;
     }
 
     public DoxDocument()
     {
+        Children = new DoxDocumentCollection(this);
     }
 
     public Stream OpenDataStream()
     {
-        if (doxFile != null)
-            return doxFile.OpenDataStream();
+        if (underlyingFile != null)
+            return underlyingFile.OpenDataStream();
 
-        if (doxDirectory != null)
-            return doxDirectory.OpenDataStream();
+        if (underlyingDirectory != null)
+            return underlyingDirectory.OpenDataStream();
 
         throw new InvalidOperationException("Document has no associated file or directory.");
+    }
+
+    private void OnParentChanged(ParentChangedEventArgs args)
+    {
+        ParentChanged?.Invoke(this, args);
     }
 }

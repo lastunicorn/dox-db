@@ -2,7 +2,7 @@
 
 namespace DustInTheWind.DoxDb;
 
-public class StorageCrawler
+internal class StorageCrawler
 {
     private readonly string rootPath;
 
