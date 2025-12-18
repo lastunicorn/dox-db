@@ -2,7 +2,7 @@
 
 namespace DustInTheWind.DoxDb;
 
-public class JsonPersister<TEntity> : IEntityPersister<TEntity>
+internal class JsonPersister<TEntity> : IEntityPersister<TEntity>
 {
     public TEntity ReadEntity(DoxDocument doxDocument)
     {

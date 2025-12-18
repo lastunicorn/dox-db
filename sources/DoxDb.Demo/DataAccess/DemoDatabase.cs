@@ -1,6 +1,6 @@
 ﻿using DustInTheWind.DoxDb;
 
-namespace DoxDb.Demo;
+namespace DoxDb.Demo.DataAccess;
 
 internal class DemoDatabase : DoxDatabase
 {

@@ -14,7 +14,6 @@
 		<Compile Remove="EntityPersisterFactory.cs" />
 		<Compile Remove="EntityState.cs" />
 		<Compile Remove="IEntity.cs" />
-		<Compile Remove="IEntityPersister.cs" />
 		<Compile Remove="DoxFileSystem\DocumentFile2.cs" />
 		<Compile Remove="DoxFileSystem\DocumentMetadata.cs" />
 		<Compile Remove="DoxFileSystem\DocumentMetadataCollection.cs" />

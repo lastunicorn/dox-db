@@ -1,4 +1,7 @@
-﻿namespace DoxDb.Demo;
+﻿using DoxDb.Demo.DataAccess;
+using DoxDb.Demo.Domain;
+
+namespace DoxDb.Demo;
 
 internal class Program
 {

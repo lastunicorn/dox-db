@@ -1,4 +1,4 @@
-﻿namespace DoxDb.Demo;
+﻿namespace DoxDb.Demo.Domain;
 
 public class Customer
 {

@@ -1,7 +1,8 @@
 ﻿using System.Text.Json;
+using DoxDb.Demo.Domain;
 using DustInTheWind.DoxDb;
 
-namespace DoxDb.Demo;
+namespace DoxDb.Demo.DataAccess;
 
 public class CustomerPersister : IEntityPersister<Customer>
 {

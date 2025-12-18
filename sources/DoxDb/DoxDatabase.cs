@@ -26,26 +26,11 @@ public class DoxDatabase
             .FirstOrDefault(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IEntityPersister<>));
 
         if (entityPersisterInterface == null)
-            throw new ArgumentException("The provided type is not an IEntityPersister<>.", nameof(persisterType));
+            throw new NotEntityPersisterException(persisterType);
 
         Type entityType = entityPersisterInterface.GetGenericArguments()[0];
 
         persisters.Add(entityType, persisterType);
-    }
-
-    protected IEntityPersister<T> InstantiatePersister<T>()
-    {
-        bool persisterTypeFound = persisters.TryGetValue(typeof(T), out Type persisterType);
-
-        if (!persisterTypeFound)
-            persisterType = typeof(JsonPersister<T>);
-
-        IEntityPersister<T> persister = Activator.CreateInstance(persisterType) as IEntityPersister<T>;
-
-        if (persister == null)
-            throw new InvalidOperationException($"Could not create an instance of persister type '{persisterType.FullName}' for entity type '{typeof(T).FullName}'.");
-
-        return persister;
     }
 
     public void Open()
@@ -83,5 +68,20 @@ public class DoxDatabase
             foreach (T childEntity in childEntities)
                 yield return childEntity;
         }
+    }
+
+    private IEntityPersister<T> InstantiatePersister<T>()
+    {
+        bool persisterTypeFound = persisters.TryGetValue(typeof(T), out Type persisterType);
+
+        if (!persisterTypeFound)
+            persisterType = typeof(JsonPersister<T>);
+
+        IEntityPersister<T> persister = Activator.CreateInstance(persisterType) as IEntityPersister<T>;
+
+        if (persister == null)
+            throw new EntityPersisterCreateException(typeof(T));
+
+        return persister;
     }
 }
