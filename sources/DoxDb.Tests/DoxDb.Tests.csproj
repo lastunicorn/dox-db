@@ -39,4 +39,8 @@
 		<ProjectReference Include="..\DoxDb\DoxDb.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="DoxFileSystem\DoxDatabaseTests\" />
+	</ItemGroup>
+
 </Project>

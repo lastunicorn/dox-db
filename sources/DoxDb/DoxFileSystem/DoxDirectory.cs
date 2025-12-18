@@ -1,4 +1,6 @@
-﻿namespace DustInTheWind.DoxDb.DoxFileSystem;
+﻿using System.Text;
+
+namespace DustInTheWind.DoxDb.DoxFileSystem;
 
 public class DoxDirectory
 {
@@ -23,6 +25,8 @@ public class DoxDirectory
     public DoxDirectoryType DirectoryType { get; private set; }
 
     public string DocumentType { get; private set; }
+
+    public string DocumentName { get; private set; }
 
     public DoxDirectory Parent { get; set; }
 
@@ -105,7 +109,7 @@ public class DoxDirectory
         foreach (DoxDirectory doxDirectory in doxDirectories)
         {
             doxDirectory.Parent = this;
-            
+
             if (doxDirectory.DirectoryType == DoxDirectoryType.Document)
                 documentDirectories.Add(doxDirectory);
             else
@@ -119,7 +123,31 @@ public class DoxDirectory
             int pos = directoryName.IndexOf('-');
 
             if (pos >= 0)
+            {
                 DocumentType = directoryName[..pos];
+                DocumentName = directoryName[(pos + 1)..];
+            }
         }
+    }
+
+    public Stream OpenDataStream()
+    {
+        string filePath = Path.Combine(path, "dox-data.json");
+        return File.OpenRead(filePath);
+    }
+
+    public override string ToString()
+    {
+        StringBuilder sb = new();
+
+        sb.Append(DirectoryType switch
+        {
+            DoxDirectoryType.Root => "Dox Root Directory",
+            DoxDirectoryType.Document => $"Dox Document Directory: {DocumentType}-{DocumentName}",
+            DoxDirectoryType.Label => "Dox Label Directory",
+            _ => "Unknown Dox Directory Type"
+        });
+
+        return sb.ToString();
     }
 }

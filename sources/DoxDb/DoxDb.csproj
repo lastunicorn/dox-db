@@ -19,7 +19,6 @@
 		<Compile Remove="DoxFileSystem\DocumentMetadata.cs" />
 		<Compile Remove="DoxFileSystem\DocumentMetadataCollection.cs" />
 		<Compile Remove="DoxFileSystem\ParentChangedEventArgs.cs" />
-		<Compile Remove="DoxFileSystem\StorageCrawler.cs" />
 		<Compile Remove="ObservableEntityCollection.cs" />
 		<Compile Remove="SnapshotChangeTracker.cs" />
 	</ItemGroup>

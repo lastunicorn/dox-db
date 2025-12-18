@@ -1,9 +1,12 @@
-﻿namespace DustInTheWind.DoxDb.DoxFileSystem;
+﻿using System.Text;
+
+namespace DustInTheWind.DoxDb.DoxFileSystem;
 
 public class DoxFile
 {
     private const string DocumentPrefix = "dox-";
     private const string DocumentExtension = ".json";
+    private readonly string path;
 
     public bool IsDoxData { get; }
 
@@ -18,6 +21,8 @@ public class DoxFile
     public DoxFile(string path)
     {
         ArgumentNullException.ThrowIfNull(path);
+
+        this.path = path;
 
         string fileName = Path.GetFileName(path);
 
@@ -41,10 +46,10 @@ public class DoxFile
     {
         int startIndex = DocumentPrefix.Length;
         int endIndex = fileName.IndexOf('-', startIndex);
-        
+
         if (endIndex == -1)
             return string.Empty;
-        
+
         return fileName.Substring(startIndex, endIndex - startIndex);
     }
 
@@ -52,10 +57,37 @@ public class DoxFile
     {
         int startIndex = DocumentPrefix.Length + DocumentType.Length + 1;
         int endIndex = fileName.Length - DocumentExtension.Length;
-        
+
         if (startIndex >= endIndex)
             return string.Empty;
-        
+
         return fileName.Substring(startIndex, endIndex - startIndex);
+    }
+
+    internal Stream OpenDataStream()
+    {
+        return File.OpenRead(path);
+    }
+
+    public override string ToString()
+    {
+        StringBuilder sb = new();
+
+        if (IsDoxData)
+        {
+            sb.Append("Dox Data File");
+        }
+        else if (IsDoxDocument)
+        {
+            sb.Append("Dox Document File: ");
+            sb.Append($"Type='{DocumentType}', ");
+            sb.Append($"Name='{DocumentName}'");
+        }
+        else
+        {
+            sb.Append("Non-Dox File");
+        }
+
+        return sb.ToString();
     }
 }
