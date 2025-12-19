@@ -6,17 +6,15 @@ using DustInTheWind.DoxDb.EntityPersisting;
 
 namespace DoxDb.Demo.DataAccess;
 
-public class CustomerPersister : IEntityPersister<Customer>
+public class CustomerPersister : EntityPersisterBase<Customer>
 {
     private readonly JsonSerializerOptions jsonSerializerOptions = new()
     {
         WriteIndented = true
     };
 
-    public Customer ReadEntity(DoxDocument doxDocument)
+    protected override Customer DeserializeEntity(Stream stream, DoxDocument doxDocument)
     {
-        using Stream stream = doxDocument.OpenDataStream(StreamAccessMode.Read);
-
         JCustomer customer = JsonSerializer.Deserialize<JCustomer>(stream);
 
         return new Customer
@@ -28,10 +26,8 @@ public class CustomerPersister : IEntityPersister<Customer>
         };
     }
 
-    public void WriteEntity(DoxDocument doxDocument, Customer entity)
+    protected override void SerializeEntity(Customer entity, Stream stream, DoxDocument doxDocument)
     {
-        using Stream stream = doxDocument.OpenDataStream(StreamAccessMode.Write);
-
         JCustomer customer = new()
         {
             FirstName = entity.FirstName,

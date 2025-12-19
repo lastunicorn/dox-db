@@ -1,4 +1,5 @@
-﻿using DustInTheWind.DoxDb.DoxFileSystem;
+﻿using System.IO;
+using DustInTheWind.DoxDb.DoxFileSystem;
 
 namespace DustInTheWind.DoxDb;
 
@@ -53,13 +54,24 @@ public class DoxDocument
         Children = new DoxDocumentCollection(this);
     }
 
-    public Stream OpenDataStream(StreamAccessMode streamAccessMode)
+    public Stream OpenDataStreamForRead()
     {
         if (underlyingFile != null)
-            return underlyingFile.OpenDataStream(streamAccessMode);
+            return underlyingFile.OpenDataStreamForRead();
 
         if (underlyingDirectory != null)
-            return underlyingDirectory.OpenDataStream(streamAccessMode);
+            return underlyingDirectory.OpenDataStreamForRead();
+
+        throw new InvalidOperationException("Document has no associated file or directory.");
+    }
+
+    public BackupStream OpenDataStreamForWrite()
+    {
+        if (underlyingFile != null)
+            return underlyingFile.OpenDataStreamForWrite();
+
+        if (underlyingDirectory != null)
+            return underlyingDirectory.OpenDataStreamForWrite();
 
         throw new InvalidOperationException("Document has no associated file or directory.");
     }

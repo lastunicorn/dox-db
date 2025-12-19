@@ -220,7 +220,7 @@ public class DoxDatabase
                 case EntityState.Modified:
                     DoxDocument doxDocument = changeEntry.DoxDocument;
                     if (doxDocument != null)
-                        entityPersister.WriteEntity(doxDocument, changeEntry.Entity);
+                        entityPersister.WriteEntity(changeEntry.Entity, doxDocument);
                     break;
 
                 case EntityState.Deleted:

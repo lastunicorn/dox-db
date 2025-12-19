@@ -64,16 +64,14 @@ public class DoxFile
         return fileName.Substring(startIndex, endIndex - startIndex);
     }
 
-    internal Stream OpenDataStream(StreamAccessMode streamAccessMode)
+    internal Stream OpenDataStreamForRead()
     {
-        // todo: must implement a file backup strategy when opening a write stream
+        return File.OpenRead(path);
+    }
 
-        return streamAccessMode switch
-        {
-            StreamAccessMode.Read => File.OpenRead(path),
-            StreamAccessMode.Write => File.Open(path, FileMode.Create, FileAccess.Write),
-            _ => throw new ArgumentOutOfRangeException(nameof(streamAccessMode), streamAccessMode, null)
-        };
+    internal BackupStream OpenDataStreamForWrite()
+    {
+        return new BackupStream(path);
     }
 
     public override string ToString()

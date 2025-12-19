@@ -130,18 +130,16 @@ public class DoxDirectory
         }
     }
 
-    public Stream OpenDataStream(StreamAccessMode streamAccessMode)
+    internal Stream OpenDataStreamForRead()
     {
         string filePath = Path.Combine(path, "dox-data.json");
+        return File.OpenRead(filePath);
+    }
 
-        // todo: must implement a file backup strategy when opening a write stream
-
-        return streamAccessMode switch
-        {
-            StreamAccessMode.Read => File.OpenRead(filePath),
-            StreamAccessMode.Write => File.Open(filePath, FileMode.Create, FileAccess.Write),
-            _ => throw new ArgumentOutOfRangeException(nameof(streamAccessMode), streamAccessMode, null)
-        };
+    internal BackupStream OpenDataStreamForWrite()
+    {
+        string filePath = Path.Combine(path, "dox-data.json");
+        return new BackupStream(filePath);
     }
 
     public override string ToString()

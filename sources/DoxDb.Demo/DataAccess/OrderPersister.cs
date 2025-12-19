@@ -1,22 +1,19 @@
 ﻿using System.Text.Json;
 using DoxDb.Demo.Domain;
 using DustInTheWind.DoxDb;
-using DustInTheWind.DoxDb.DoxFileSystem;
 using DustInTheWind.DoxDb.EntityPersisting;
 
 namespace DoxDb.Demo.DataAccess;
 
-public class OrderPersister : IEntityPersister<Order>
+public class OrderPersister : EntityPersisterBase<Order>
 {
     private readonly JsonSerializerOptions jsonSerializerOptions = new()
     {
         WriteIndented = true
     };
 
-    public Order ReadEntity(DoxDocument doxDocument)
+    protected override Order DeserializeEntity(Stream stream, DoxDocument doxDocument)
     {
-        using Stream stream = doxDocument.OpenDataStream(StreamAccessMode.Read);
-
         JOrder order = JsonSerializer.Deserialize<JOrder>(stream);
 
         return new Order
@@ -28,10 +25,8 @@ public class OrderPersister : IEntityPersister<Order>
         };
     }
 
-    public void WriteEntity(DoxDocument doxDocument, Order entity)
+    protected override void SerializeEntity(Order entity, Stream stream, DoxDocument doxDocument)
     {
-        using Stream stream = doxDocument.OpenDataStream(StreamAccessMode.Write);
-
         JOrder order = new()
         {
             Date = entity.Date,

@@ -4,5 +4,5 @@ public interface IEntityPersister<TEntity>
 {
     TEntity ReadEntity(DoxDocument doxDocument);
 
-    void WriteEntity(DoxDocument doxDocument, TEntity entity);
+    void WriteEntity(TEntity entity, DoxDocument doxDocument);
 }
