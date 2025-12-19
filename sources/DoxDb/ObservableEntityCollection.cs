@@ -155,16 +155,6 @@ public class ObservableEntityCollection<T> : ICollection<T>
     /// <summary>
     /// Gets detailed information about a specific entity's tracking state.
     /// </summary>
-    /// <param name="entityId">The ID of the entity to get entry information for.</param>
-    /// <returns>The entity entry containing state and change information, or null if not tracked.</returns>
-    public EntityEntry<T> GetEntry(string entityId)
-    {
-        return changeTracker.GetEntry(entityId);
-    }
-
-    /// <summary>
-    /// Gets detailed information about a specific entity's tracking state.
-    /// </summary>
     /// <param name="entity">The entity to get entry information for.</param>
     /// <returns>The entity entry containing state and change information, or null if not tracked.</returns>
     public EntityEntry<T> GetEntry(T entity)

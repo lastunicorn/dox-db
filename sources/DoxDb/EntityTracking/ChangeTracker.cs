@@ -111,17 +111,6 @@ public class ChangeTracker<TEntity>
     }
 
     /// <summary>
-    /// Gets the entity entry for a specific entity ID.
-    /// </summary>
-    /// <param name="entityId">The entity ID.</param>
-    /// <returns>The entity entry, or null if not found.</returns>
-    public EntityEntry<TEntity> GetEntry(string entityId)
-    {
-        entries.TryGetValue(entityId, out EntityEntry<TEntity> entry);
-        return entry;
-    }
-
-    /// <summary>
     /// Gets the entity entry for a specific entity.
     /// </summary>
     /// <param name="entity">The entity.</param>
@@ -129,7 +118,12 @@ public class ChangeTracker<TEntity>
     public EntityEntry<TEntity> GetEntry(TEntity entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
-        return GetEntry(entity);
+
+        bool success = entries.TryGetValue(entity, out EntityEntry<TEntity> entry);
+
+        return success
+            ? entry
+            : null;
     }
 
     /// <summary>

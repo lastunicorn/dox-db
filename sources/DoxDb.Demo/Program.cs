@@ -9,21 +9,31 @@ internal class Program
     {
         DemoDatabase database = new("C:\\Projects.pet\\dox-db - local\\db-example");
 
-        IEnumerable<Customer> customers = database.GetAll<Customer>();
+        IEnumerable<Customer> customers = database.Get<Customer>();
+        Display(customers, database);
 
-        foreach (Customer customer in customers)
-        {
-            Console.WriteLine("customer: " + customer);
-            customer.Age += 1;
-        }
-
-        IEnumerable<Order> orders = database.GetAll<Order>();
-
-        foreach (Order order in orders)
-        {
-            Console.WriteLine("order: " + order);
-        }
+        IEnumerable<Order> orders = database.Get<Order>();
+        Display(orders);
 
         await database.CommitChangesAsync();
+    }
+
+    private static void Display(IEnumerable<Customer> customers, DemoDatabase database)
+    {
+        foreach (Customer customer in customers)
+        {
+            Console.WriteLine();
+            Console.WriteLine("customer: " + customer);
+
+            IEnumerable<Order> orders = database.Get<Order, Customer>(customer);
+
+            Display(orders);
+        }
+    }
+
+    private static void Display(IEnumerable<Order> orders)
+    {
+        foreach (Order order in orders)
+            Console.WriteLine("order: " + order);
     }
 }
