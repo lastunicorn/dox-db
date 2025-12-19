@@ -1,4 +1,5 @@
 using System.Collections;
+using DustInTheWind.DoxDb.EntityTracking;
 
 namespace DustInTheWind.DoxDb;
 
@@ -11,7 +12,7 @@ public class ObservableEntityCollection<T> : ICollection<T>
     where T : class
 {
     private readonly List<T> items = [];
-    private readonly SnapshotChangeTracker<T> changeTracker;
+    private readonly ChangeTracker<T> changeTracker;
 
     public int Count => items.Count;
 
@@ -19,7 +20,7 @@ public class ObservableEntityCollection<T> : ICollection<T>
 
     public ObservableEntityCollection()
     {
-        changeTracker = new SnapshotChangeTracker<T>();
+        changeTracker = new ChangeTracker<T>();
     }
 
     ///// <summary>

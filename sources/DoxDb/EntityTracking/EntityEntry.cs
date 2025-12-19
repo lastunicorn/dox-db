@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace DustInTheWind.DoxDb;
+namespace DustInTheWind.DoxDb.EntityTracking;
 
 /// <summary>
 /// Represents the state and change tracking information for an entity.

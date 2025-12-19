@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using DustInTheWind.DoxDb.DoxFileSystem;
 
-namespace DustInTheWind.DoxDb;
+namespace DustInTheWind.DoxDb.EntityPersisting;
 
 internal class JsonPersister<TEntity> : IEntityPersister<TEntity>
 {

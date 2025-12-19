@@ -1,4 +1,6 @@
 ﻿using System.Reflection;
+using DustInTheWind.DoxDb.EntityPersisting;
+using DustInTheWind.DoxDb.EntityTracking;
 
 namespace DustInTheWind.DoxDb;
 
@@ -57,24 +59,24 @@ public class DoxDatabase
         IEntityPersister<T> persister = Persisters.GetPersisterInstance<T>();
         T entity = persister.ReadEntity(doxDocument);
 
-        SnapshotChangeTracker<T> changeTracker = GetOrCreateChangeTracker<T>();
+        ChangeTracker<T> changeTracker = GetOrCreateChangeTracker<T>();
         changeTracker.TrackEntity(entity, doxDocument);
 
         return entity;
     }
 
-    private SnapshotChangeTracker<T> GetOrCreateChangeTracker<T>()
+    private ChangeTracker<T> GetOrCreateChangeTracker<T>()
         where T : class
     {
         Type entityType = typeof(T);
 
         if (!changeTrackers.TryGetValue(entityType, out object tracker))
         {
-            tracker = new SnapshotChangeTracker<T>();
+            tracker = new ChangeTracker<T>();
             changeTrackers[entityType] = tracker;
         }
 
-        return (SnapshotChangeTracker<T>)tracker;
+        return (ChangeTracker<T>)tracker;
     }
 
     /// <summary>
@@ -198,7 +200,7 @@ public class DoxDatabase
     /// <param name="tracker">The change tracker containing entities to persist.</param>
     /// <param name="cancellationToken">Cancellation token for async operations.</param>
     /// <returns>A task representing the async operation.</returns>
-    private async Task PersistChangesForTrackerInternalAsync<TEntity>(SnapshotChangeTracker<TEntity> tracker, CancellationToken cancellationToken = default)
+    private async Task PersistChangesForTrackerInternalAsync<TEntity>(ChangeTracker<TEntity> tracker, CancellationToken cancellationToken = default)
         where TEntity : class
     {
         IEntityPersister<TEntity> entityPersister = Persisters.GetPersisterInstance<TEntity>();

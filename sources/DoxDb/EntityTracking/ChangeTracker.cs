@@ -1,4 +1,4 @@
-namespace DustInTheWind.DoxDb;
+namespace DustInTheWind.DoxDb.EntityTracking;
 
 /// <summary>
 /// A change tracker that uses snapshot-based change detection.
@@ -6,7 +6,7 @@ namespace DustInTheWind.DoxDb;
 /// with stored snapshots to detect modifications.
 /// </summary>
 /// <typeparam name="TEntity">The entity type that implements IEntity</typeparam>
-public class SnapshotChangeTracker<TEntity>
+public class ChangeTracker<TEntity>
     where TEntity : class
 {
     private readonly Dictionary<object, EntityEntry<TEntity>> entries = [];

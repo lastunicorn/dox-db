@@ -2,6 +2,7 @@
 using DoxDb.Demo.Domain;
 using DustInTheWind.DoxDb;
 using DustInTheWind.DoxDb.DoxFileSystem;
+using DustInTheWind.DoxDb.EntityPersisting;
 
 namespace DoxDb.Demo.DataAccess;
 

@@ -1,9 +1,9 @@
-namespace DustInTheWind.DoxDb;
+namespace DustInTheWind.DoxDb.EntityPersisting;
 
 public class PersisterPool
 {
-    private readonly Dictionary<Type, Type> persisters = [];
-    private readonly Dictionary<Type, object> persisterCache = [];
+    private readonly Dictionary<Type, Type> persisterTypes = [];
+    private readonly Dictionary<Type, object> persisters = [];
     private readonly IPersisterFactory persisterFactory;
 
     public PersisterPool(IPersisterFactory persisterFactory)
@@ -28,12 +28,12 @@ public class PersisterPool
 
         Type entityType = entityPersisterInterface.GetGenericArguments()[0];
 
-        persisters.Add(entityType, persisterType);
+        persisterTypes.Add(entityType, persisterType);
     }
 
-    public Type GetPersisterFor(Type entityType)
+    public Type GetPersisterTypeFor(Type entityType)
     {
-        bool success = persisters.TryGetValue(entityType, out Type persisterType);
+        bool success = persisterTypes.TryGetValue(entityType, out Type persisterType);
 
         return success
             ? persisterType
@@ -44,21 +44,24 @@ public class PersisterPool
     {
         Type entityType = typeof(T);
 
-        if (persisterCache.TryGetValue(entityType, out object cachedPersister))
-            return (IEntityPersister<T>)cachedPersister;
+        lock (persisters)
+        {
+            if (persisters.TryGetValue(entityType, out object cachedPersister))
+                return (IEntityPersister<T>)cachedPersister;
 
-        Type persisterType = GetPersisterFor(entityType);
+            Type persisterType = GetPersisterTypeFor(entityType);
 
-        if (persisterType == null)
-            persisterType = typeof(JsonPersister<T>);
+            if (persisterType == null)
+                persisterType = typeof(JsonPersister<T>);
 
-        IEntityPersister<T> persister = persisterFactory.CreatePersister<T>(persisterType);
+            IEntityPersister<T> persister = persisterFactory.CreatePersister<T>(persisterType);
 
-        if (persister == null)
-            throw new EntityPersisterCreateException(typeof(T));
+            if (persister == null)
+                throw new EntityPersisterCreateException(typeof(T));
 
-        persisterCache[entityType] = persister;
+            persisters[entityType] = persister;
 
-        return persister;
+            return persister;
+        }
     }
 }

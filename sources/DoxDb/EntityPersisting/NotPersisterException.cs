@@ -1,4 +1,4 @@
-﻿namespace DustInTheWind.DoxDb;
+﻿namespace DustInTheWind.DoxDb.EntityPersisting;
 
 public class NotEntityPersisterException : Exception
 {

@@ -1,3 +1,5 @@
+using DustInTheWind.DoxDb.EntityPersisting;
+
 namespace DustInTheWind.DoxDb;
 
 public class DoxDatabaseOptions

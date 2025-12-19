@@ -1,4 +1,4 @@
-namespace DustInTheWind.DoxDb;
+namespace DustInTheWind.DoxDb.EntityTracking;
 
 /// <summary>
 /// Represents the state of an entity in the change tracking system.
