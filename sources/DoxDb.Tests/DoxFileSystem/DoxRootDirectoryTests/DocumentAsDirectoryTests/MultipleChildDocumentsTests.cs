@@ -33,9 +33,9 @@ public sealed class MultipleChildDocumentsTests : IDisposable
     [Fact]
     public void Create_ParentWithMultipleChildDocuments_RecognizesCorrectCounts()
     {
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -44,11 +44,11 @@ public sealed class MultipleChildDocumentsTests : IDisposable
     [Fact]
     public void Create_ParentWithMultipleChildDocuments_ParentContainsTwoChildren()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
-        parentDirectory.DocumentDirectories.Should().HaveCount(2);
+        parentDirectory.ChildDocumentDirectories.Should().HaveCount(2);
 
-        parentDirectory.DocumentFiles.Should().BeEmpty();
+        parentDirectory.ChildDocumentFiles.Should().BeEmpty();
         parentDirectory.AttachmentFiles.Should().BeEmpty();
         parentDirectory.OrphanFiles.Should().BeEmpty();
         parentDirectory.LabelDirectories.Should().BeEmpty();
@@ -57,27 +57,27 @@ public sealed class MultipleChildDocumentsTests : IDisposable
     [Fact]
     public void Create_ParentWithMultipleChildDocuments_AllChildrenAreRecognizedAsDocuments()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
-        parentDirectory.DocumentDirectories.Should().AllSatisfy(dir => 
+        parentDirectory.ChildDocumentDirectories.Should().AllSatisfy(dir => 
             dir.DirectoryType.Should().Be(DoxDirectoryType.Document));
     }
 
     [Fact]
     public void Create_ParentWithMultipleChildDocuments_AllChildrenHaveCorrectDocumentType()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
-        parentDirectory.DocumentDirectories.Should().AllSatisfy(dir => 
+        parentDirectory.ChildDocumentDirectories.Should().AllSatisfy(dir => 
             dir.DocumentType.Should().Be("order"));
     }
 
     [Fact]
     public void Create_ParentWithMultipleChildDocuments_AllChildrenHaveParentSet()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
-        parentDirectory.DocumentDirectories.Should().AllSatisfy(dir => 
+        parentDirectory.ChildDocumentDirectories.Should().AllSatisfy(dir => 
             dir.Parent.Should().Be(parentDirectory));
     }
 }

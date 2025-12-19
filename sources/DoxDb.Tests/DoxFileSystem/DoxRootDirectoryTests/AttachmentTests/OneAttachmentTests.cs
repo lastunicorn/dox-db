@@ -32,9 +32,9 @@ public sealed class OneAttachmentTests : IDisposable
     public void Create_DocumentWithOneAttachment_RecognizesCorrectCounts()
     {
         // Assert
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -44,7 +44,7 @@ public sealed class OneAttachmentTests : IDisposable
     public void Create_DocumentWithOneAttachment_DocumentHasCorrectType()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.Should().NotBeNull();
         documentDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
@@ -56,11 +56,11 @@ public sealed class OneAttachmentTests : IDisposable
     public void Create_DocumentWithOneAttachment_DocumentContainsOneAttachment()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().ContainSingle();
-        documentDirectory.DocumentDirectories.Should().BeEmpty();
-        documentDirectory.DocumentFiles.Should().BeEmpty();
+        documentDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        documentDirectory.ChildDocumentFiles.Should().BeEmpty();
         documentDirectory.OrphanFiles.Should().BeEmpty();
         documentDirectory.LabelDirectories.Should().BeEmpty();
     }
@@ -69,7 +69,7 @@ public sealed class OneAttachmentTests : IDisposable
     public void Create_DocumentWithOneAttachment_AttachmentHasCorrectProperties()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         DoxFile attachmentFile = documentDirectory.AttachmentFiles[0];
 
         attachmentFile.Should().NotBeNull();

@@ -28,9 +28,9 @@ public sealed class DataFileAsOrphanInRootTests : IDisposable
     {
         doxRootDirectory.OrphanFiles.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }
 

@@ -9,11 +9,13 @@ internal class Program
     {
         DemoDatabase database = new("C:\\Projects.pet\\dox-db - local\\db-example");
 
-        IEnumerable<Customer> customers = database.Get<Customer>();
-        Display(customers, database);
+        IEnumerable<Customer> rootCustomers = database.Get<Customer>();
+        Display(rootCustomers, database);
 
-        IEnumerable<Order> orders = database.Get<Order>();
-        Display(orders);
+        IEnumerable<Order> rootOrders = database.Get<Order>();
+        Display(rootOrders);
+
+        //DeleteSomething(database);
 
         await database.CommitChangesAsync();
     }
@@ -26,7 +28,6 @@ internal class Program
             Console.WriteLine("customer: " + customer);
 
             IEnumerable<Order> orders = database.Get<Order, Customer>(customer);
-
             Display(orders);
         }
     }
@@ -35,5 +36,18 @@ internal class Program
     {
         foreach (Order order in orders)
             Console.WriteLine("order: " + order);
+    }
+
+    private static void DeleteSomething(DemoDatabase database)
+    {
+        Customer joe = database.Get<Customer>()
+                    .First(x => x.Id == "bill");
+
+        //database.Delete(joe);
+
+        IEnumerable<Order> orders = database.Get<Order, Customer>(joe);
+
+        foreach (Order order in orders)
+            database.Delete(order);
     }
 }

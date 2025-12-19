@@ -41,8 +41,8 @@ public sealed class LabelWithMixedContentTests : IDisposable
         // Assert
         doxRootDirectory.LabelDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
     }
@@ -64,8 +64,8 @@ public sealed class LabelWithMixedContentTests : IDisposable
         // Assert
         DoxDirectory archiveLabel = doxRootDirectory.LabelDirectories[0];
 
-        archiveLabel.DocumentFiles.Should().ContainSingle();
-        archiveLabel.DocumentDirectories.Should().ContainSingle();
+        archiveLabel.ChildDocumentFiles.Should().ContainSingle();
+        archiveLabel.ChildDocumentDirectories.Should().ContainSingle();
         archiveLabel.LabelDirectories.Should().ContainSingle();
         archiveLabel.OrphanFiles.Should().ContainSingle();
         archiveLabel.AttachmentFiles.Should().BeEmpty();
@@ -76,7 +76,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
     {
         // Assert
         DoxDirectory archiveLabel = doxRootDirectory.LabelDirectories[0];
-        DoxFile documentFile = archiveLabel.DocumentFiles[0];
+        DoxFile documentFile = archiveLabel.ChildDocumentFiles[0];
         
         documentFile.Should().NotBeNull();
         documentFile.IsDoxDocument.Should().BeTrue();
@@ -90,7 +90,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
     {
         // Assert
         DoxDirectory archiveLabel = doxRootDirectory.LabelDirectories[0];
-        DoxDirectory documentDirectory = archiveLabel.DocumentDirectories[0];
+        DoxDirectory documentDirectory = archiveLabel.ChildDocumentDirectories[0];
         
         documentDirectory.Should().NotBeNull();
         documentDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
@@ -118,9 +118,9 @@ public sealed class LabelWithMixedContentTests : IDisposable
         DoxDirectory legacyLabel = archiveLabel.LabelDirectories[0];
         
         legacyLabel.OrphanFiles.Should().ContainSingle();
-        legacyLabel.DocumentFiles.Should().BeEmpty();
+        legacyLabel.ChildDocumentFiles.Should().BeEmpty();
         legacyLabel.AttachmentFiles.Should().BeEmpty();
-        legacyLabel.DocumentDirectories.Should().BeEmpty();
+        legacyLabel.ChildDocumentDirectories.Should().BeEmpty();
         legacyLabel.LabelDirectories.Should().BeEmpty();
     }
 

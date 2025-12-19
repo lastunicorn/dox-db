@@ -85,6 +85,15 @@ public class DoxDatabase
         return entity;
     }
 
+    public bool Delete<TEntity>(TEntity entity)
+        where TEntity : class
+    {
+        if (entity == null)
+            throw new ArgumentNullException(nameof(entity));
+
+        return trackers.MarkAsDeleted(entity);
+    }
+
     /// <summary>
     /// Commits changes for all ObservableEntityCollection properties using reflection.
     /// Automatically discovers all collection properties and persists their changes to storage.
@@ -148,14 +157,18 @@ public class DoxDatabase
                     break;
 
                 case EntityState.Modified:
-                    DoxDocument doxDocument = changeEntry.DoxDocument;
-                    if (doxDocument != null)
+                    {
+                        DoxDocument doxDocument = changeEntry.DoxDocument;
                         entityPersister.WriteEntity(changeEntry.Entity, doxDocument);
-                    break;
+                        break;
+                    }
 
                 case EntityState.Deleted:
-                    //await entityPersister.PersistDeletedAsync(change.Entity, cancellationToken);
-                    break;
+                    {
+                        DoxDocument doxDocument = changeEntry.DoxDocument;
+                        entityPersister.Delete(doxDocument);
+                        break;
+                    }
             }
         }
     }

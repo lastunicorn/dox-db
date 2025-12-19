@@ -27,9 +27,9 @@ public sealed class OneDocumentDirectoryInRootTests : IDisposable
     [Fact]
     public void Create_OneDocumentDirectory_RecognizesCorrectCounts()
     {
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -38,7 +38,7 @@ public sealed class OneDocumentDirectoryInRootTests : IDisposable
     [Fact]
     public void Create_OneDocumentDirectory_DirectoryIsRecognizedAsDocument()
     {
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
         documentDirectory.Should().NotBeNull();
         documentDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
@@ -47,7 +47,7 @@ public sealed class OneDocumentDirectoryInRootTests : IDisposable
     [Fact]
     public void Create_OneDocumentDirectory_DocumentTypeIsParsedCorrectly()
     {
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
         documentDirectory.DocumentType.Should().Be("customer");
     }
@@ -55,7 +55,7 @@ public sealed class OneDocumentDirectoryInRootTests : IDisposable
     [Fact]
     public void Create_OneDocumentDirectory_ParentIsNull()
     {
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
         documentDirectory.Parent.Should().BeNull();
     }

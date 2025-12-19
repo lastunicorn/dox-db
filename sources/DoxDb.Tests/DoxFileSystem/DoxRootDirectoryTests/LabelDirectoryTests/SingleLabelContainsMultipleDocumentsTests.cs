@@ -37,8 +37,8 @@ public sealed class SingleLabelContainsMultipleDocumentsTests : IDisposable
         // Assert
         doxRootDirectory.LabelDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
     }
@@ -49,9 +49,9 @@ public sealed class SingleLabelContainsMultipleDocumentsTests : IDisposable
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
 
-        labelDirectory.DocumentDirectories.Should().HaveCount(2);
+        labelDirectory.ChildDocumentDirectories.Should().HaveCount(2);
 
-        labelDirectory.DocumentFiles.Should().BeEmpty();
+        labelDirectory.ChildDocumentFiles.Should().BeEmpty();
         labelDirectory.AttachmentFiles.Should().BeEmpty();
         labelDirectory.OrphanFiles.Should().BeEmpty();
         labelDirectory.LabelDirectories.Should().BeEmpty();
@@ -62,7 +62,7 @@ public sealed class SingleLabelContainsMultipleDocumentsTests : IDisposable
     {
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
-        DoxDirectory firstDocument = labelDirectory.DocumentDirectories[0];
+        DoxDirectory firstDocument = labelDirectory.ChildDocumentDirectories[0];
         
         firstDocument.Should().NotBeNull();
         firstDocument.DirectoryType.Should().Be(DoxDirectoryType.Document);
@@ -75,7 +75,7 @@ public sealed class SingleLabelContainsMultipleDocumentsTests : IDisposable
     {
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
-        DoxDirectory secondDocument = labelDirectory.DocumentDirectories[1];
+        DoxDirectory secondDocument = labelDirectory.ChildDocumentDirectories[1];
         
         secondDocument.Should().NotBeNull();
         secondDocument.DirectoryType.Should().Be(DoxDirectoryType.Document);

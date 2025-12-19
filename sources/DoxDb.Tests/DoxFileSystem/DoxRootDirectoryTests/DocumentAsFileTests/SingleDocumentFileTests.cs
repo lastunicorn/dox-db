@@ -28,10 +28,10 @@ public sealed class SingleDocumentFileTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        doxRootDirectory.DocumentFiles.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentFiles.Should().ContainSingle();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }
 
@@ -45,7 +45,7 @@ public sealed class SingleDocumentFileTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        DoxFile doxFile = doxRootDirectory.DocumentFiles[0];
+        DoxFile doxFile = doxRootDirectory.ChildDocumentFiles[0];
         doxFile.Should().NotBeNull();
         doxFile.IsDoxDocument.Should().BeTrue();
         doxFile.IsDoxData.Should().BeFalse();
@@ -61,7 +61,7 @@ public sealed class SingleDocumentFileTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        DoxFile doxFile = doxRootDirectory.DocumentFiles[0];
+        DoxFile doxFile = doxRootDirectory.ChildDocumentFiles[0];
         doxFile.DocumentType.Should().Be("customer");
     }
 
@@ -75,7 +75,7 @@ public sealed class SingleDocumentFileTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        DoxFile doxFile = doxRootDirectory.DocumentFiles[0];
+        DoxFile doxFile = doxRootDirectory.ChildDocumentFiles[0];
         doxFile.Parent.Should().BeNull();
     }
 }

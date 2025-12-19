@@ -30,9 +30,9 @@ public sealed class OneChildDocumentTests : IDisposable
     [Fact]
     public void Create_ParentWithOneChildDocument_RecognizesCorrectCounts()
     {
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -41,7 +41,7 @@ public sealed class OneChildDocumentTests : IDisposable
     [Fact]
     public void Create_ParentWithOneChildDocument_ParentIsRecognizedAsDocument()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
         parentDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
         parentDirectory.DocumentType.Should().Be("customer");
@@ -50,19 +50,19 @@ public sealed class OneChildDocumentTests : IDisposable
     [Fact]
     public void Create_ParentWithOneChildDocument_ChildIsRecognizedAsDocument()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
-        parentDirectory.DocumentDirectories.Should().ContainSingle();
+        parentDirectory.ChildDocumentDirectories.Should().ContainSingle();
         
-        DoxDirectory childDirectory = parentDirectory.DocumentDirectories[0];
+        DoxDirectory childDirectory = parentDirectory.ChildDocumentDirectories[0];
         childDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
     }
 
     [Fact]
     public void Create_ParentWithOneChildDocument_ChildHasCorrectDocumentType()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
-        DoxDirectory childDirectory = parentDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
+        DoxDirectory childDirectory = parentDirectory.ChildDocumentDirectories[0];
         
         childDirectory.DocumentType.Should().Be("order");
     }
@@ -70,8 +70,8 @@ public sealed class OneChildDocumentTests : IDisposable
     [Fact]
     public void Create_ParentWithOneChildDocument_ChildHasParentSet()
     {
-        DoxDirectory parentDirectory = doxRootDirectory.DocumentDirectories[0];
-        DoxDirectory childDirectory = parentDirectory.DocumentDirectories[0];
+        DoxDirectory parentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
+        DoxDirectory childDirectory = parentDirectory.ChildDocumentDirectories[0];
         
         childDirectory.Parent.Should().Be(parentDirectory);
     }

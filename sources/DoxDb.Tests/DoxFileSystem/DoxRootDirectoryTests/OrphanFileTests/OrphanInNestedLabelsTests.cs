@@ -32,9 +32,9 @@ public sealed class OrphanInNestedLabelsTests : IDisposable
 
         label2.OrphanFiles.Should().ContainSingle();
 
-        label2.DocumentFiles.Should().BeEmpty();
+        label2.ChildDocumentFiles.Should().BeEmpty();
         label2.AttachmentFiles.Should().BeEmpty();
-        label2.DocumentDirectories.Should().BeEmpty();
+        label2.ChildDocumentDirectories.Should().BeEmpty();
         label2.LabelDirectories.Should().BeEmpty();
     }
 

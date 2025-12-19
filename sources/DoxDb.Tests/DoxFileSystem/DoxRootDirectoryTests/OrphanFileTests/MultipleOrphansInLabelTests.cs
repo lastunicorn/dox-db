@@ -32,9 +32,9 @@ public sealed class MultipleOrphansInLabelTests : IDisposable
         
         labelDirectory.OrphanFiles.Should().HaveCount(2);
 
-        labelDirectory.DocumentFiles.Should().BeEmpty();
+        labelDirectory.ChildDocumentFiles.Should().BeEmpty();
         labelDirectory.AttachmentFiles.Should().BeEmpty();
-        labelDirectory.DocumentDirectories.Should().BeEmpty();
+        labelDirectory.ChildDocumentDirectories.Should().BeEmpty();
         labelDirectory.LabelDirectories.Should().BeEmpty();
     }
 

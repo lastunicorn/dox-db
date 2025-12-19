@@ -29,10 +29,10 @@ public sealed class MultipleOrphansInRootAlongsideDocumentDirectoryTests : IDisp
     [Fact]
     public void Create_MultipleOrphansWithDocumentDirectory_RecognizesAll()
     {
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
         doxRootDirectory.OrphanFiles.Should().HaveCount(2);
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }

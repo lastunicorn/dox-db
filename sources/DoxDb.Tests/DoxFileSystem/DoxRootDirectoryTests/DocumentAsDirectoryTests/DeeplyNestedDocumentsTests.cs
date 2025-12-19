@@ -36,9 +36,9 @@ public sealed class DeeplyNestedDocumentsTests : IDisposable
     [Fact]
     public void Create_DeeplyNestedDocuments_RecognizesCorrectCountsAtRoot()
     {
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -47,7 +47,7 @@ public sealed class DeeplyNestedDocumentsTests : IDisposable
     [Fact]
     public void Create_DeeplyNestedDocuments_FirstLevelDocumentIsRecognized()
     {
-        DoxDirectory customerDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
         customerDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
         customerDirectory.DocumentType.Should().Be("customer");
@@ -57,11 +57,11 @@ public sealed class DeeplyNestedDocumentsTests : IDisposable
     [Fact]
     public void Create_DeeplyNestedDocuments_SecondLevelDocumentIsRecognized()
     {
-        DoxDirectory customerDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDirectory = doxRootDirectory.ChildDocumentDirectories[0];
         
-        customerDirectory.DocumentDirectories.Should().ContainSingle();
+        customerDirectory.ChildDocumentDirectories.Should().ContainSingle();
         
-        DoxDirectory orderDirectory = customerDirectory.DocumentDirectories[0];
+        DoxDirectory orderDirectory = customerDirectory.ChildDocumentDirectories[0];
         orderDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
         orderDirectory.DocumentType.Should().Be("order");
         orderDirectory.Parent.Should().Be(customerDirectory);
@@ -70,12 +70,12 @@ public sealed class DeeplyNestedDocumentsTests : IDisposable
     [Fact]
     public void Create_DeeplyNestedDocuments_ThirdLevelDocumentIsRecognized()
     {
-        DoxDirectory customerDirectory = doxRootDirectory.DocumentDirectories[0];
-        DoxDirectory orderDirectory = customerDirectory.DocumentDirectories[0];
+        DoxDirectory customerDirectory = doxRootDirectory.ChildDocumentDirectories[0];
+        DoxDirectory orderDirectory = customerDirectory.ChildDocumentDirectories[0];
         
-        orderDirectory.DocumentDirectories.Should().ContainSingle();
+        orderDirectory.ChildDocumentDirectories.Should().ContainSingle();
         
-        DoxDirectory shipmentDirectory = orderDirectory.DocumentDirectories[0];
+        DoxDirectory shipmentDirectory = orderDirectory.ChildDocumentDirectories[0];
         shipmentDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
         shipmentDirectory.DocumentType.Should().Be("shipment");
         shipmentDirectory.Parent.Should().Be(orderDirectory);
@@ -84,13 +84,13 @@ public sealed class DeeplyNestedDocumentsTests : IDisposable
     [Fact]
     public void Create_DeeplyNestedDocuments_FourthLevelDocumentIsRecognized()
     {
-        DoxDirectory customerDirectory = doxRootDirectory.DocumentDirectories[0];
-        DoxDirectory orderDirectory = customerDirectory.DocumentDirectories[0];
-        DoxDirectory shipmentDirectory = orderDirectory.DocumentDirectories[0];
+        DoxDirectory customerDirectory = doxRootDirectory.ChildDocumentDirectories[0];
+        DoxDirectory orderDirectory = customerDirectory.ChildDocumentDirectories[0];
+        DoxDirectory shipmentDirectory = orderDirectory.ChildDocumentDirectories[0];
         
-        shipmentDirectory.DocumentDirectories.Should().ContainSingle();
+        shipmentDirectory.ChildDocumentDirectories.Should().ContainSingle();
         
-        DoxDirectory packageDirectory = shipmentDirectory.DocumentDirectories[0];
+        DoxDirectory packageDirectory = shipmentDirectory.ChildDocumentDirectories[0];
         packageDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
         packageDirectory.DocumentType.Should().Be("package");
         packageDirectory.Parent.Should().Be(shipmentDirectory);
@@ -99,13 +99,13 @@ public sealed class DeeplyNestedDocumentsTests : IDisposable
     [Fact]
     public void Create_DeeplyNestedDocuments_DeepestLevelHasNoChildren()
     {
-        DoxDirectory customerDirectory = doxRootDirectory.DocumentDirectories[0];
-        DoxDirectory orderDirectory = customerDirectory.DocumentDirectories[0];
-        DoxDirectory shipmentDirectory = orderDirectory.DocumentDirectories[0];
-        DoxDirectory packageDirectory = shipmentDirectory.DocumentDirectories[0];
+        DoxDirectory customerDirectory = doxRootDirectory.ChildDocumentDirectories[0];
+        DoxDirectory orderDirectory = customerDirectory.ChildDocumentDirectories[0];
+        DoxDirectory shipmentDirectory = orderDirectory.ChildDocumentDirectories[0];
+        DoxDirectory packageDirectory = shipmentDirectory.ChildDocumentDirectories[0];
         
-        packageDirectory.DocumentDirectories.Should().BeEmpty();
-        packageDirectory.DocumentFiles.Should().BeEmpty();
+        packageDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        packageDirectory.ChildDocumentFiles.Should().BeEmpty();
         packageDirectory.AttachmentFiles.Should().BeEmpty();
         packageDirectory.OrphanFiles.Should().BeEmpty();
         packageDirectory.LabelDirectories.Should().BeEmpty();

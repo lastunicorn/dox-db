@@ -27,10 +27,10 @@ public sealed class OrphanInRootAlongsideDocumentDirectoryTests : IDisposable
     [Fact]
     public void Create_OrphanWithDocumentDirectory_RecognizesBoth()
     {
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
         doxRootDirectory.OrphanFiles.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }

@@ -21,7 +21,7 @@ internal class StorageCrawler
 
     private void ProcessChildDocuments(DoxDirectory doxDirectory, DoxDocument parentDocument = null)
     {
-        foreach (DoxFile doxFile in doxDirectory.DocumentFiles)
+        foreach (DoxFile doxFile in doxDirectory.ChildDocumentFiles)
         {
             DoxDocument childDocument = new(doxFile)
             {
@@ -34,7 +34,7 @@ internal class StorageCrawler
                 Documents.Add(childDocument);
         }
 
-        foreach (DoxDirectory childDoxDirectory in doxDirectory.DocumentDirectories)
+        foreach (DoxDirectory childDoxDirectory in doxDirectory.ChildDocumentDirectories)
         {
             DoxDocument childDocument = new(childDoxDirectory)
             {

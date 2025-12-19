@@ -28,5 +28,11 @@ public abstract class EntityPersisterBase<TEntity> : IEntityPersister<TEntity>
     }
 
     protected abstract void SerializeEntity(TEntity entity, Stream stream, DoxDocument doxDocument);
+
+    public bool Delete(DoxDocument doxDocument)
+    {
+        ArgumentNullException.ThrowIfNull(doxDocument);
+        return doxDocument.Delete();
+    }
 }
 

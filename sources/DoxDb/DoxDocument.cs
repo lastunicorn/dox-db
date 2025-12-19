@@ -75,6 +75,17 @@ public class DoxDocument
         throw new InvalidOperationException("Document has no associated file or directory.");
     }
 
+    public bool Delete()
+    {
+        if (underlyingFile != null)
+            return underlyingFile.Delete();
+
+        if (underlyingDirectory != null)
+            return underlyingDirectory.Delete(true);
+
+        return false;
+    }
+
     private void OnParentChanged(ParentChangedEventArgs args)
     {
         ParentChanged?.Invoke(this, args);

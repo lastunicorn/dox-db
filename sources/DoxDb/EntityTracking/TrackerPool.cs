@@ -70,4 +70,27 @@ public class TrackerPool
         EntityEntry<TEntity> entry = changeTracker.GetEntry(entity);
         return entry?.DoxDocument;
     }
+
+    public bool MarkAsDeleted<TEntity>(TEntity entity)
+        where TEntity : class
+    {
+        Type entityType = typeof(TEntity);
+
+        bool isTrackerFound = changeTrackers.TryGetValue(entityType, out object tracker);
+
+        if (!isTrackerFound)
+            throw new EntityNotTrackedException(entity);
+
+        ChangeTracker<TEntity> changeTracker = (ChangeTracker<TEntity>)tracker;
+        EntityEntry<TEntity> entry = changeTracker.GetEntry(entity);
+
+        if (entry == null)
+            throw new EntityNotTrackedException(entity);
+
+        if (entry.State == EntityState.Deleted)
+            return false;
+
+        changeTracker.TrackRemove(entity);
+        return true;
+    }
 }

@@ -34,9 +34,9 @@ public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
     public void Create_DocumentWithVariousAttachmentExtensions_RecognizesCorrectCounts()
     {
         // Assert
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -46,11 +46,11 @@ public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
     public void Create_DocumentWithVariousAttachmentExtensions_DocumentContainsAllAttachments()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().HaveCount(4);
-        documentDirectory.DocumentDirectories.Should().BeEmpty();
-        documentDirectory.DocumentFiles.Should().BeEmpty();
+        documentDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        documentDirectory.ChildDocumentFiles.Should().BeEmpty();
         documentDirectory.OrphanFiles.Should().BeEmpty();
         documentDirectory.LabelDirectories.Should().BeEmpty();
     }
@@ -59,7 +59,7 @@ public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
     public void Create_DocumentWithVariousAttachmentExtensions_AllAttachmentsAreRecognized()
     {
         // Assert - Verify all 4 attachments are recognized
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().HaveCount(4);
     }
@@ -68,7 +68,7 @@ public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
     public void Create_DocumentWithVariousAttachmentExtensions_AttachmentsHaveCorrectProperties()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().AllSatisfy(file =>
         {
@@ -82,7 +82,7 @@ public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
     public void Create_DocumentWithVariousAttachmentExtensions_DoxDataIsNotAnAttachment()
     {
         // Assert - Verify dox-data.json is not counted as an attachment
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().HaveCount(4);
         documentDirectory.AttachmentFiles.Should().AllSatisfy(file =>

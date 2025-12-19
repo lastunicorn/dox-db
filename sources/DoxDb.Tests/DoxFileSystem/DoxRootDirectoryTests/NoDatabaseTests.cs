@@ -29,10 +29,10 @@ public sealed class NoDatabaseTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(nonExistentPath);
 
         // Assert
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }
 
@@ -43,10 +43,10 @@ public sealed class NoDatabaseTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }
 }

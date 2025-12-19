@@ -38,10 +38,10 @@ public sealed class LabelInsideDocumentTests : IDisposable
     public void Create_LabelInsideDocument_RecognizesCorrectCounts()
     {
         // Assert
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
     }
@@ -50,7 +50,7 @@ public sealed class LabelInsideDocumentTests : IDisposable
     public void Create_LabelInsideDocument_DocumentHasCorrectProperties()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
 
         customerDocument.Should().NotBeNull();
         customerDocument.DirectoryType.Should().Be(DoxDirectoryType.Document);
@@ -62,13 +62,13 @@ public sealed class LabelInsideDocumentTests : IDisposable
     public void Create_LabelInsideDocument_DocumentContainsLabelAndAttachment()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
 
         customerDocument.LabelDirectories.Should().ContainSingle();
 
         customerDocument.AttachmentFiles.Should().BeEmpty();
-        customerDocument.DocumentDirectories.Should().BeEmpty();
-        customerDocument.DocumentFiles.Should().BeEmpty();
+        customerDocument.ChildDocumentDirectories.Should().BeEmpty();
+        customerDocument.ChildDocumentFiles.Should().BeEmpty();
         customerDocument.OrphanFiles.Should().BeEmpty();
     }
 
@@ -76,7 +76,7 @@ public sealed class LabelInsideDocumentTests : IDisposable
     public void Create_LabelInsideDocument_LabelHasCorrectProperties()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
         DoxDirectory ordersLabel = customerDocument.LabelDirectories[0];
         
         ordersLabel.Should().NotBeNull();
@@ -88,12 +88,12 @@ public sealed class LabelInsideDocumentTests : IDisposable
     public void Create_LabelInsideDocument_LabelContainsTwoDocuments()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
         DoxDirectory ordersLabel = customerDocument.LabelDirectories[0];
         
-        ordersLabel.DocumentDirectories.Should().HaveCount(2);
+        ordersLabel.ChildDocumentDirectories.Should().HaveCount(2);
 
-        ordersLabel.DocumentFiles.Should().BeEmpty();
+        ordersLabel.ChildDocumentFiles.Should().BeEmpty();
         ordersLabel.AttachmentFiles.Should().BeEmpty();
         ordersLabel.OrphanFiles.Should().BeEmpty();
         ordersLabel.LabelDirectories.Should().BeEmpty();
@@ -103,16 +103,16 @@ public sealed class LabelInsideDocumentTests : IDisposable
     public void Create_LabelInsideDocument_ChildDocumentsHaveCorrectProperties()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
         DoxDirectory ordersLabel = customerDocument.LabelDirectories[0];
         
-        DoxDirectory firstOrder = ordersLabel.DocumentDirectories[0];
+        DoxDirectory firstOrder = ordersLabel.ChildDocumentDirectories[0];
         firstOrder.Should().NotBeNull();
         firstOrder.DirectoryType.Should().Be(DoxDirectoryType.Document);
         firstOrder.DocumentType.Should().Be("order");
         firstOrder.Parent.Should().BeSameAs(ordersLabel);
 
-        DoxDirectory secondOrder = ordersLabel.DocumentDirectories[1];
+        DoxDirectory secondOrder = ordersLabel.ChildDocumentDirectories[1];
         secondOrder.Should().NotBeNull();
         secondOrder.DirectoryType.Should().Be(DoxDirectoryType.Document);
         secondOrder.DocumentType.Should().Be("order");

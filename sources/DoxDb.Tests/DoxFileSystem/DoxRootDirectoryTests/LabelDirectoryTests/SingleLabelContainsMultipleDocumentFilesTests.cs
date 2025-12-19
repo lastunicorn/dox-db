@@ -34,8 +34,8 @@ public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
         // Assert
         doxRootDirectory.LabelDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
     }
@@ -46,9 +46,9 @@ public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
 
-        labelDirectory.DocumentFiles.Should().HaveCount(2);
+        labelDirectory.ChildDocumentFiles.Should().HaveCount(2);
 
-        labelDirectory.DocumentDirectories.Should().BeEmpty();
+        labelDirectory.ChildDocumentDirectories.Should().BeEmpty();
         labelDirectory.AttachmentFiles.Should().BeEmpty();
         labelDirectory.OrphanFiles.Should().BeEmpty();
         labelDirectory.LabelDirectories.Should().BeEmpty();
@@ -59,7 +59,7 @@ public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
     {
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
-        DoxFile firstFile = labelDirectory.DocumentFiles[0];
+        DoxFile firstFile = labelDirectory.ChildDocumentFiles[0];
 
         firstFile.Should().NotBeNull();
         firstFile.IsDoxDocument.Should().BeTrue();
@@ -73,7 +73,7 @@ public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
     {
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
-        DoxFile secondFile = labelDirectory.DocumentFiles[1];
+        DoxFile secondFile = labelDirectory.ChildDocumentFiles[1];
 
         secondFile.Should().NotBeNull();
         secondFile.IsDoxDocument.Should().BeTrue();

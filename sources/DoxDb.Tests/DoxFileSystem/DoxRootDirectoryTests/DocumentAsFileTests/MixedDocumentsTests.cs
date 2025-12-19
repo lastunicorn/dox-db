@@ -31,10 +31,10 @@ public sealed class MixedDocumentsTests : IDisposable
     public void Create_MixedDocumentFileAndDirectory_RecognizesCorrectCounts()
     {
         // Assert
-        doxRootDirectory.DocumentFiles.Should().HaveCount(1);
+        doxRootDirectory.ChildDocumentFiles.Should().HaveCount(1);
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
-        doxRootDirectory.DocumentDirectories.Should().HaveCount(1);
+        doxRootDirectory.ChildDocumentDirectories.Should().HaveCount(1);
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }
 
@@ -42,7 +42,7 @@ public sealed class MixedDocumentsTests : IDisposable
     public void Create_MixedDocumentFileAndDirectory_DocumentFileHasCorrectProperties()
     {
         // Assert
-        DoxFile johnDoe = doxRootDirectory.DocumentFiles[0];
+        DoxFile johnDoe = doxRootDirectory.ChildDocumentFiles[0];
         johnDoe.Should().NotBeNull();
         johnDoe.IsDoxDocument.Should().BeTrue();
         johnDoe.IsDoxData.Should().BeFalse();
@@ -54,7 +54,7 @@ public sealed class MixedDocumentsTests : IDisposable
     public void Create_MixedDocumentFileAndDirectory_DocumentDirectoryHasCorrectProperties()
     {
         // Assert
-        DoxDirectory janeSmith = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory janeSmith = doxRootDirectory.ChildDocumentDirectories[0];
         janeSmith.Should().NotBeNull();
         janeSmith.DirectoryType.Should().Be(DoxDirectoryType.Document);
         janeSmith.DocumentType.Should().Be("customer");
@@ -65,11 +65,11 @@ public sealed class MixedDocumentsTests : IDisposable
     public void Create_MixedDocumentFileAndDirectory_DocumentDirectoryIsEmpty()
     {
         // Assert
-        DoxDirectory janeSmith = doxRootDirectory.DocumentDirectories[0];
-        janeSmith.DocumentFiles.Should().BeEmpty();
+        DoxDirectory janeSmith = doxRootDirectory.ChildDocumentDirectories[0];
+        janeSmith.ChildDocumentFiles.Should().BeEmpty();
         janeSmith.AttachmentFiles.Should().BeEmpty();
         janeSmith.OrphanFiles.Should().BeEmpty();
-        janeSmith.DocumentDirectories.Should().BeEmpty();
+        janeSmith.ChildDocumentDirectories.Should().BeEmpty();
         janeSmith.LabelDirectories.Should().BeEmpty();
     }
 }

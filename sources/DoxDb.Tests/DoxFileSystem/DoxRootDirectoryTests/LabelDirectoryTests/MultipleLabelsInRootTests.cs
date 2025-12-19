@@ -41,8 +41,8 @@ public sealed class MultipleLabelsInRootTests : IDisposable
         // Assert
         doxRootDirectory.LabelDirectories.Should().HaveCount(3);
 
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
     }
@@ -85,15 +85,15 @@ public sealed class MultipleLabelsInRootTests : IDisposable
     {
         // Assert - directories are returned in alphabetical order
         DoxDirectory customersLabel = doxRootDirectory.LabelDirectories[0];
-        customersLabel.DocumentDirectories.Should().ContainSingle();
-        customersLabel.DocumentDirectories[0].DocumentType.Should().Be("customer");
+        customersLabel.ChildDocumentDirectories.Should().ContainSingle();
+        customersLabel.ChildDocumentDirectories[0].DocumentType.Should().Be("customer");
 
         DoxDirectory invoicesLabel = doxRootDirectory.LabelDirectories[1];
-        invoicesLabel.DocumentDirectories.Should().ContainSingle();
-        invoicesLabel.DocumentDirectories[0].DocumentType.Should().Be("invoice");
+        invoicesLabel.ChildDocumentDirectories.Should().ContainSingle();
+        invoicesLabel.ChildDocumentDirectories[0].DocumentType.Should().Be("invoice");
 
         DoxDirectory ordersLabel = doxRootDirectory.LabelDirectories[2];
-        ordersLabel.DocumentDirectories.Should().ContainSingle();
-        ordersLabel.DocumentDirectories[0].DocumentType.Should().Be("order");
+        ordersLabel.ChildDocumentDirectories.Should().ContainSingle();
+        ordersLabel.ChildDocumentDirectories[0].DocumentType.Should().Be("order");
     }
 }

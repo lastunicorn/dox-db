@@ -33,8 +33,8 @@ public sealed class SingleLabelContainsOneDocumentTests : IDisposable
         // Assert
         doxRootDirectory.LabelDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
     }
@@ -56,8 +56,8 @@ public sealed class SingleLabelContainsOneDocumentTests : IDisposable
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
 
-        labelDirectory.DocumentDirectories.Should().ContainSingle();
-        labelDirectory.DocumentFiles.Should().BeEmpty();
+        labelDirectory.ChildDocumentDirectories.Should().ContainSingle();
+        labelDirectory.ChildDocumentFiles.Should().BeEmpty();
         labelDirectory.AttachmentFiles.Should().BeEmpty();
         labelDirectory.OrphanFiles.Should().BeEmpty();
         labelDirectory.LabelDirectories.Should().BeEmpty();
@@ -68,7 +68,7 @@ public sealed class SingleLabelContainsOneDocumentTests : IDisposable
     {
         // Assert
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
-        DoxDirectory documentDirectory = labelDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = labelDirectory.ChildDocumentDirectories[0];
         
         documentDirectory.Should().NotBeNull();
         documentDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);

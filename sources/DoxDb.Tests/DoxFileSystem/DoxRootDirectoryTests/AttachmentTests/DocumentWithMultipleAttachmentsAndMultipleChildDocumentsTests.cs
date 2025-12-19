@@ -39,9 +39,9 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_RecognizesCorrectCounts()
     {
         // Assert
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -51,7 +51,7 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_ParentDocumentHasCorrectType()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
 
         customerDocument.Should().NotBeNull();
         customerDocument.DirectoryType.Should().Be(DoxDirectoryType.Document);
@@ -63,11 +63,11 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_ParentDocumentContainsCorrectCounts()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
 
         customerDocument.AttachmentFiles.Should().HaveCount(2);
-        customerDocument.DocumentDirectories.Should().HaveCount(2);
-        customerDocument.DocumentFiles.Should().BeEmpty();
+        customerDocument.ChildDocumentDirectories.Should().HaveCount(2);
+        customerDocument.ChildDocumentFiles.Should().BeEmpty();
         customerDocument.OrphanFiles.Should().BeEmpty();
         customerDocument.LabelDirectories.Should().BeEmpty();
     }
@@ -76,7 +76,7 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_AttachmentsHaveCorrectProperties()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
 
         customerDocument.AttachmentFiles.Should().HaveCount(2);
         customerDocument.AttachmentFiles.Should().AllSatisfy(file =>
@@ -91,9 +91,9 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_ChildDocumentsHaveCorrectTypes()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
 
-        customerDocument.DocumentDirectories.Should().AllSatisfy(dir =>
+        customerDocument.ChildDocumentDirectories.Should().AllSatisfy(dir =>
         {
             dir.DirectoryType.Should().Be(DoxDirectoryType.Document);
             dir.DocumentType.Should().Be("order");
@@ -105,10 +105,10 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_FirstChildDocumentHasAttachment()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
         
         // One of the child documents should have an attachment
-        int totalChildAttachments = customerDocument.DocumentDirectories
+        int totalChildAttachments = customerDocument.ChildDocumentDirectories
             .Sum(d => d.AttachmentFiles.Count);
         
         totalChildAttachments.Should().Be(1);
@@ -118,13 +118,13 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_SecondChildDocumentIsEmpty()
     {
         // Assert
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
         
         // One child should be empty (no attachments, no children)
-        customerDocument.DocumentDirectories.Should().Contain(d => 
+        customerDocument.ChildDocumentDirectories.Should().Contain(d => 
             d.AttachmentFiles.Count == 0 &&
-            d.DocumentDirectories.Count == 0 &&
-            d.DocumentFiles.Count == 0 &&
+            d.ChildDocumentDirectories.Count == 0 &&
+            d.ChildDocumentFiles.Count == 0 &&
             d.OrphanFiles.Count == 0 &&
             d.LabelDirectories.Count == 0);
     }
@@ -133,16 +133,16 @@ public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTest
     public void Create_DocumentWithMultipleAttachmentsAndChildDocuments_ComplexStructureSupported()
     {
         // Assert - This test verifies the overall structure is correctly parsed
-        DoxDirectory customerDocument = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory customerDocument = doxRootDirectory.ChildDocumentDirectories[0];
 
         // Parent has its own attachments
         customerDocument.AttachmentFiles.Should().HaveCount(2);
         
         // Parent has child documents
-        customerDocument.DocumentDirectories.Should().HaveCount(2);
+        customerDocument.ChildDocumentDirectories.Should().HaveCount(2);
         
         // One child has an attachment
-        customerDocument.DocumentDirectories
+        customerDocument.ChildDocumentDirectories
             .SelectMany(d => d.AttachmentFiles)
             .Should().ContainSingle();
     }

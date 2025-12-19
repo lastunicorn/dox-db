@@ -31,8 +31,8 @@ public sealed class EmptyLabelDirectoryTests : IDisposable
         // Assert
         doxRootDirectory.LabelDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
     }
@@ -53,8 +53,8 @@ public sealed class EmptyLabelDirectoryTests : IDisposable
         // Assert
         DoxDirectory emptyLabel = doxRootDirectory.LabelDirectories[0];
 
-        emptyLabel.DocumentDirectories.Should().BeEmpty();
-        emptyLabel.DocumentFiles.Should().BeEmpty();
+        emptyLabel.ChildDocumentDirectories.Should().BeEmpty();
+        emptyLabel.ChildDocumentFiles.Should().BeEmpty();
         emptyLabel.AttachmentFiles.Should().BeEmpty();
         emptyLabel.OrphanFiles.Should().BeEmpty();
         emptyLabel.LabelDirectories.Should().BeEmpty();

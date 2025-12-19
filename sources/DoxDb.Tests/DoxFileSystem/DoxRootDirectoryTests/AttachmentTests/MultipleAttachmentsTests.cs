@@ -32,9 +32,9 @@ public sealed class MultipleAttachmentsTests : IDisposable
     public void Create_DocumentWithMultipleAttachments_RecognizesCorrectCounts()
     {
         // Assert
-        doxRootDirectory.DocumentDirectories.Should().ContainSingle();
+        doxRootDirectory.ChildDocumentDirectories.Should().ContainSingle();
 
-        doxRootDirectory.DocumentFiles.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
@@ -44,7 +44,7 @@ public sealed class MultipleAttachmentsTests : IDisposable
     public void Create_DocumentWithMultipleAttachments_DocumentHasCorrectType()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.Should().NotBeNull();
         documentDirectory.DirectoryType.Should().Be(DoxDirectoryType.Document);
@@ -55,11 +55,11 @@ public sealed class MultipleAttachmentsTests : IDisposable
     public void Create_DocumentWithMultipleAttachments_DocumentContainsMultipleAttachments()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().HaveCount(2);
-        documentDirectory.DocumentDirectories.Should().BeEmpty();
-        documentDirectory.DocumentFiles.Should().BeEmpty();
+        documentDirectory.ChildDocumentDirectories.Should().BeEmpty();
+        documentDirectory.ChildDocumentFiles.Should().BeEmpty();
         documentDirectory.OrphanFiles.Should().BeEmpty();
         documentDirectory.LabelDirectories.Should().BeEmpty();
     }
@@ -68,7 +68,7 @@ public sealed class MultipleAttachmentsTests : IDisposable
     public void Create_DocumentWithMultipleAttachments_AttachmentsHaveCorrectProperties()
     {
         // Assert
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().AllSatisfy(file =>
         {
@@ -82,7 +82,7 @@ public sealed class MultipleAttachmentsTests : IDisposable
     public void Create_DocumentWithMultipleAttachments_AttachmentsHaveCorrectFileNames()
     {
         // Assert - Just verify we have 2 attachments as expected
-        DoxDirectory documentDirectory = doxRootDirectory.DocumentDirectories[0];
+        DoxDirectory documentDirectory = doxRootDirectory.ChildDocumentDirectories[0];
 
         documentDirectory.AttachmentFiles.Should().HaveCount(2);
     }

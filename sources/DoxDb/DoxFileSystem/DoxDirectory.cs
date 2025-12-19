@@ -6,19 +6,19 @@ public class DoxDirectory
 {
     private readonly string path;
 
-    private readonly List<DoxFile> documentFiles = [];
+    private readonly List<DoxFile> childDocumentFiles = [];
     private readonly List<DoxFile> attachmentFiles = [];
     private readonly List<DoxFile> orphanFiles = [];
-    private readonly List<DoxDirectory> documentDirectories = [];
+    private readonly List<DoxDirectory> childDocumentDirectories = [];
     private readonly List<DoxDirectory> labelDirectories = [];
 
-    public IReadOnlyList<DoxFile> DocumentFiles => documentFiles;
+    public IReadOnlyList<DoxFile> ChildDocumentFiles => childDocumentFiles;
 
     public IReadOnlyList<DoxFile> AttachmentFiles => attachmentFiles;
 
     public IReadOnlyList<DoxFile> OrphanFiles => orphanFiles;
 
-    public IReadOnlyList<DoxDirectory> DocumentDirectories => documentDirectories;
+    public IReadOnlyList<DoxDirectory> ChildDocumentDirectories => childDocumentDirectories;
 
     public IReadOnlyList<DoxDirectory> LabelDirectories => labelDirectories;
 
@@ -28,7 +28,16 @@ public class DoxDirectory
 
     public string DocumentName { get; private set; }
 
+    public string LabelName { get; private set; }
+
     public DoxDirectory Parent { get; set; }
+
+    public bool HasDependencies =>
+        childDocumentFiles.Count != 0 ||
+        attachmentFiles.Count != 0 ||
+        orphanFiles.Count != 0 ||
+        childDocumentDirectories.Count != 0 |
+        labelDirectories.Count != 0;
 
     public DoxDirectory(string path, bool isRoot = false)
     {
@@ -47,27 +56,22 @@ public class DoxDirectory
         if (!Directory.Exists(path))
             return;
 
-        IEnumerable<DoxFile> doxFiles = Directory.GetFiles(path)
-               .Select(x => new DoxFile(x));
+        DoxDirectoryAnalyzer analyzer = new(path);
 
-        foreach (DoxFile doxFile in doxFiles)
-        {
-            if (doxFile.IsDoxDocument)
-                documentFiles.Add(doxFile);
-            else
-                orphanFiles.Add(doxFile);
-        }
+        foreach (DoxFile doxFile in analyzer.ChildDocumentFiles)
+            childDocumentFiles.Add(doxFile);
 
-        IEnumerable<DoxDirectory> doxDirectories = Directory.GetDirectories(path)
-           .Select(x => new DoxDirectory(x));
+        foreach (DoxFile doxFile in analyzer.DependentFiles)
+            orphanFiles.Add(doxFile);
 
-        foreach (DoxDirectory doxDirectory in doxDirectories)
-        {
-            if (doxDirectory.DirectoryType == DoxDirectoryType.Document)
-                documentDirectories.Add(doxDirectory);
-            else
-                labelDirectories.Add(doxDirectory);
-        }
+        if (analyzer.DataFile != null)
+            orphanFiles.Add(analyzer.DataFile);
+
+        foreach (DoxDirectory doxDirectory in analyzer.ChildDocumentDirectories)
+            childDocumentDirectories.Add(doxDirectory);
+
+        foreach (DoxDirectory doxDirectory in analyzer.LabelDirectories)
+            labelDirectories.Add(doxDirectory);
     }
 
     private void AnalyzeAsNormal()
@@ -75,49 +79,20 @@ public class DoxDirectory
         if (!Directory.Exists(path))
             return;
 
-        DirectoryType = DoxDirectoryType.Label;
+        DirectoryType = DoxDirectoryType.Unknown;
 
-        IEnumerable<DoxFile> doxFiles = Directory.GetFiles(path)
-               .Select(x => new DoxFile(x));
+        DoxDirectoryAnalyzer analyzer = new(path);
 
-        foreach (DoxFile doxFile in doxFiles)
+        if (analyzer.DataFile != null)
         {
-            if (doxFile.IsDoxData)
-            {
-                DirectoryType = DoxDirectoryType.Document;
-            }
-            else if (doxFile.IsDoxDocument)
-            {
-                doxFile.Parent = this;
-                documentFiles.Add(doxFile);
-            }
-            else if (DirectoryType == DoxDirectoryType.Document)
+            DirectoryType = DoxDirectoryType.Document;
+
+            foreach (DoxFile doxFile in analyzer.DependentFiles)
             {
                 doxFile.Parent = this;
                 attachmentFiles.Add(doxFile);
             }
-            else
-            {
-                doxFile.Parent = this;
-                orphanFiles.Add(doxFile);
-            }
-        }
 
-        IEnumerable<DoxDirectory> doxDirectories = Directory.GetDirectories(path)
-           .Select(x => new DoxDirectory(x));
-
-        foreach (DoxDirectory doxDirectory in doxDirectories)
-        {
-            doxDirectory.Parent = this;
-
-            if (doxDirectory.DirectoryType == DoxDirectoryType.Document)
-                documentDirectories.Add(doxDirectory);
-            else
-                labelDirectories.Add(doxDirectory);
-        }
-
-        if (DirectoryType == DoxDirectoryType.Document)
-        {
             string directoryName = Path.GetFileName(path);
 
             int pos = directoryName.IndexOf('-');
@@ -128,18 +103,93 @@ public class DoxDirectory
                 DocumentName = directoryName[(pos + 1)..];
             }
         }
+        else
+        {
+            DirectoryType = DoxDirectoryType.Label;
+
+            foreach (DoxFile doxFile in analyzer.DependentFiles)
+            {
+                doxFile.Parent = this;
+                orphanFiles.Add(doxFile);
+            }
+
+            LabelName = Path.GetFileName(path);
+        }
+
+        foreach (DoxFile doxFile in analyzer.ChildDocumentFiles)
+        {
+            doxFile.Parent = this;
+            childDocumentFiles.Add(doxFile);
+        }
+
+        foreach (DoxDirectory doxDirectory in analyzer.ChildDocumentDirectories)
+        {
+            doxDirectory.Parent = this;
+            childDocumentDirectories.Add(doxDirectory);
+        }
+
+        foreach (DoxDirectory doxDirectory in analyzer.LabelDirectories)
+        {
+            doxDirectory.Parent = this;
+            labelDirectories.Add(doxDirectory);
+        }
     }
 
-    internal Stream OpenDataStreamForRead()
+    public Stream OpenDataStreamForRead()
     {
         string filePath = Path.Combine(path, "dox-data.json");
         return File.OpenRead(filePath);
     }
 
-    internal BackupStream OpenDataStreamForWrite()
+    public BackupStream OpenDataStreamForWrite()
     {
         string filePath = Path.Combine(path, "dox-data.json");
         return new BackupStream(filePath);
+    }
+
+    public bool Delete(bool force = false)
+    {
+        switch (DirectoryType)
+        {
+            case DoxDirectoryType.Root:
+                throw new DeleteRootException(this);
+
+            case DoxDirectoryType.Label:
+                return DeleteLabelDirectory(force);
+
+            case DoxDirectoryType.Document:
+                return DeleteDocumentDirectory(force);
+
+            case DoxDirectoryType.Unknown:
+                throw new InvalidOperationException("Unknown directory type.");
+
+            default:
+                throw new InvalidOperationException("Invalid directory type.");
+        }
+    }
+
+    private bool DeleteLabelDirectory(bool force)
+    {
+        if (!Directory.Exists(path))
+            return false;
+
+        if (HasDependencies && !force)
+            throw new LabelHasDependenciesException(this);
+
+        Directory.Delete(path, recursive: true);
+        return true;
+    }
+
+    private bool DeleteDocumentDirectory(bool force)
+    {
+        if (!Directory.Exists(path))
+            return false;
+
+        if (HasDependencies && !force)
+            throw new DocumentHasDependenciesException(this);
+
+        Directory.Delete(path, recursive: true);
+        return true;
     }
 
     public override string ToString()

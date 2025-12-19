@@ -64,14 +64,25 @@ public class DoxFile
         return fileName.Substring(startIndex, endIndex - startIndex);
     }
 
-    internal Stream OpenDataStreamForRead()
+    public Stream OpenDataStreamForRead()
     {
         return File.OpenRead(path);
     }
 
-    internal BackupStream OpenDataStreamForWrite()
+    public BackupStream OpenDataStreamForWrite()
     {
         return new BackupStream(path);
+    }
+
+    public bool Delete()
+    {
+        if (File.Exists(path))
+        {
+            File.Delete(path);
+            return true;
+        }
+
+        return false;
     }
 
     public override string ToString()

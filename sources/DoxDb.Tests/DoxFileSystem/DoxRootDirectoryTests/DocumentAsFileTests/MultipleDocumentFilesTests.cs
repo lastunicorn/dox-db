@@ -30,10 +30,10 @@ public sealed class MultipleDocumentFilesTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        doxRootDirectory.DocumentFiles.Should().HaveCount(3);
+        doxRootDirectory.ChildDocumentFiles.Should().HaveCount(3);
         doxRootDirectory.AttachmentFiles.Should().BeEmpty();
         doxRootDirectory.OrphanFiles.Should().BeEmpty();
-        doxRootDirectory.DocumentDirectories.Should().BeEmpty();
+        doxRootDirectory.ChildDocumentDirectories.Should().BeEmpty();
         doxRootDirectory.LabelDirectories.Should().BeEmpty();
     }
 
@@ -48,8 +48,8 @@ public sealed class MultipleDocumentFilesTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        doxRootDirectory.DocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "john-doe");
-        doxRootDirectory.DocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "jane-smith");
+        doxRootDirectory.ChildDocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "john-doe");
+        doxRootDirectory.ChildDocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "jane-smith");
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public sealed class MultipleDocumentFilesTests : IDisposable
         DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
 
         // Assert
-        doxRootDirectory.DocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "john-doe");
-        doxRootDirectory.DocumentFiles.Should().Contain(x => x.DocumentType == "order" && x.DocumentName == "12345");
+        doxRootDirectory.ChildDocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "john-doe");
+        doxRootDirectory.ChildDocumentFiles.Should().Contain(x => x.DocumentType == "order" && x.DocumentName == "12345");
     }
 }
