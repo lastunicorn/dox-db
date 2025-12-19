@@ -3,7 +3,6 @@
 namespace DustInTheWind.DoxDb.EntityPersisting;
 
 internal class JsonPersister<TEntity> : EntityPersisterBase<TEntity>
-    where TEntity : class
 {
     private readonly JsonSerializerOptions jsonSerializerOptions = new()
     {

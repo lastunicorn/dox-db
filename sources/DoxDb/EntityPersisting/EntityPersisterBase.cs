@@ -3,7 +3,6 @@
 namespace DustInTheWind.DoxDb.EntityPersisting;
 
 public abstract class EntityPersisterBase<TEntity> : IEntityPersister<TEntity>
-    where TEntity : class
 {
     public TEntity ReadEntity(DoxDocument doxDocument)
     {
