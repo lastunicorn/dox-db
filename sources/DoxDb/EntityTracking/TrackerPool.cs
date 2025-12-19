@@ -93,4 +93,21 @@ public class TrackerPool
         changeTracker.TrackRemove(entity);
         return true;
     }
+
+    public void MarkAsAdded<TEntity>(TEntity entity, DoxDocument doxDocument)
+        where TEntity : class
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+        ArgumentNullException.ThrowIfNull(doxDocument);
+
+        Type entityType = typeof(TEntity);
+
+        ChangeTracker<TEntity> changeTracker = GetOrCreateTracker<TEntity>();
+        EntityEntry<TEntity> entry = changeTracker.GetEntry(entity);
+
+        if (entry != null)
+            throw new InvalidOperationException($"Entity of type {entityType.FullName} is already being tracked.");
+
+        changeTracker.TrackAdd(entity, doxDocument);
+    }
 }

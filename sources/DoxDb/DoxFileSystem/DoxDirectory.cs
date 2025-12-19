@@ -143,6 +143,9 @@ public class DoxDirectory
 
     public BackupStream OpenDataStreamForWrite()
     {
+        if (!Directory.Exists(path))
+            Directory.CreateDirectory(path);
+
         string filePath = Path.Combine(path, "dox-data.json");
         return new BackupStream(filePath);
     }

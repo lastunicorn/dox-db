@@ -15,7 +15,14 @@ internal class Program
         IEnumerable<Order> rootOrders = database.Get<Order>();
         Display(rootOrders);
 
-        //DeleteSomething(database);
+        // joe - customer file in root
+        // jane - customer directory in root
+        // bill - customer directory in label1
+
+        //DeleteCustomer(database, "joe");
+        //DeleteOrdersFrom(database, "joe");
+
+        AddCustomerInRoot(database);
 
         await database.CommitChangesAsync();
     }
@@ -38,16 +45,51 @@ internal class Program
             Console.WriteLine("order: " + order);
     }
 
-    private static void DeleteSomething(DemoDatabase database)
+    private static void DeleteCustomer(DemoDatabase database, string customerId)
+    {
+        Customer customer = database.Get<Customer>()
+            .First(x => x.Id == customerId);
+
+        database.Delete(customer);
+    }
+
+    private static void DeleteOrdersFrom(DemoDatabase database, string customerId)
     {
         Customer joe = database.Get<Customer>()
-                    .First(x => x.Id == "bill");
-
-        //database.Delete(joe);
+            .First(x => x.Id == customerId);
 
         IEnumerable<Order> orders = database.Get<Order, Customer>(joe);
 
         foreach (Order order in orders)
             database.Delete(order);
     }
+
+    private static void AddCustomerInRoot(DemoDatabase database)
+    {
+        Customer customer = new()
+        {
+            Id = "susan",
+            FirstName = "Susan",
+            LastName = "Smith",
+            Age = 28
+        };
+
+        database.Add(customer, "susan");
+    }
+
+    //private static void AddOrderInCustomer(DemoDatabase database, string customerId)
+    //{
+    //    Customer customer = database.Get<Customer>()
+    //        .First(x => x.Id == customerId);
+
+    //    Order order = new()
+    //    {
+    //        Id = "order-007",
+    //        Date = DateOnly.FromDateTime(DateTime.Now),
+    //        Product = "Tablet",
+    //        Price = 299.99f
+    //    };
+
+    //    database.Add(order, customer);
+    //}
 }

@@ -88,10 +88,21 @@ public class DoxDatabase
     public bool Delete<TEntity>(TEntity entity)
         where TEntity : class
     {
-        if (entity == null)
-            throw new ArgumentNullException(nameof(entity));
+        ArgumentNullException.ThrowIfNull(entity);
 
         return trackers.MarkAsDeleted(entity);
+    }
+
+    public void Add<TEntity>(TEntity entity, string name)
+        where TEntity : class
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+        ArgumentNullException.ThrowIfNull(name);
+
+        string enntityType = entity.GetType().Name.ToLower();
+        DoxDocument doxDocument = new(enntityType, name, rootPath);
+        
+        trackers.MarkAsAdded(entity, doxDocument);
     }
 
     /// <summary>
@@ -153,8 +164,11 @@ public class DoxDatabase
             switch (changeEntry.State)
             {
                 case EntityState.Added:
-                    //await entityPersister.PersistAddedAsync(change.Entity, cancellationToken);
-                    break;
+                    {
+                        DoxDocument doxDocument = changeEntry.DoxDocument;
+                        entityPersister.WriteEntity(changeEntry.Entity, doxDocument);
+                        break;
+                    }
 
                 case EntityState.Modified:
                     {

@@ -27,11 +27,12 @@ public class ChangeTracker<TEntity>
     /// Starts tracking an entity as added.
     /// </summary>
     /// <param name="entity">The entity to track as added.</param>
-    public void TrackAdd(TEntity entity)
+    public void TrackAdd(TEntity entity, DoxDocument doxDocument)
     {
         ArgumentNullException.ThrowIfNull(entity);
+        ArgumentNullException.ThrowIfNull(doxDocument);
 
-        entries[entity] = new EntityEntry<TEntity>(entity, null, EntityState.Added);
+        entries[entity] = new EntityEntry<TEntity>(entity, doxDocument, EntityState.Added);
     }
 
     /// <summary>
@@ -41,6 +42,7 @@ public class ChangeTracker<TEntity>
     public void TrackEntity(TEntity entity, DoxDocument doxDocument)
     {
         ArgumentNullException.ThrowIfNull(entity);
+        ArgumentNullException.ThrowIfNull(doxDocument);
 
         if (entries.ContainsKey(entity))
             return;

@@ -5,7 +5,7 @@ namespace DustInTheWind.DoxDb;
 public class DoxDocument
 {
     private readonly DoxFile underlyingFile;
-    private readonly DoxDirectory underlyingDirectory;
+    private DoxDirectory underlyingDirectory;
 
     private DoxDocument parent;
 
@@ -48,9 +48,17 @@ public class DoxDocument
         Name = underlyingDirectory.DocumentName;
     }
 
-    public DoxDocument()
+    public DoxDocument(string type, string name, string parentPath)
     {
+        ArgumentNullException.ThrowIfNull(parentPath);
+
+        Type = type ?? throw new ArgumentNullException(nameof(type));
+        Name = name ?? throw new ArgumentNullException(nameof(name));
+
         Children = new DoxDocumentCollection(this);
+
+        string fullPath = Path.Combine(parentPath, $"{type}-{name}");
+        underlyingDirectory = new DoxDirectory(fullPath);
     }
 
     public Stream OpenDataStreamForRead()
