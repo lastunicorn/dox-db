@@ -3,9 +3,9 @@ namespace DustInTheWind.DoxDb.EntityPersisting;
 
 public interface IEntityPersister<TEntity>
 {
-    TEntity ReadEntity(DoxDocument doxDocument);
+    TEntity Read(DoxDocument doxDocument);
 
-    void WriteEntity(TEntity entity, DoxDocument doxDocument);
+    void Write(TEntity entity, DoxDocument doxDocument);
 
     bool Delete(DoxDocument doxDocument);
 }

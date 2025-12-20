@@ -4,7 +4,7 @@ namespace DustInTheWind.DoxDb.EntityPersisting;
 
 public abstract class EntityPersisterBase<TEntity> : IEntityPersister<TEntity>
 {
-    public TEntity ReadEntity(DoxDocument doxDocument)
+    public TEntity Read(DoxDocument doxDocument)
     {
         ArgumentNullException.ThrowIfNull(doxDocument);
 
@@ -15,7 +15,7 @@ public abstract class EntityPersisterBase<TEntity> : IEntityPersister<TEntity>
 
     protected abstract TEntity DeserializeEntity(Stream stream, DoxDocument doxDocument);
 
-    public void WriteEntity(TEntity entity, DoxDocument doxDocument)
+    public void Write(TEntity entity, DoxDocument doxDocument)
     {
         ArgumentNullException.ThrowIfNull(entity);
         ArgumentNullException.ThrowIfNull(doxDocument);

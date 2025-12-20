@@ -22,18 +22,18 @@ public class TrackerPool
     /// </summary>
     /// <typeparam name="T">The entity type to track.</typeparam>
     /// <returns>A change tracker for the specified entity type.</returns>
-    public ChangeTracker<T> GetOrCreateTracker<T>()
+    public Tracker<T> GetOrCreateTracker<T>()
         where T : class
     {
         Type entityType = typeof(T);
 
         if (!changeTrackers.TryGetValue(entityType, out object tracker))
         {
-            tracker = new ChangeTracker<T>();
+            tracker = new Tracker<T>();
             changeTrackers[entityType] = tracker;
         }
 
-        return (ChangeTracker<T>)tracker;
+        return (Tracker<T>)tracker;
     }
 
     /// <summary>
@@ -41,13 +41,13 @@ public class TrackerPool
     /// </summary>
     /// <typeparam name="T">The entity type to track.</typeparam>
     /// <returns>A change tracker for the specified entity type, or null if no tracker exists.</returns>
-    public ChangeTracker<T> GetTracker<T>()
+    public Tracker<T> GetTracker<T>()
         where T : class
     {
         Type entityType = typeof(T);
 
         if (changeTrackers.TryGetValue(entityType, out object tracker))
-            return (ChangeTracker<T>)tracker;
+            return (Tracker<T>)tracker;
 
         return null;
     }
@@ -62,12 +62,12 @@ public class TrackerPool
         if (!isTrackerFound)
             return null;
 
-        ChangeTracker<TEntity> changeTracker = (ChangeTracker<TEntity>)tracker;
+        Tracker<TEntity> changeTracker = (Tracker<TEntity>)tracker;
 
         if (tracker == null)
             return null;
 
-        EntityEntry<TEntity> entry = changeTracker.GetEntry(entity);
+        TrackerEntry<TEntity> entry = changeTracker.GetEntry(entity);
         return entry?.DoxDocument;
     }
 
@@ -81,8 +81,8 @@ public class TrackerPool
         if (!isTrackerFound)
             throw new EntityNotTrackedException(entity);
 
-        ChangeTracker<TEntity> changeTracker = (ChangeTracker<TEntity>)tracker;
-        EntityEntry<TEntity> entry = changeTracker.GetEntry(entity);
+        Tracker<TEntity> changeTracker = (Tracker<TEntity>)tracker;
+        TrackerEntry<TEntity> entry = changeTracker.GetEntry(entity);
 
         if (entry == null)
             throw new EntityNotTrackedException(entity);
@@ -102,8 +102,8 @@ public class TrackerPool
 
         Type entityType = typeof(TEntity);
 
-        ChangeTracker<TEntity> changeTracker = GetOrCreateTracker<TEntity>();
-        EntityEntry<TEntity> entry = changeTracker.GetEntry(entity);
+        Tracker<TEntity> changeTracker = GetOrCreateTracker<TEntity>();
+        TrackerEntry<TEntity> entry = changeTracker.GetEntry(entity);
 
         if (entry != null)
             throw new InvalidOperationException($"Entity of type {entityType.FullName} is already being tracked.");

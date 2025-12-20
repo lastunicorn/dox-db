@@ -12,6 +12,8 @@ public class DoxDirectory
     private readonly List<DoxDirectory> childDocumentDirectories = [];
     private readonly List<DoxDirectory> labelDirectories = [];
 
+    public string DirectoryPath => path;
+
     public IReadOnlyList<DoxFile> ChildDocumentFiles => childDocumentFiles;
 
     public IReadOnlyList<DoxFile> AttachmentFiles => attachmentFiles;

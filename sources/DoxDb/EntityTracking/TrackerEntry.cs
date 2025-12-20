@@ -6,7 +6,7 @@ namespace DustInTheWind.DoxDb.EntityTracking;
 /// Represents the state and change tracking information for an entity.
 /// </summary>
 /// <typeparam name="T">The entity type that implements IEntity</typeparam>
-public class EntityEntry<T> where T : class
+public class TrackerEntry<T> where T : class
 {
     private readonly Dictionary<string, object> originalValues = [];
     private readonly Dictionary<string, PropertyInfo> propertyInfoCache = [];
@@ -19,8 +19,11 @@ public class EntityEntry<T> where T : class
 
     public IReadOnlyDictionary<string, object> OriginalValues => originalValues;
 
-    public EntityEntry(T entity, DoxDocument doxDocument, EntityState state = EntityState.Unchanged)
+    public TrackerEntry(T entity, DoxDocument doxDocument, EntityState state = EntityState.Unchanged)
     {
+        if (!Enum.IsDefined(state))
+            throw new System.ComponentModel.InvalidEnumArgumentException(nameof(state), (int)state, typeof(EntityState));
+
         Entity = entity ?? throw new ArgumentNullException(nameof(entity));
         DoxDocument = doxDocument ?? throw new ArgumentNullException(nameof(doxDocument));
         State = state;
@@ -36,10 +39,7 @@ public class EntityEntry<T> where T : class
             TakeSnapshot();
     }
 
-    /// <summary>
-    /// Takes a snapshot of the current entity property values.
-    /// </summary>
-    public void TakeSnapshot()
+    private void TakeSnapshot()
     {
         originalValues.Clear();
 
@@ -59,15 +59,15 @@ public class EntityEntry<T> where T : class
         if (State == EntityState.Added || State == EntityState.Deleted)
             return true;
 
-        foreach (KeyValuePair<string, PropertyInfo> kvp in propertyInfoCache)
-        {
-            if (IsPropertyModified(kvp.Key))
-            {
-                if (State == EntityState.Unchanged)
-                    State = EntityState.Modified;
+        bool hasModifiedProperties = propertyInfoCache
+            .Any(x => IsPropertyModified(x.Key));
 
-                return true;
-            }
+        if (hasModifiedProperties)
+        {
+            if (State == EntityState.Unchanged)
+                State = EntityState.Modified;
+
+            return true;
         }
 
         if (State == EntityState.Modified)
@@ -76,12 +76,7 @@ public class EntityEntry<T> where T : class
         return false;
     }
 
-    /// <summary>
-    /// Checks if a specific property has been modified.
-    /// </summary>
-    /// <param name="propertyName">The name of the property to check.</param>
-    /// <returns>True if the property has been modified, false otherwise.</returns>
-    public bool IsPropertyModified(string propertyName)
+    private bool IsPropertyModified(string propertyName)
     {
         if (!propertyInfoCache.TryGetValue(propertyName, out var propertyInfo))
             return false;
@@ -89,7 +84,7 @@ public class EntityEntry<T> where T : class
         if (!originalValues.TryGetValue(propertyName, out var originalValue))
             return false;
 
-        var currentValue = propertyInfo.GetValue(Entity);
+        object currentValue = propertyInfo.GetValue(Entity);
         return !ValuesEqual(originalValue, currentValue);
     }
 
@@ -114,12 +109,8 @@ public class EntityEntry<T> where T : class
         State = EntityState.Unchanged;
     }
 
-    /// <summary>
-    /// Compares two values for equality, handling null values and different types appropriately.
-    /// </summary>
     private static bool ValuesEqual(object value1, object value2)
     {
-        // Handle null cases
         if (value1 == null && value2 == null)
             return true;
 

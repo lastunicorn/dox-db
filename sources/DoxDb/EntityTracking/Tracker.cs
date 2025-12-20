@@ -6,10 +6,10 @@ namespace DustInTheWind.DoxDb.EntityTracking;
 /// with stored snapshots to detect modifications.
 /// </summary>
 /// <typeparam name="TEntity">The entity type that implements IEntity</typeparam>
-public class ChangeTracker<TEntity>
+public class Tracker<TEntity>
     where TEntity : class
 {
-    private readonly Dictionary<object, EntityEntry<TEntity>> entries = [];
+    private readonly Dictionary<object, TrackerEntry<TEntity>> entries = [];
 
     /// <summary>
     /// Gets whether there are any tracked changes.
@@ -32,7 +32,7 @@ public class ChangeTracker<TEntity>
         ArgumentNullException.ThrowIfNull(entity);
         ArgumentNullException.ThrowIfNull(doxDocument);
 
-        entries[entity] = new EntityEntry<TEntity>(entity, doxDocument, EntityState.Added);
+        entries[entity] = new TrackerEntry<TEntity>(entity, doxDocument, EntityState.Added);
     }
 
     /// <summary>
@@ -47,7 +47,7 @@ public class ChangeTracker<TEntity>
         if (entries.ContainsKey(entity))
             return;
 
-        entries[entity] = new EntityEntry<TEntity>(entity, doxDocument, EntityState.Unchanged);
+        entries[entity] = new TrackerEntry<TEntity>(entity, doxDocument, EntityState.Unchanged);
     }
 
     /// <summary>
@@ -58,7 +58,7 @@ public class ChangeTracker<TEntity>
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        if (entries.TryGetValue(entity, out EntityEntry<TEntity> existingEntry))
+        if (entries.TryGetValue(entity, out TrackerEntry<TEntity> existingEntry))
         {
             switch (existingEntry.State)
             {
@@ -90,7 +90,7 @@ public class ChangeTracker<TEntity>
     /// </summary>
     public void DetectChanges()
     {
-        foreach (EntityEntry<TEntity> entry in entries.Values)
+        foreach (TrackerEntry<TEntity> entry in entries.Values)
             entry.DetectChanges();
     }
 
@@ -117,11 +117,11 @@ public class ChangeTracker<TEntity>
     /// </summary>
     /// <param name="entity">The entity.</param>
     /// <returns>The entity entry, or null if not found.</returns>
-    public EntityEntry<TEntity> GetEntry(TEntity entity)
+    public TrackerEntry<TEntity> GetEntry(TEntity entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        bool success = entries.TryGetValue(entity, out EntityEntry<TEntity> entry);
+        bool success = entries.TryGetValue(entity, out TrackerEntry<TEntity> entry);
 
         return success
             ? entry
@@ -136,9 +136,9 @@ public class ChangeTracker<TEntity>
     {
         List<object> entriesToRemove = [];
 
-        foreach (KeyValuePair<object, EntityEntry<TEntity>> kvp in entries)
+        foreach (KeyValuePair<object, TrackerEntry<TEntity>> kvp in entries)
         {
-            EntityEntry<TEntity> entry = kvp.Value;
+            TrackerEntry<TEntity> entry = kvp.Value;
 
             switch (entry.State)
             {

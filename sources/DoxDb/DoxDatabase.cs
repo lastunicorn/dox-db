@@ -77,9 +77,9 @@ public class DoxDatabase
         where T : class
     {
         IEntityPersister<T> persister = Persisters.GetPersisterInstance<T>();
-        T entity = persister.ReadEntity(doxDocument);
+        T entity = persister.Read(doxDocument);
 
-        ChangeTracker<T> tracker = trackers.GetOrCreateTracker<T>();
+        Tracker<T> tracker = trackers.GetOrCreateTracker<T>();
         tracker.TrackEntity(entity, doxDocument);
 
         return entity;
@@ -102,6 +102,28 @@ public class DoxDatabase
         string enntityType = entity.GetType().Name.ToLower();
         DoxDocument doxDocument = new(enntityType, name, rootPath);
         
+        trackers.MarkAsAdded(entity, doxDocument);
+    }
+
+    public void Add<TEntity, TParent>(TEntity entity, string name, TParent parent)
+        where TEntity : class
+        where TParent : class
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(parent);
+
+        DoxDocument parentDocument = trackers.FindDocumentFor(parent);
+
+        if (parentDocument == null)
+            throw new InvalidOperationException("The parent entity is not tracked in the database.");
+
+        string documentType = entity.GetType().Name.ToLower();
+        string parentDocumentPath = parentDocument.FullPath ?? throw new InvalidOperationException("Parent document has no path.");
+
+        DoxDocument doxDocument = new(documentType, name, parentDocumentPath);
+        parentDocument.Children.Add(doxDocument);
+
         trackers.MarkAsAdded(entity, doxDocument);
     }
 
@@ -152,7 +174,7 @@ public class DoxDatabase
     /// <param name="tracker">The change tracker containing entities to persist.</param>
     /// <param name="cancellationToken">Cancellation token for async operations.</param>
     /// <returns>A task representing the async operation.</returns>
-    private async Task PersistChangesForTrackerInternalAsync<TEntity>(ChangeTracker<TEntity> tracker, CancellationToken cancellationToken = default)
+    private async Task PersistChangesForTrackerInternalAsync<TEntity>(Tracker<TEntity> tracker, CancellationToken cancellationToken = default)
         where TEntity : class
     {
         IEntityPersister<TEntity> entityPersister = Persisters.GetPersisterInstance<TEntity>();
@@ -166,14 +188,14 @@ public class DoxDatabase
                 case EntityState.Added:
                     {
                         DoxDocument doxDocument = changeEntry.DoxDocument;
-                        entityPersister.WriteEntity(changeEntry.Entity, doxDocument);
+                        entityPersister.Write(changeEntry.Entity, doxDocument);
                         break;
                     }
 
                 case EntityState.Modified:
                     {
                         DoxDocument doxDocument = changeEntry.DoxDocument;
-                        entityPersister.WriteEntity(changeEntry.Entity, doxDocument);
+                        entityPersister.Write(changeEntry.Entity, doxDocument);
                         break;
                     }
 

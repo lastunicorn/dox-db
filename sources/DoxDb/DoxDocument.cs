@@ -13,6 +13,20 @@ public class DoxDocument
 
     public string Name { get; }
 
+    public string FullPath
+    {
+        get
+        {
+            if (underlyingFile != null)
+                return Path.GetDirectoryName(underlyingFile.FilePath);
+
+            if (underlyingDirectory != null)
+                return underlyingDirectory.DirectoryPath;
+
+            return null;
+        }
+    }
+
     public DoxDocument Parent
     {
         get => parent;
@@ -34,18 +48,20 @@ public class DoxDocument
     {
         this.underlyingFile = underlyingFile ?? throw new ArgumentNullException(nameof(underlyingFile));
 
-        Children = new DoxDocumentCollection(this);
         Type = underlyingFile.DocumentType;
         Name = underlyingFile.DocumentName;
+
+        Children = new DoxDocumentCollection(this);
     }
 
     public DoxDocument(DoxDirectory underlyingDirectory)
     {
         this.underlyingDirectory = underlyingDirectory ?? throw new ArgumentNullException(nameof(underlyingDirectory));
 
-        Children = new DoxDocumentCollection(this);
         Type = underlyingDirectory.DocumentType;
         Name = underlyingDirectory.DocumentName;
+
+        Children = new DoxDocumentCollection(this);
     }
 
     public DoxDocument(string type, string name, string parentPath)

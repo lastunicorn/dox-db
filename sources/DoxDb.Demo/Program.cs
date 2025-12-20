@@ -77,19 +77,19 @@ internal class Program
         database.Add(customer, "susan");
     }
 
-    //private static void AddOrderInCustomer(DemoDatabase database, string customerId)
-    //{
-    //    Customer customer = database.Get<Customer>()
-    //        .First(x => x.Id == customerId);
+    private static void AddOrderInCustomer(DemoDatabase database, string customerId)
+    {
+        Customer customer = database.Get<Customer>()
+            .First(x => x.Id == customerId);
 
-    //    Order order = new()
-    //    {
-    //        Id = "order-007",
-    //        Date = DateOnly.FromDateTime(DateTime.Now),
-    //        Product = "Tablet",
-    //        Price = 299.99f
-    //    };
+        Order order = new()
+        {
+            Id = "order-007",
+            Date = DateOnly.FromDateTime(DateTime.Now),
+            Product = "Tablet",
+            Price = 299.99f
+        };
 
-    //    database.Add(order, customer);
-    //}
+        database.Add(order, "order-007", customer);
+    }
 }

@@ -8,6 +8,8 @@ public class DoxFile
     private const string DocumentExtension = ".json";
     private readonly string path;
 
+    public string FilePath => path;
+
     public bool IsDoxData { get; }
 
     public bool IsDoxDocument { get; }
