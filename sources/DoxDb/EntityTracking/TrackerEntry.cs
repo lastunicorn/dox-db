@@ -17,8 +17,6 @@ public class TrackerEntry<T> where T : class
 
     public DoxDocument DoxDocument { get; }
 
-    public IReadOnlyDictionary<string, object> OriginalValues => originalValues;
-
     public TrackerEntry(T entity, DoxDocument doxDocument, EntityState state = EntityState.Unchanged)
     {
         if (!Enum.IsDefined(state))
@@ -86,15 +84,6 @@ public class TrackerEntry<T> where T : class
 
         object currentValue = propertyInfo.GetValue(Entity);
         return !ValuesEqual(originalValue, currentValue);
-    }
-
-    /// <summary>
-    /// Gets the list of modified property names.
-    /// </summary>
-    /// <returns>A collection of property names that have been modified.</returns>
-    public IEnumerable<string> GetModifiedProperties()
-    {
-        return propertyInfoCache.Keys.Where(IsPropertyModified);
     }
 
     /// <summary>
