@@ -1,12 +1,12 @@
 using DustInTheWind.DoxDb.Tests.Infrastructure;
 using FluentAssertions;
 
-namespace DustInTheWind.DoxDb.Tests.DoxDatabaseTests;
+namespace DustInTheWind.DoxDb.Tests.StorageCrawlerTests;
 
 public sealed class DocumentWithOneChild : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxDatabase doxDatabase;
+    private readonly StorageCrawler storageCrawler;
 
     public DocumentWithOneChild()
     {
@@ -19,10 +19,10 @@ public sealed class DocumentWithOneChild : IDisposable
         temporaryDatabase.CreateSubdirectory("customer-john/order-123");
         temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-123");
 
-        doxDatabase = new DoxDatabase(temporaryDatabase.RootPath);
+        storageCrawler = new StorageCrawler(temporaryDatabase.RootPath);
 
         // Act
-        doxDatabase.Load();
+        storageCrawler.Run();
     }
 
     public void Dispose()
@@ -33,13 +33,13 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void HasOneRootDocument()
     {
-        doxDatabase.Documents.Should().ContainSingle();
+        storageCrawler.Documents.Should().ContainSingle();
     }
 
     [Fact]
     public void RootDocumentHasCorrectType()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Type.Should().Be("customer");
     }
@@ -47,7 +47,7 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void RootDocumentHasCorrectName()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Name.Should().Be("john");
     }
@@ -55,7 +55,7 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void RootDocumentHasNoParent()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Parent.Should().BeNull();
     }
@@ -63,7 +63,7 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void RootDocumentHasOneChild()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Children.Should().ContainSingle();
     }
@@ -71,7 +71,7 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void ChildDocumentHasCorrectType()
     {
-        DoxDocument childDocument = doxDatabase.Documents[0].Children[0];
+        DoxDocument childDocument = storageCrawler.Documents[0].Children[0];
 
         childDocument.Type.Should().Be("order");
     }
@@ -79,7 +79,7 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void ChildDocumentHasCorrectName()
     {
-        DoxDocument childDocument = doxDatabase.Documents[0].Children[0];
+        DoxDocument childDocument = storageCrawler.Documents[0].Children[0];
 
         childDocument.Name.Should().Be("123");
     }
@@ -87,7 +87,7 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void ChildDocumentHasParentSet()
     {
-        DoxDocument parentDocument = doxDatabase.Documents[0];
+        DoxDocument parentDocument = storageCrawler.Documents[0];
         DoxDocument childDocument = parentDocument.Children[0];
 
         childDocument.Parent.Should().BeSameAs(parentDocument);
@@ -96,7 +96,7 @@ public sealed class DocumentWithOneChild : IDisposable
     [Fact]
     public void ChildDocumentHasNoChildren()
     {
-        DoxDocument childDocument = doxDatabase.Documents[0].Children[0];
+        DoxDocument childDocument = storageCrawler.Documents[0].Children[0];
 
         childDocument.Children.Should().BeEmpty();
     }

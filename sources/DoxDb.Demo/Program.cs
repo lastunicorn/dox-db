@@ -74,7 +74,7 @@ internal class Program
             Age = 28
         };
 
-        database.Add(customer, "susan");
+        database.Add(customer, customer.Id);
     }
 
     private static void AddOrderInCustomer(DemoDatabase database, string customerId)
@@ -90,6 +90,6 @@ internal class Program
             Price = 299.99f
         };
 
-        database.Add(order, "order-007", customer);
+        database.Add(order, order.Id, customer);
     }
 }

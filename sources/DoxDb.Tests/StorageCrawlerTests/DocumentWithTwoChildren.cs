@@ -1,12 +1,12 @@
 using DustInTheWind.DoxDb.Tests.Infrastructure;
 using FluentAssertions;
 
-namespace DustInTheWind.DoxDb.Tests.DoxDatabaseTests;
+namespace DustInTheWind.DoxDb.Tests.StorageCrawlerTests;
 
 public sealed class DocumentWithTwoChildren : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxDatabase doxDatabase;
+    private readonly StorageCrawler storageCrawler;
 
     public DocumentWithTwoChildren()
     {
@@ -22,10 +22,10 @@ public sealed class DocumentWithTwoChildren : IDisposable
         temporaryDatabase.CreateSubdirectory("customer-john/order-124");
         temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-124");
 
-        doxDatabase = new DoxDatabase(temporaryDatabase.RootPath);
+        storageCrawler = new StorageCrawler(temporaryDatabase.RootPath);
 
         // Act
-        doxDatabase.Load();
+        storageCrawler.Run();
     }
 
     public void Dispose()
@@ -36,13 +36,13 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void HasOneRootDocument()
     {
-        doxDatabase.Documents.Should().ContainSingle();
+        storageCrawler.Documents.Should().ContainSingle();
     }
 
     [Fact]
     public void RootDocumentHasCorrectType()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Type.Should().Be("customer");
     }
@@ -50,7 +50,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void RootDocumentHasCorrectName()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Name.Should().Be("john");
     }
@@ -58,7 +58,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void RootDocumentHasNoParent()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Parent.Should().BeNull();
     }
@@ -66,7 +66,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void RootDocumentHasTwoChildren()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Children.Should().HaveCount(2);
     }
@@ -74,7 +74,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void AllChildrenHaveCorrectType()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Children.Should().AllSatisfy(x =>
             x.Type.Should().Be("order"));
@@ -83,7 +83,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void AllChildrenHaveParentSet()
     {
-        DoxDocument parentDocument = doxDatabase.Documents[0];
+        DoxDocument parentDocument = storageCrawler.Documents[0];
 
         parentDocument.Children.Should().AllSatisfy(x =>
             x.Parent.Should().BeSameAs(parentDocument));
@@ -92,7 +92,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void AllChildrenHaveNoChildren()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Children.Should().AllSatisfy(x =>
             x.Children.Should().BeEmpty());
@@ -101,7 +101,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void FirstChildHasCorrectName()
     {
-        DoxDocument firstChild = doxDatabase.Documents[0].Children[0];
+        DoxDocument firstChild = storageCrawler.Documents[0].Children[0];
 
         firstChild.Name.Should().Be("123");
     }
@@ -109,7 +109,7 @@ public sealed class DocumentWithTwoChildren : IDisposable
     [Fact]
     public void SecondChildHasCorrectName()
     {
-        DoxDocument secondChild = doxDatabase.Documents[0].Children[1];
+        DoxDocument secondChild = storageCrawler.Documents[0].Children[1];
 
         secondChild.Name.Should().Be("124");
     }

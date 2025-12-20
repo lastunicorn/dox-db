@@ -1,12 +1,12 @@
 using DustInTheWind.DoxDb.Tests.Infrastructure;
 using FluentAssertions;
 
-namespace DustInTheWind.DoxDb.Tests.DoxDatabaseTests;
+namespace DustInTheWind.DoxDb.Tests.StorageCrawlerTests;
 
 public sealed class TwoDocumentsInRoot : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxDatabase doxDatabase;
+    private readonly StorageCrawler storageCrawler;
 
     public TwoDocumentsInRoot()
     {
@@ -19,10 +19,10 @@ public sealed class TwoDocumentsInRoot : IDisposable
         temporaryDatabase.CreateSubdirectory("customer-jane");
         temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane");
 
-        doxDatabase = new DoxDatabase(temporaryDatabase.RootPath);
+        storageCrawler = new StorageCrawler(temporaryDatabase.RootPath);
 
         // Act
-        doxDatabase.Load();
+        storageCrawler.Run();
     }
 
     public void Dispose()
@@ -33,39 +33,39 @@ public sealed class TwoDocumentsInRoot : IDisposable
     [Fact]
     public void HasTwoDocuments()
     {
-        doxDatabase.Documents.Should().HaveCount(2);
+        storageCrawler.Documents.Should().HaveCount(2);
     }
 
     [Fact]
     public void AllDocumentsHaveCorrectType()
     {
-        doxDatabase.Documents.Should().AllSatisfy(x =>
+        storageCrawler.Documents.Should().AllSatisfy(x =>
             x.Type.Should().Be("customer"));
     }
 
     [Fact]
     public void AllDocumentsHaveNoParent()
     {
-        doxDatabase.Documents.Should().AllSatisfy(x =>
+        storageCrawler.Documents.Should().AllSatisfy(x =>
             x.Parent.Should().BeNull());
     }
 
     [Fact]
     public void AllDocumentsHaveNoChildren()
     {
-        doxDatabase.Documents.Should().AllSatisfy(x =>
+        storageCrawler.Documents.Should().AllSatisfy(x =>
             x.Children.Should().BeEmpty());
     }
 
     [Fact]
     public void FirstDocumentHasCorrectName()
     {
-        doxDatabase.Documents.Should().Contain(x => x.Name == "john");
+        storageCrawler.Documents.Should().Contain(x => x.Name == "john");
     }
 
     [Fact]
     public void SecondDocumentHasCorrectName()
     {
-        doxDatabase.Documents.Should().Contain(x => x.Name == "jane");
+        storageCrawler.Documents.Should().Contain(x => x.Name == "jane");
     }
 }

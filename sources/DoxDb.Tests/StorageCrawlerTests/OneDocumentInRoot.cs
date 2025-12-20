@@ -1,12 +1,12 @@
 using DustInTheWind.DoxDb.Tests.Infrastructure;
 using FluentAssertions;
 
-namespace DustInTheWind.DoxDb.Tests.DoxDatabaseTests;
+namespace DustInTheWind.DoxDb.Tests.StorageCrawlerTests;
 
 public sealed class OneDocumentInRoot : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxDatabase doxDatabase;
+    private readonly StorageCrawler storageCrawler;
 
     public OneDocumentInRoot()
     {
@@ -16,10 +16,10 @@ public sealed class OneDocumentInRoot : IDisposable
         temporaryDatabase.CreateSubdirectory("customer-john");
         temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
 
-        doxDatabase = new DoxDatabase(temporaryDatabase.RootPath);
+        storageCrawler = new StorageCrawler(temporaryDatabase.RootPath);
 
         // Act
-        doxDatabase.Load();
+        storageCrawler.Run();
     }
 
     public void Dispose()
@@ -30,13 +30,13 @@ public sealed class OneDocumentInRoot : IDisposable
     [Fact]
     public void HasOneDocument()
     {
-        doxDatabase.Documents.Should().ContainSingle();
+        storageCrawler.Documents.Should().ContainSingle();
     }
 
     [Fact]
     public void DocumentHasCorrectType()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Type.Should().Be("customer");
     }
@@ -44,7 +44,7 @@ public sealed class OneDocumentInRoot : IDisposable
     [Fact]
     public void DocumentHasCorrectName()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Name.Should().Be("john");
     }
@@ -52,7 +52,7 @@ public sealed class OneDocumentInRoot : IDisposable
     [Fact]
     public void DocumentHasNoParent()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Parent.Should().BeNull();
     }
@@ -60,7 +60,7 @@ public sealed class OneDocumentInRoot : IDisposable
     [Fact]
     public void DocumentHasNoChildren()
     {
-        DoxDocument document = doxDatabase.Documents[0];
+        DoxDocument document = storageCrawler.Documents[0];
 
         document.Children.Should().BeEmpty();
     }

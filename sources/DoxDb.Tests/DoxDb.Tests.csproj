@@ -10,15 +10,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Remove="DocumentMetadataTests\**" />
-		<Compile Remove="StorageCrawler2Tests\**" />
-		<EmbeddedResource Remove="DocumentMetadataTests\**" />
-		<EmbeddedResource Remove="StorageCrawler2Tests\**" />
-		<None Remove="DocumentMetadataTests\**" />
-		<None Remove="StorageCrawler2Tests\**" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<Compile Remove="DocumentMetadataCollectionTests.cs" />
 	</ItemGroup>
 
@@ -37,10 +28,6 @@
 	<ItemGroup>
 		<ProjectReference Include="..\DoxDb.Tests.Infrastructure\DoxDb.Tests.Infrastructure.csproj" />
 		<ProjectReference Include="..\DoxDb\DoxDb.csproj" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="DoxFileSystem\DoxDatabaseTests\" />
 	</ItemGroup>
 
 </Project>

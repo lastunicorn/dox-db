@@ -15,6 +15,8 @@ internal class StorageCrawler
 
     public void Run()
     {
+        Documents.Clear();
+
         DoxRootDirectory doxRootDirectory = new(rootPath);
         ProcessChildDocuments(doxRootDirectory);
     }

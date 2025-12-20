@@ -8,11 +8,11 @@ public class DoxDatabase
 {
     private readonly string rootPath;
     private readonly TrackerPool trackers = new();
-    private bool isLoaded;
+    private readonly List<DoxDocument> documents = [];
+
+    public bool IsOpened { get; private set; }
 
     protected PersisterPool Persisters { get; }
-
-    public List<DoxDocument> Documents { get; } = [];
 
     public DoxDatabase(string rootPath)
     {
@@ -32,23 +32,23 @@ public class DoxDatabase
         Persisters = new PersisterPool(persisterFactory);
     }
 
-    public void Load()
+    public void Open()
     {
         StorageCrawler storageCrawler = new(rootPath);
         storageCrawler.Run();
 
-        Documents.AddRange(storageCrawler.Documents);
+        documents.AddRange(storageCrawler.Documents);
 
-        isLoaded = true;
+        IsOpened = true;
     }
 
     public IEnumerable<TEntity> Get<TEntity>()
         where TEntity : class
     {
-        if (!isLoaded)
-            Load();
+        if (!IsOpened)
+            Open();
 
-        return Documents
+        return documents
             .Where(x => x.IsOfType<TEntity>())
             .Select(ToEntity<TEntity>);
     }
@@ -57,11 +57,10 @@ public class DoxDatabase
         where TEntity : class
         where TParent : class
     {
-        if (!isLoaded)
-            Load();
+        ArgumentNullException.ThrowIfNull(parentEntity);
 
-        if (parentEntity == null)
-            throw new ArgumentNullException(nameof(parentEntity));
+        if (!IsOpened)
+            Open();
 
         DoxDocument parentDocument = trackers.FindDocumentFor(parentEntity);
 
@@ -90,6 +89,9 @@ public class DoxDatabase
     {
         ArgumentNullException.ThrowIfNull(entity);
 
+        if (!IsOpened)
+            Open();
+
         return trackers.MarkAsDeleted(entity);
     }
 
@@ -99,9 +101,12 @@ public class DoxDatabase
         ArgumentNullException.ThrowIfNull(entity);
         ArgumentNullException.ThrowIfNull(name);
 
+        if (!IsOpened)
+            Open();
+
         string enntityType = entity.GetType().Name.ToLower();
         DoxDocument doxDocument = new(enntityType, name, rootPath);
-        
+
         trackers.MarkAsAdded(entity, doxDocument);
     }
 
@@ -112,6 +117,9 @@ public class DoxDatabase
         ArgumentNullException.ThrowIfNull(entity);
         ArgumentNullException.ThrowIfNull(name);
         ArgumentNullException.ThrowIfNull(parent);
+
+        if (!IsOpened)
+            Open();
 
         DoxDocument parentDocument = trackers.FindDocumentFor(parent);
 
@@ -127,15 +135,11 @@ public class DoxDatabase
         trackers.MarkAsAdded(entity, doxDocument);
     }
 
-    /// <summary>
-    /// Commits changes for all ObservableEntityCollection properties using reflection.
-    /// Automatically discovers all collection properties and persists their changes to storage.
-    /// Also persists changes for entities tracked at the database level via GetAll.
-    /// </summary>
-    /// <param name="cancellationToken">Cancellation token for async operations.</param>
-    /// <returns>A task representing the async operation.</returns>
     public async Task CommitChangesAsync(CancellationToken cancellationToken = default)
     {
+        if (!IsOpened)
+            Open();
+
         foreach (KeyValuePair<Type, object> trackerEntry in trackers.GetAll())
         {
             Type entityType = trackerEntry.Key;
@@ -143,19 +147,11 @@ public class DoxDatabase
 
             await PersistChangesForTrackerAsync(tracker, entityType, cancellationToken);
 
-            // Accept changes to update the baseline snapshots
             MethodInfo acceptChangesMethod = tracker.GetType().GetMethod("AcceptChanges");
             acceptChangesMethod?.Invoke(tracker, null);
         }
     }
 
-    /// <summary>
-    /// Persists changes for entities tracked by a SnapshotChangeTracker at the database level.
-    /// </summary>
-    /// <param name="tracker">The change tracker containing entities to persist.</param>
-    /// <param name="entityType">The type of entities in the tracker.</param>
-    /// <param name="cancellationToken">Cancellation token for async operations.</param>
-    /// <returns>A task representing the async operation.</returns>
     private Task PersistChangesForTrackerAsync(object tracker, Type entityType, CancellationToken cancellationToken)
     {
         MethodInfo method = typeof(DoxDatabase)
@@ -166,14 +162,6 @@ public class DoxDatabase
         return (Task)genericMethod.Invoke(this, [tracker, cancellationToken]);
     }
 
-    /// <summary>
-    /// Persists changes for entities in a SnapshotChangeTracker by processing all tracked changes.
-    /// Handles Added, Modified, and Deleted entity states by calling the appropriate persister methods.
-    /// </summary>
-    /// <typeparam name="TEntity">The type of entities in the tracker, must be a class.</typeparam>
-    /// <param name="tracker">The change tracker containing entities to persist.</param>
-    /// <param name="cancellationToken">Cancellation token for async operations.</param>
-    /// <returns>A task representing the async operation.</returns>
     private async Task PersistChangesForTrackerInternalAsync<TEntity>(Tracker<TEntity> tracker, CancellationToken cancellationToken = default)
         where TEntity : class
     {
@@ -203,6 +191,12 @@ public class DoxDatabase
                     {
                         DoxDocument doxDocument = changeEntry.DoxDocument;
                         entityPersister.Delete(doxDocument);
+                        break;
+                    }
+
+                default:
+                    {
+                        // Unchanged
                         break;
                     }
             }
