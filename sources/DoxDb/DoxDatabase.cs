@@ -135,34 +135,38 @@ public class DoxDatabase
         trackers.MarkAsAdded(entity, doxDocument);
     }
 
-    public async Task CommitChangesAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<string>> CommitChangesAsync(CancellationToken cancellationToken = default)
     {
         if (!IsOpened)
             Open();
+
+        List<string> warnings = [];
 
         foreach (KeyValuePair<Type, object> trackerEntry in trackers.GetAll())
         {
             Type entityType = trackerEntry.Key;
             object tracker = trackerEntry.Value;
 
-            await PersistChangesForTrackerAsync(tracker, entityType, cancellationToken);
+            await PersistChangesForTrackerAsync(tracker, entityType, warnings, cancellationToken);
 
             MethodInfo acceptChangesMethod = tracker.GetType().GetMethod("AcceptChanges");
             acceptChangesMethod?.Invoke(tracker, null);
         }
+
+        return warnings;
     }
 
-    private Task PersistChangesForTrackerAsync(object tracker, Type entityType, CancellationToken cancellationToken)
+    private Task PersistChangesForTrackerAsync(object tracker, Type entityType, List<string> warnings, CancellationToken cancellationToken)
     {
         MethodInfo method = typeof(DoxDatabase)
             .GetMethods(BindingFlags.NonPublic | BindingFlags.Instance)
             .First(x => x.Name == nameof(PersistChangesForTrackerInternalAsync) && x.IsGenericMethod);
 
         MethodInfo genericMethod = method.MakeGenericMethod(entityType);
-        return (Task)genericMethod.Invoke(this, [tracker, cancellationToken]);
+        return (Task)genericMethod.Invoke(this, [tracker, warnings, cancellationToken]);
     }
 
-    private async Task PersistChangesForTrackerInternalAsync<TEntity>(Tracker<TEntity> tracker, CancellationToken cancellationToken = default)
+    private async Task PersistChangesForTrackerInternalAsync<TEntity>(Tracker<TEntity> tracker, List<string> warnings, CancellationToken cancellationToken = default)
         where TEntity : class
     {
         IEntityPersister<TEntity> entityPersister = Persisters.GetPersisterInstance<TEntity>();
@@ -194,11 +198,12 @@ public class DoxDatabase
                         break;
                     }
 
+                case EntityState.Unchanged:
+                    break;
+
                 default:
-                    {
-                        // Unchanged
-                        break;
-                    }
+                    warnings.Add($"Unknown entity state '{changeEntry.State}' for entity of type '{typeof(TEntity).FullName}'.");
+                    break;
             }
         }
     }
