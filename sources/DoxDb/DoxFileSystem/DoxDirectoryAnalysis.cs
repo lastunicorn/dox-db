@@ -1,6 +1,6 @@
 namespace DustInTheWind.DoxDb.DoxFileSystem;
 
-public class DoxDirectoryAnalyzer
+public class DoxDirectoryAnalysis
 {
     private readonly string path;
 
@@ -14,7 +14,7 @@ public class DoxDirectoryAnalyzer
 
     public List<DoxDirectory> LabelDirectories { get; } = [];
 
-    public DoxDirectoryAnalyzer(string path)
+    public DoxDirectoryAnalysis(string path)
     {
         this.path = path ?? throw new ArgumentNullException(nameof(path));
 

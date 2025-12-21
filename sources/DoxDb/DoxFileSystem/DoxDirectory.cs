@@ -58,21 +58,21 @@ public class DoxDirectory
         if (!Directory.Exists(path))
             return;
 
-        DoxDirectoryAnalyzer analyzer = new(path);
+        DoxDirectoryAnalysis directoryAnalysis = new(path);
 
-        foreach (DoxFile doxFile in analyzer.ChildDocumentFiles)
+        foreach (DoxFile doxFile in directoryAnalysis.ChildDocumentFiles)
             childDocumentFiles.Add(doxFile);
 
-        foreach (DoxFile doxFile in analyzer.DependentFiles)
+        foreach (DoxFile doxFile in directoryAnalysis.DependentFiles)
             orphanFiles.Add(doxFile);
 
-        if (analyzer.DataFile != null)
-            orphanFiles.Add(analyzer.DataFile);
+        if (directoryAnalysis.DataFile != null)
+            orphanFiles.Add(directoryAnalysis.DataFile);
 
-        foreach (DoxDirectory doxDirectory in analyzer.ChildDocumentDirectories)
+        foreach (DoxDirectory doxDirectory in directoryAnalysis.ChildDocumentDirectories)
             childDocumentDirectories.Add(doxDirectory);
 
-        foreach (DoxDirectory doxDirectory in analyzer.LabelDirectories)
+        foreach (DoxDirectory doxDirectory in directoryAnalysis.LabelDirectories)
             labelDirectories.Add(doxDirectory);
     }
 
@@ -83,13 +83,13 @@ public class DoxDirectory
 
         DirectoryType = DoxDirectoryType.Unknown;
 
-        DoxDirectoryAnalyzer analyzer = new(path);
+        DoxDirectoryAnalysis directoryAnalysis = new(path);
 
-        if (analyzer.DataFile != null)
+        if (directoryAnalysis.DataFile != null)
         {
             DirectoryType = DoxDirectoryType.Document;
 
-            foreach (DoxFile doxFile in analyzer.DependentFiles)
+            foreach (DoxFile doxFile in directoryAnalysis.DependentFiles)
             {
                 doxFile.Parent = this;
                 attachmentFiles.Add(doxFile);
@@ -109,7 +109,7 @@ public class DoxDirectory
         {
             DirectoryType = DoxDirectoryType.Label;
 
-            foreach (DoxFile doxFile in analyzer.DependentFiles)
+            foreach (DoxFile doxFile in directoryAnalysis.DependentFiles)
             {
                 doxFile.Parent = this;
                 orphanFiles.Add(doxFile);
@@ -118,19 +118,19 @@ public class DoxDirectory
             LabelName = Path.GetFileName(path);
         }
 
-        foreach (DoxFile doxFile in analyzer.ChildDocumentFiles)
+        foreach (DoxFile doxFile in directoryAnalysis.ChildDocumentFiles)
         {
             doxFile.Parent = this;
             childDocumentFiles.Add(doxFile);
         }
 
-        foreach (DoxDirectory doxDirectory in analyzer.ChildDocumentDirectories)
+        foreach (DoxDirectory doxDirectory in directoryAnalysis.ChildDocumentDirectories)
         {
             doxDirectory.Parent = this;
             childDocumentDirectories.Add(doxDirectory);
         }
 
-        foreach (DoxDirectory doxDirectory in analyzer.LabelDirectories)
+        foreach (DoxDirectory doxDirectory in directoryAnalysis.LabelDirectories)
         {
             doxDirectory.Parent = this;
             labelDirectories.Add(doxDirectory);

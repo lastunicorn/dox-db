@@ -4,6 +4,10 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<AssemblyName>DustInTheWind.$(MSBuildProjectName)</AssemblyName>
 		<RootNamespace>DustInTheWind.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Title>Dox DB</Title>
+		<Description>A library that stores hierarchical documents in a directory structure.</Description>
+		<PackageLicenseFile>LICENSE</PackageLicenseFile>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -14,6 +18,13 @@
 	<ItemGroup>
 		<InternalsVisibleTo Include="DustInTheWind.DoxDb.Tests" />
 		<InternalsVisibleTo Include="DustInTheWind.DoxDb.Tests.Infrastructure" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="..\..\LICENSE" Link="LICENSE">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </None>
 	</ItemGroup>
 
 </Project>
