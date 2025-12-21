@@ -63,7 +63,7 @@ public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
 
         firstFile.Should().NotBeNull();
         firstFile.IsDoxDocument.Should().BeTrue();
-        firstFile.IsDoxData.Should().BeFalse();
+        firstFile.IsDataFile.Should().BeFalse();
         firstFile.DocumentType.Should().Be("customer");
         firstFile.Parent.Should().BeSameAs(labelDirectory);
     }
@@ -77,7 +77,7 @@ public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
 
         secondFile.Should().NotBeNull();
         secondFile.IsDoxDocument.Should().BeTrue();
-        secondFile.IsDoxData.Should().BeFalse();
+        secondFile.IsDataFile.Should().BeFalse();
         secondFile.DocumentType.Should().Be("customer");
         secondFile.Parent.Should().BeSameAs(labelDirectory);
     }

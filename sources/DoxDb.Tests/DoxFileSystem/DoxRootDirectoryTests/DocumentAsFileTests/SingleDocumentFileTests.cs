@@ -48,7 +48,7 @@ public sealed class SingleDocumentFileTests : IDisposable
         DoxFile doxFile = doxRootDirectory.ChildDocumentFiles[0];
         doxFile.Should().NotBeNull();
         doxFile.IsDoxDocument.Should().BeTrue();
-        doxFile.IsDoxData.Should().BeFalse();
+        doxFile.IsDataFile.Should().BeFalse();
     }
 
     [Fact]

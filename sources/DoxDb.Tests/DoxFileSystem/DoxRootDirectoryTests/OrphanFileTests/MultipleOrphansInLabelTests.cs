@@ -49,7 +49,7 @@ public sealed class MultipleOrphansInLabelTests : IDisposable
     public void Create_MultipleOrphansInLabel_AllOrphansAreNotDoxData()
     {
         DoxDirectory labelDirectory = doxRootDirectory.LabelDirectories[0];
-        labelDirectory.OrphanFiles.Should().AllSatisfy(file => file.IsDoxData.Should().BeFalse());
+        labelDirectory.OrphanFiles.Should().AllSatisfy(file => file.IsDataFile.Should().BeFalse());
     }
 
     [Fact]

@@ -43,7 +43,7 @@ public sealed class MultipleOrphansInRootTests : IDisposable
     [Fact]
     public void Create_MultipleOrphansInRoot_AllOrphansAreNotDoxData()
     {
-        doxRootDirectory.OrphanFiles.Should().AllSatisfy(file => file.IsDoxData.Should().BeFalse());
+        doxRootDirectory.OrphanFiles.Should().AllSatisfy(file => file.IsDataFile.Should().BeFalse());
     }
 
     [Fact]

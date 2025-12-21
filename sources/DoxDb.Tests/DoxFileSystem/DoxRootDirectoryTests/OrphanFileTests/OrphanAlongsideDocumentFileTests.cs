@@ -40,7 +40,7 @@ public sealed class OrphanAlongsideDocumentFileTests : IDisposable
         DoxFile orphanFile = doxRootDirectory.OrphanFiles[0];
 
         orphanFile.IsDoxDocument.Should().BeFalse();
-        orphanFile.IsDoxData.Should().BeFalse();
+        orphanFile.IsDataFile.Should().BeFalse();
         orphanFile.DocumentType.Should().BeNull();
         orphanFile.DocumentName.Should().BeNull();
         orphanFile.Parent.Should().BeNull();

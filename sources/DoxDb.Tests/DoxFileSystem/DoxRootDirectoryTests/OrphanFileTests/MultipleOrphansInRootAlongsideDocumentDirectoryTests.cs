@@ -46,7 +46,7 @@ public sealed class MultipleOrphansInRootAlongsideDocumentDirectoryTests : IDisp
     [Fact]
     public void Create_MultipleOrphansWithDocumentDirectory_AllOrphansAreNotDoxData()
     {
-        doxRootDirectory.OrphanFiles.Should().AllSatisfy(file => file.IsDoxData.Should().BeFalse());
+        doxRootDirectory.OrphanFiles.Should().AllSatisfy(file => file.IsDataFile.Should().BeFalse());
     }
 
     [Fact]

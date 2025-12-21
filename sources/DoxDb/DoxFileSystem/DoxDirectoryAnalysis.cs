@@ -37,7 +37,7 @@ public class DoxDirectoryAnalysis
 
         foreach (DoxFile doxFile in doxFiles)
         {
-            if (doxFile.IsDoxData)
+            if (doxFile.IsDataFile)
                 DataFile = doxFile;
             else if (doxFile.IsDoxDocument)
                 ChildDocumentFiles.Add(doxFile);

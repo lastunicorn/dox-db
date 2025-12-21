@@ -74,7 +74,7 @@ public sealed class OneAttachmentTests : IDisposable
 
         attachmentFile.Should().NotBeNull();
         attachmentFile.IsDoxDocument.Should().BeFalse();
-        attachmentFile.IsDoxData.Should().BeFalse();
+        attachmentFile.IsDataFile.Should().BeFalse();
         attachmentFile.Parent.Should().BeSameAs(documentDirectory);
     }
 }

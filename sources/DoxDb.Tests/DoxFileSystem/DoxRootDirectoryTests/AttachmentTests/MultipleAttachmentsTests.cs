@@ -73,7 +73,7 @@ public sealed class MultipleAttachmentsTests : IDisposable
         documentDirectory.AttachmentFiles.Should().AllSatisfy(file =>
         {
             file.IsDoxDocument.Should().BeFalse();
-            file.IsDoxData.Should().BeFalse();
+            file.IsDataFile.Should().BeFalse();
             file.Parent.Should().BeSameAs(documentDirectory);
         });
     }

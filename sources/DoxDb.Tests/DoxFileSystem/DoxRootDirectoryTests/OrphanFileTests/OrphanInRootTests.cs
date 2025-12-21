@@ -44,7 +44,7 @@ public sealed class OrphanInRootTests : IDisposable
     public void Create_OneOrphanInRoot_OrphanFileIsNotDoxData()
     {
         DoxFile orphanFile = doxRootDirectory.OrphanFiles[0];
-        orphanFile.IsDoxData.Should().BeFalse();
+        orphanFile.IsDataFile.Should().BeFalse();
     }
 
     [Fact]

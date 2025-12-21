@@ -45,7 +45,7 @@ public sealed class MixedDocumentsTests : IDisposable
         DoxFile johnDoe = doxRootDirectory.ChildDocumentFiles[0];
         johnDoe.Should().NotBeNull();
         johnDoe.IsDoxDocument.Should().BeTrue();
-        johnDoe.IsDoxData.Should().BeFalse();
+        johnDoe.IsDataFile.Should().BeFalse();
         johnDoe.DocumentType.Should().Be("customer");
         johnDoe.Parent.Should().BeNull();
     }

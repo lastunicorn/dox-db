@@ -80,7 +80,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
         
         documentFile.Should().NotBeNull();
         documentFile.IsDoxDocument.Should().BeTrue();
-        documentFile.IsDoxData.Should().BeFalse();
+        documentFile.IsDataFile.Should().BeFalse();
         documentFile.DocumentType.Should().Be("customer");
         documentFile.Parent.Should().BeSameAs(archiveLabel);
     }
@@ -133,7 +133,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
         
         orphanFile.Should().NotBeNull();
         orphanFile.IsDoxDocument.Should().BeFalse();
-        orphanFile.IsDoxData.Should().BeFalse();
+        orphanFile.IsDataFile.Should().BeFalse();
         orphanFile.Parent.Should().BeSameAs(archiveLabel);
     }
 }

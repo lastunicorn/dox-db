@@ -46,7 +46,7 @@ public sealed class OrphanInNestedLabelsTests : IDisposable
         DoxFile orphanFile = label2.OrphanFiles[0];
 
         orphanFile.IsDoxDocument.Should().BeFalse();
-        orphanFile.IsDoxData.Should().BeFalse();
+        orphanFile.IsDataFile.Should().BeFalse();
         orphanFile.DocumentType.Should().BeNull();
         orphanFile.DocumentName.Should().BeNull();
     }

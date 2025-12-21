@@ -73,7 +73,7 @@ public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
         documentDirectory.AttachmentFiles.Should().AllSatisfy(file =>
         {
             file.IsDoxDocument.Should().BeFalse();
-            file.IsDoxData.Should().BeFalse();
+            file.IsDataFile.Should().BeFalse();
             file.Parent.Should().BeSameAs(documentDirectory);
         });
     }
@@ -86,6 +86,6 @@ public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
 
         documentDirectory.AttachmentFiles.Should().HaveCount(4);
         documentDirectory.AttachmentFiles.Should().AllSatisfy(file =>
-            file.IsDoxData.Should().BeFalse());
+            file.IsDataFile.Should().BeFalse());
     }
 }
