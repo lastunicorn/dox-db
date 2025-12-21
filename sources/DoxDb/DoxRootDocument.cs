@@ -2,23 +2,28 @@
 
 namespace DustInTheWind.DoxDb;
 
-internal class StorageCrawler
+public class DoxRootDocument : DoxDocument
 {
-    private readonly string rootPath;
+    private readonly DoxDatabase parentDatabase;
 
-    public List<DoxDocument> Documents { get; } = [];
+    public override DoxDatabase Database => parentDatabase;
 
-    public StorageCrawler(string rootPath)
+    public bool IsLoaded { get; private set; }
+
+    public DoxRootDocument(DoxDatabase parentDatabase)
+        : base()
     {
-        this.rootPath = rootPath ?? throw new ArgumentNullException(nameof(rootPath));
+        this.parentDatabase = parentDatabase ?? throw new ArgumentNullException(nameof(parentDatabase));
     }
 
-    public void Run()
+    internal void Load()
     {
-        Documents.Clear();
+        Children.Clear();
 
-        DoxRootDirectory doxRootDirectory = new(rootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(parentDatabase.RootPath);
         ProcessChildDocuments(doxRootDirectory);
+
+        IsLoaded = true;
     }
 
     private void ProcessChildDocuments(DoxDirectory doxDirectory, DoxDocument parentDocument = null)
@@ -33,7 +38,7 @@ internal class StorageCrawler
             if (parentDocument != null)
                 parentDocument.Children.Add(childDocument);
             else
-                Documents.Add(childDocument);
+                Children.Add(childDocument);
         }
 
         foreach (DoxDirectory childDoxDirectory in doxDirectory.ChildDocumentDirectories)
@@ -46,7 +51,7 @@ internal class StorageCrawler
             if (parentDocument != null)
                 parentDocument.Children.Add(childDocument);
             else
-                Documents.Add(childDocument);
+                Children.Add(childDocument);
 
             ProcessChildDocuments(childDoxDirectory, childDocument);
         }

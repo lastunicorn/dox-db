@@ -7,19 +7,19 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.Document
 public sealed class MixedDocumentsTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public MixedDocumentsTests()
     {
         temporaryDatabase = new TemporaryDatabase();
 
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
-        temporaryDatabase.CreateSubdirectory("customer-jane-smith");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane-smith");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
+        temporaryDatabase.CreateSubdirectory("jane-smith");
+        temporaryDatabase.CreateTextFile("jane-smith.customer.json", "jane-smith");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

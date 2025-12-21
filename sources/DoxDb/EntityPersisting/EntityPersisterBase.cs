@@ -20,11 +20,11 @@ public abstract class EntityPersisterBase<TEntity> : IEntityPersister<TEntity>
         ArgumentNullException.ThrowIfNull(entity);
         ArgumentNullException.ThrowIfNull(doxDocument);
 
-        using BackupStream backupStream = doxDocument.OpenDataStreamForWrite();
+        using TransactionalStream transactionalStream = doxDocument.OpenDataStreamForWrite();
 
-        SerializeEntity(entity, backupStream, doxDocument);
+        SerializeEntity(entity, transactionalStream, doxDocument);
 
-        backupStream.Commit();
+        transactionalStream.Commit();
     }
 
     protected abstract void SerializeEntity(TEntity entity, Stream stream, DoxDocument doxDocument);

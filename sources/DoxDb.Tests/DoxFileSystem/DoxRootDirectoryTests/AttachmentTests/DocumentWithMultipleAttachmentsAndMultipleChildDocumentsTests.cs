@@ -7,27 +7,27 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.Attachme
 public sealed class DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public DocumentWithMultipleAttachmentsAndMultipleChildDocumentsTests()
     {
         temporaryDatabase = new TemporaryDatabase();
 
-        // Arrange - Create files in alphabetical order to ensure dox-data.json is processed first
-        temporaryDatabase.CreateSubdirectory("customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
-        temporaryDatabase.CreateTextFile("photo.jpg", "customer-john");
-        temporaryDatabase.CreateTextFile("zcontract.pdf", "customer-john");  // Renamed to sort after dox-data.json
+        // Arrange - Create files in alphabetical order to ensure john.customer.json is processed first
+        temporaryDatabase.CreateSubdirectory("john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "john");
+        temporaryDatabase.CreateTextFile("photo.jpg", "john");
+        temporaryDatabase.CreateTextFile("zcontract.pdf", "john");  // Renamed to sort after john.customer.json
         
-        temporaryDatabase.CreateSubdirectory("customer-john/order-123");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-123");
-        temporaryDatabase.CreateTextFile("invoice.pdf", "customer-john/order-123");
+        temporaryDatabase.CreateSubdirectory("john/123");
+        temporaryDatabase.CreateTextFile("123.order.json", "john/123");
+        temporaryDatabase.CreateTextFile("invoice.pdf", "john/123");
         
-        temporaryDatabase.CreateSubdirectory("customer-john/order-124");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-124");
+        temporaryDatabase.CreateSubdirectory("john/124");
+        temporaryDatabase.CreateTextFile("124.order.json", "john/124");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

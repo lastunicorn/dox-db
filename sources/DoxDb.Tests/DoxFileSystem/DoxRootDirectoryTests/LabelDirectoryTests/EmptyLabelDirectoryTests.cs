@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.LabelDir
 public sealed class EmptyLabelDirectoryTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public EmptyLabelDirectoryTests()
     {
@@ -17,7 +17,7 @@ public sealed class EmptyLabelDirectoryTests : IDisposable
         temporaryDatabase.CreateSubdirectory("empty-label");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

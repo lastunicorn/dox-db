@@ -26,7 +26,7 @@ public sealed class NoDatabaseTests : IDisposable
         string nonExistentPath = Path.Combine(Path.GetTempPath(), directoryName);
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(nonExistentPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(nonExistentPath);
 
         // Assert
         doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();
@@ -40,7 +40,7 @@ public sealed class NoDatabaseTests : IDisposable
     public void Create_EmptyDatabase_AllCollectionsAreEmpty()
     {
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         doxRootDirectory.ChildDocumentFiles.Should().BeEmpty();

@@ -4,7 +4,7 @@ namespace DustInTheWind.DoxDb.DoxFileSystem;
 /// A stream wrapper that creates a backup of the target file and supports commit/rollback operations.
 /// When committed, the backup is deleted. When rolled back, the backup is restored.
 /// </summary>
-public class BackupStream : Stream
+public class TransactionalStream : Stream
 {
     private readonly string filePath;
     private readonly string backupPath;
@@ -13,7 +13,7 @@ public class BackupStream : Stream
     private bool isCommitted;
     private bool isRolledBack;
 
-    public BackupStream(string filePath)
+    public TransactionalStream(string filePath)
     {
         this.filePath = filePath ?? throw new ArgumentNullException(nameof(filePath));
         backupPath = filePath + ".backup";
@@ -30,7 +30,7 @@ public class BackupStream : Stream
     public void Commit()
     {
         if (isDisposed)
-            throw new ObjectDisposedException(nameof(BackupStream));
+            throw new ObjectDisposedException(nameof(TransactionalStream));
 
         if (isCommitted)
             return;
@@ -51,7 +51,7 @@ public class BackupStream : Stream
     public void Rollback()
     {
         if (isDisposed)
-            throw new ObjectDisposedException(nameof(BackupStream));
+            throw new ObjectDisposedException(nameof(TransactionalStream));
 
         if (isRolledBack)
             return;

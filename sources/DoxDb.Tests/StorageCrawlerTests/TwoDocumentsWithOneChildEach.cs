@@ -6,29 +6,29 @@ namespace DustInTheWind.DoxDb.Tests.StorageCrawlerTests;
 public sealed class TwoDocumentsWithOneChildEach : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly StorageCrawler storageCrawler;
+    private readonly TestDatabase testDatabase;
 
     public TwoDocumentsWithOneChildEach()
     {
         temporaryDatabase = new TemporaryDatabase();
 
         // Arrange
-        temporaryDatabase.CreateSubdirectory("customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
+        temporaryDatabase.CreateSubdirectory("john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "john");
 
-        temporaryDatabase.CreateSubdirectory("customer-john/order-123");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-123");
+        temporaryDatabase.CreateSubdirectory("john/123");
+        temporaryDatabase.CreateTextFile("123.order.json", "john/123");
 
-        temporaryDatabase.CreateSubdirectory("customer-jane");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane");
+        temporaryDatabase.CreateSubdirectory("jane");
+        temporaryDatabase.CreateTextFile("jane.customer.json", "jane");
 
-        temporaryDatabase.CreateSubdirectory("customer-jane/order-456");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane/order-456");
+        temporaryDatabase.CreateSubdirectory("jane/456");
+        temporaryDatabase.CreateTextFile("456.order.json", "jane/456");
 
-        storageCrawler = new StorageCrawler(temporaryDatabase.RootPath);
+        testDatabase = new TestDatabase(temporaryDatabase.RootPath);
 
         // Act
-        storageCrawler.Run();
+        testDatabase.Open();
     }
 
     public void Dispose()
@@ -39,34 +39,34 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void HasTwoRootDocuments()
     {
-        storageCrawler.Documents.Should().HaveCount(2);
+        testDatabase.RootDocument.Children.Should().HaveCount(2);
     }
 
     [Fact]
     public void AllRootDocumentsHaveCorrectType()
     {
-        storageCrawler.Documents.Should().AllSatisfy(x =>
+        testDatabase.RootDocument.Children.Should().AllSatisfy(x =>
             x.Type.Should().Be("customer"));
     }
 
     [Fact]
     public void AllRootDocumentsHaveNoParent()
     {
-        storageCrawler.Documents.Should().AllSatisfy(x =>
-            x.Parent.Should().BeNull());
+        testDatabase.RootDocument.Children.Should().AllSatisfy(x =>
+            x.Parent.Should().NotBeNull());
     }
 
     [Fact]
     public void AllRootDocumentsHaveOneChild()
     {
-        storageCrawler.Documents.Should().AllSatisfy(x =>
+        testDatabase.RootDocument.Children.Should().AllSatisfy(x =>
             x.Children.Should().ContainSingle());
     }
 
     [Fact]
     public void FirstDocumentHasCorrectName()
     {
-        DoxDocument johnDocument = storageCrawler.Documents.Single(x => x.Name == "john");
+        DoxDocument johnDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "john");
 
         johnDocument.Should().NotBeNull();
     }
@@ -74,7 +74,7 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void SecondDocumentHasCorrectName()
     {
-        DoxDocument janeDocument = storageCrawler.Documents.Single(x => x.Name == "jane");
+        DoxDocument janeDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "jane");
 
         janeDocument.Should().NotBeNull();
     }
@@ -82,7 +82,7 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void FirstDocumentChildHasCorrectType()
     {
-        DoxDocument johnDocument = storageCrawler.Documents.Single(x => x.Name == "john");
+        DoxDocument johnDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "john");
         DoxDocument childDocument = johnDocument.Children[0];
 
         childDocument.Type.Should().Be("order");
@@ -91,7 +91,7 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void FirstDocumentChildHasCorrectName()
     {
-        DoxDocument johnDocument = storageCrawler.Documents.Single(x => x.Name == "john");
+        DoxDocument johnDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "john");
         DoxDocument childDocument = johnDocument.Children[0];
 
         childDocument.Name.Should().Be("123");
@@ -100,7 +100,7 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void FirstDocumentChildHasParentSet()
     {
-        DoxDocument johnDocument = storageCrawler.Documents.Single(x => x.Name == "john");
+        DoxDocument johnDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "john");
         DoxDocument childDocument = johnDocument.Children[0];
 
         childDocument.Parent.Should().BeSameAs(johnDocument);
@@ -109,7 +109,7 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void SecondDocumentChildHasCorrectType()
     {
-        DoxDocument janeDocument = storageCrawler.Documents.Single(x => x.Name == "jane");
+        DoxDocument janeDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "jane");
         DoxDocument childDocument = janeDocument.Children[0];
 
         childDocument.Type.Should().Be("order");
@@ -118,7 +118,7 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void SecondDocumentChildHasCorrectName()
     {
-        DoxDocument janeDocument = storageCrawler.Documents.Single(x => x.Name == "jane");
+        DoxDocument janeDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "jane");
         DoxDocument childDocument = janeDocument.Children[0];
 
         childDocument.Name.Should().Be("456");
@@ -127,7 +127,7 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void SecondDocumentChildHasParentSet()
     {
-        DoxDocument janeDocument = storageCrawler.Documents.Single(x => x.Name == "jane");
+        DoxDocument janeDocument = testDatabase.RootDocument.Children.Single(x => x.Name == "jane");
         DoxDocument childDocument = janeDocument.Children[0];
 
         childDocument.Parent.Should().BeSameAs(janeDocument);
@@ -136,8 +136,18 @@ public sealed class TwoDocumentsWithOneChildEach : IDisposable
     [Fact]
     public void AllChildrenHaveNoChildren()
     {
-        storageCrawler.Documents.Should().AllSatisfy(doc =>
+        testDatabase.RootDocument.Children.Should().AllSatisfy(doc =>
             doc.Children.Should().AllSatisfy(child =>
                 child.Children.Should().BeEmpty()));
+    }
+
+    private class TestDatabase : DoxDatabase
+    {
+        public TestDatabase(string rootPath)
+            : base(rootPath)
+        {
+        }
+
+        public new DoxRootDocument RootDocument => base.RootDocument;
     }
 }

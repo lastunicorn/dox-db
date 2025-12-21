@@ -6,20 +6,20 @@ namespace DustInTheWind.DoxDb.Tests.StorageCrawlerTests;
 public sealed class OneDocumentInRoot : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly StorageCrawler storageCrawler;
+    private readonly TestDatabase testDatabase;
 
     public OneDocumentInRoot()
     {
         temporaryDatabase = new TemporaryDatabase();
 
         // Arrange
-        temporaryDatabase.CreateSubdirectory("customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
+        temporaryDatabase.CreateSubdirectory("john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "john");
 
-        storageCrawler = new StorageCrawler(temporaryDatabase.RootPath);
+        testDatabase = new TestDatabase(temporaryDatabase.RootPath);
 
         // Act
-        storageCrawler.Run();
+        testDatabase.Open();
     }
 
     public void Dispose()
@@ -30,13 +30,13 @@ public sealed class OneDocumentInRoot : IDisposable
     [Fact]
     public void HasOneDocument()
     {
-        storageCrawler.Documents.Should().ContainSingle();
+        testDatabase.RootDocument.Children.Should().ContainSingle();
     }
 
     [Fact]
     public void DocumentHasCorrectType()
     {
-        DoxDocument document = storageCrawler.Documents[0];
+        DoxDocument document = testDatabase.RootDocument.Children[0];
 
         document.Type.Should().Be("customer");
     }
@@ -44,7 +44,7 @@ public sealed class OneDocumentInRoot : IDisposable
     [Fact]
     public void DocumentHasCorrectName()
     {
-        DoxDocument document = storageCrawler.Documents[0];
+        DoxDocument document = testDatabase.RootDocument.Children[0];
 
         document.Name.Should().Be("john");
     }
@@ -52,16 +52,26 @@ public sealed class OneDocumentInRoot : IDisposable
     [Fact]
     public void DocumentHasNoParent()
     {
-        DoxDocument document = storageCrawler.Documents[0];
+        DoxDocument document = testDatabase.RootDocument.Children[0];
 
-        document.Parent.Should().BeNull();
+        document.Parent.Should().NotBeNull();
     }
 
     [Fact]
     public void DocumentHasNoChildren()
     {
-        DoxDocument document = storageCrawler.Documents[0];
+        DoxDocument document = testDatabase.RootDocument.Children[0];
 
         document.Children.Should().BeEmpty();
+    }
+
+    private class TestDatabase : DoxDatabase
+    {
+        public TestDatabase(string rootPath)
+            : base(rootPath)
+        {
+        }
+
+        public new DoxRootDocument RootDocument => base.RootDocument;
     }
 }

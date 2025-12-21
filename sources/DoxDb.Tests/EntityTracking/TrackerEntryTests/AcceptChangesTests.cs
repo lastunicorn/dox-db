@@ -22,7 +22,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Name = "Modified";
@@ -39,7 +39,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Modified);
 
         entity.Name = "Modified";
@@ -56,7 +56,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Name = "Modified";
@@ -73,7 +73,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         trackerEntry.AcceptChanges();
@@ -89,7 +89,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Name = "Modified";
@@ -107,7 +107,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Added);
 
         trackerEntry.AcceptChanges();
@@ -123,7 +123,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Added);
 
         trackerEntry.AcceptChanges();
@@ -140,7 +140,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Deleted);
 
         trackerEntry.AcceptChanges();
@@ -156,7 +156,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Deleted);
 
         entity.Name = "Modified";
@@ -174,7 +174,7 @@ public class AcceptChangesTests
             Name = "Test",
             CreatedDate = DateTime.Today
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         DateTime newDate = DateTime.Today.AddDays(1);
@@ -194,7 +194,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Name = "Modified1";
@@ -215,7 +215,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Name = null;
@@ -233,7 +233,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = null
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Name = "Test";
@@ -251,7 +251,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Name = "Modified1";
@@ -272,7 +272,7 @@ public class AcceptChangesTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         trackerEntry.AcceptChanges();

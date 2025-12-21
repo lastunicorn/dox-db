@@ -6,23 +6,23 @@ namespace DustInTheWind.DoxDb.Tests.StorageCrawlerTests;
 public sealed class TwoDocumentsInRoot : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly StorageCrawler storageCrawler;
+    private readonly TestDatabase testDatabase;
 
     public TwoDocumentsInRoot()
     {
         temporaryDatabase = new TemporaryDatabase();
 
         // Arrange
-        temporaryDatabase.CreateSubdirectory("customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
+        temporaryDatabase.CreateSubdirectory("john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "john");
 
-        temporaryDatabase.CreateSubdirectory("customer-jane");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane");
+        temporaryDatabase.CreateSubdirectory("jane");
+        temporaryDatabase.CreateTextFile("jane.customer.json", "jane");
 
-        storageCrawler = new StorageCrawler(temporaryDatabase.RootPath);
+        testDatabase = new TestDatabase(temporaryDatabase.RootPath);
 
         // Act
-        storageCrawler.Run();
+        testDatabase.Open();
     }
 
     public void Dispose()
@@ -33,39 +33,49 @@ public sealed class TwoDocumentsInRoot : IDisposable
     [Fact]
     public void HasTwoDocuments()
     {
-        storageCrawler.Documents.Should().HaveCount(2);
+        testDatabase.RootDocument.Children.Should().HaveCount(2);
     }
 
     [Fact]
     public void AllDocumentsHaveCorrectType()
     {
-        storageCrawler.Documents.Should().AllSatisfy(x =>
+        testDatabase.RootDocument.Children.Should().AllSatisfy(x =>
             x.Type.Should().Be("customer"));
     }
 
     [Fact]
     public void AllDocumentsHaveNoParent()
     {
-        storageCrawler.Documents.Should().AllSatisfy(x =>
-            x.Parent.Should().BeNull());
+        testDatabase.RootDocument.Children.Should().AllSatisfy(x =>
+            x.Parent.Should().NotBeNull());
     }
 
     [Fact]
     public void AllDocumentsHaveNoChildren()
     {
-        storageCrawler.Documents.Should().AllSatisfy(x =>
+        testDatabase.RootDocument.Children.Should().AllSatisfy(x =>
             x.Children.Should().BeEmpty());
     }
 
     [Fact]
     public void FirstDocumentHasCorrectName()
     {
-        storageCrawler.Documents.Should().Contain(x => x.Name == "john");
+        testDatabase.RootDocument.Children.Should().Contain(x => x.Name == "john");
     }
 
     [Fact]
     public void SecondDocumentHasCorrectName()
     {
-        storageCrawler.Documents.Should().Contain(x => x.Name == "jane");
+        testDatabase.RootDocument.Children.Should().Contain(x => x.Name == "jane");
+    }
+
+    private class TestDatabase : DoxDatabase
+    {
+        public TestDatabase(string rootPath)
+            : base(rootPath)
+        {
+        }
+
+        public new DoxRootDocument RootDocument => base.RootDocument;
     }
 }

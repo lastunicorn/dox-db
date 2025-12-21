@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.OrphanFi
 public sealed class OrphanInNestedLabelsTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public OrphanInNestedLabelsTests()
     {
@@ -16,7 +16,7 @@ public sealed class OrphanInNestedLabelsTests : IDisposable
         temporaryDatabase.CreateSubdirectory("label1/label2");
         temporaryDatabase.CreateTextFile("file.txt", "label1/label2");
 
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

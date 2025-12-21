@@ -22,12 +22,12 @@ public sealed class MultipleDocumentFilesTests : IDisposable
     public void Create_MultipleDocumentFiles_RecognizesCorrectCounts()
     {
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
-        temporaryDatabase.CreateTextFile("dox-customer-jane-smith.json");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
+        temporaryDatabase.CreateTextFile("dox-jane-smith.customer.json");
         temporaryDatabase.CreateTextFile("dox-order-12345.json");
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         doxRootDirectory.ChildDocumentFiles.Should().HaveCount(3);
@@ -41,11 +41,11 @@ public sealed class MultipleDocumentFilesTests : IDisposable
     public void Create_MultipleDocumentFilesOfSameType_RecognizesAllDocuments()
     {
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
-        temporaryDatabase.CreateTextFile("dox-customer-jane-smith.json");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
+        temporaryDatabase.CreateTextFile("dox-jane-smith.customer.json");
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         doxRootDirectory.ChildDocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "john-doe");
@@ -56,11 +56,11 @@ public sealed class MultipleDocumentFilesTests : IDisposable
     public void Create_MultipleDocumentFilesOfDifferentTypes_RecognizesAllDocuments()
     {
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
-        temporaryDatabase.CreateTextFile("dox-order-12345.json");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
+        temporaryDatabase.CreateTextFile("dox-12345.order.json");
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         doxRootDirectory.ChildDocumentFiles.Should().Contain(x => x.DocumentType == "customer" && x.DocumentName == "john-doe");

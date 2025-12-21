@@ -7,22 +7,22 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.Attachme
 public sealed class MultipleAttachmentsWithVariousExtensionsTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public MultipleAttachmentsWithVariousExtensionsTests()
     {
         temporaryDatabase = new TemporaryDatabase();
 
-        // Arrange - Use filenames that sort alphabetically after dox-data.json
-        temporaryDatabase.CreateSubdirectory("customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
-        temporaryDatabase.CreateTextFile("file-invoice.pdf", "customer-john");
-        temporaryDatabase.CreateTextFile("file-signature.png", "customer-john");
-        temporaryDatabase.CreateTextFile("zcontract.docx", "customer-john");
-        temporaryDatabase.CreateTextFile("zdata.csv", "customer-john");
+        // Arrange - Use filenames that sort alphabetically after john.customer.json
+        temporaryDatabase.CreateSubdirectory("john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "john");
+        temporaryDatabase.CreateTextFile("file-invoice.pdf", "john");
+        temporaryDatabase.CreateTextFile("file-signature.png", "john");
+        temporaryDatabase.CreateTextFile("zcontract.docx", "john");
+        temporaryDatabase.CreateTextFile("zdata.csv", "john");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

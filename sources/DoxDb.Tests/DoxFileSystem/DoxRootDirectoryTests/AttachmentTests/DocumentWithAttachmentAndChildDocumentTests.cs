@@ -7,22 +7,22 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.Attachme
 public sealed class DocumentWithAttachmentAndChildDocumentTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public DocumentWithAttachmentAndChildDocumentTests()
     {
         temporaryDatabase = new TemporaryDatabase();
 
         // Arrange
-        temporaryDatabase.CreateSubdirectory("customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
-        temporaryDatabase.CreateTextFile("photo.jpg", "customer-john");
+        temporaryDatabase.CreateSubdirectory("john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "john");
+        temporaryDatabase.CreateTextFile("photo.jpg", "john");
         
-        temporaryDatabase.CreateSubdirectory("customer-john/order-123");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-123");
+        temporaryDatabase.CreateSubdirectory("john/123");
+        temporaryDatabase.CreateTextFile("123.order.json", "john/123");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

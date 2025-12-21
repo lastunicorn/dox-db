@@ -4,7 +4,7 @@ namespace DustInTheWind.DoxDb.DoxFileSystem;
 
 public class DoxDirectory
 {
-    private readonly string path;
+    private string path;
 
     private readonly List<DoxFile> childDocumentFiles = [];
     private readonly List<DoxFile> attachmentFiles = [];
@@ -13,6 +13,8 @@ public class DoxDirectory
     private readonly List<DoxDirectory> labelDirectories = [];
 
     public string DirectoryPath => path;
+
+    public DoxFile DataFile { get; private set; }
 
     public IReadOnlyList<DoxFile> ChildDocumentFiles => childDocumentFiles;
 
@@ -41,14 +43,63 @@ public class DoxDirectory
         childDocumentDirectories.Count != 0 |
         labelDirectories.Count != 0;
 
-    public DoxDirectory(string path, bool isRoot = false)
-    {
-        this.path = path ?? throw new ArgumentNullException(nameof(path));
+    //public DoxDirectory(string path, bool isRoot = false)
+    //{
+    //    this.path = path ?? throw new ArgumentNullException(nameof(path));
 
-        if (isRoot)
-            AnalyzeAsRoot();
-        else
-            AnalyzeAsNormal();
+    //    if (isRoot)
+    //        AnalyzeAsRoot();
+    //    else
+    //        AnalyzeAsNormal();
+    //}
+
+    private DoxDirectory()
+    {
+    }
+
+    public static DoxDirectory Load(string path)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+
+        DoxDirectory doxDirectory = new()
+        {
+            path = path
+        };
+
+        doxDirectory.AnalyzeAsNormal();
+
+        return doxDirectory;
+    }
+
+    public static DoxDirectory LoadAsRoot(string path)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+
+        DoxDirectory doxDirectory = new()
+        {
+            path = path
+        };
+
+        doxDirectory.AnalyzeAsRoot();
+
+        return doxDirectory;
+    }
+
+
+    public static DoxDirectory CreateNewDocument(string parentPath, string name, string type)
+    {
+        ArgumentNullException.ThrowIfNull(parentPath);
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(type);
+
+        string fullPath = Path.Combine(parentPath, name);
+        return new DoxDirectory()
+        {
+            path = fullPath,
+            DirectoryType = DoxDirectoryType.Document,
+            DocumentType = type,
+            DocumentName = name
+        };
     }
 
     private void AnalyzeAsRoot()
@@ -87,6 +138,7 @@ public class DoxDirectory
 
         if (directoryAnalysis.DataFile != null)
         {
+            DataFile = directoryAnalysis.DataFile;
             DirectoryType = DoxDirectoryType.Document;
 
             foreach (DoxFile doxFile in directoryAnalysis.DependentFiles)
@@ -95,15 +147,8 @@ public class DoxDirectory
                 attachmentFiles.Add(doxFile);
             }
 
-            string directoryName = Path.GetFileName(path);
-
-            int pos = directoryName.IndexOf('-');
-
-            if (pos >= 0)
-            {
-                DocumentType = directoryName[..pos];
-                DocumentName = directoryName[(pos + 1)..];
-            }
+            DocumentType = directoryAnalysis.DataFile.DocumentType;
+            DocumentName = directoryAnalysis.DataFile.DocumentName;
         }
         else
         {
@@ -139,17 +184,21 @@ public class DoxDirectory
 
     public Stream OpenDataStreamForRead()
     {
-        string filePath = Path.Combine(path, "dox-data.json");
-        return File.OpenRead(filePath);
+        return File.OpenRead(DataFile.FilePath);
     }
 
-    public BackupStream OpenDataStreamForWrite()
+    public TransactionalStream OpenDataStreamForWrite()
     {
         if (!Directory.Exists(path))
             Directory.CreateDirectory(path);
 
-        string filePath = Path.Combine(path, "dox-data.json");
-        return new BackupStream(filePath);
+        string fileName = DocumentName + "." + DocumentType + ".json";
+
+        string filePath = DataFile == null
+            ? Path.Combine(path, fileName)
+            : DataFile.FilePath;
+
+        return new TransactionalStream(filePath);
     }
 
     public bool Delete(bool force = false)

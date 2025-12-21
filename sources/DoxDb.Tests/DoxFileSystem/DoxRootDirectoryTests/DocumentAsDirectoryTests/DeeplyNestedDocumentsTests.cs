@@ -7,25 +7,25 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.Document
 public sealed class DeeplyNestedDocumentsTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public DeeplyNestedDocumentsTests()
     {
         temporaryDatabase = new TemporaryDatabase();
 
-        temporaryDatabase.CreateSubdirectory("customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john");
+        temporaryDatabase.CreateSubdirectory("john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "john");
         
-        temporaryDatabase.CreateSubdirectory("customer-john/order-123");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-123");
+        temporaryDatabase.CreateSubdirectory("john/123");
+        temporaryDatabase.CreateTextFile("123.order.json", "john/123");
         
-        temporaryDatabase.CreateSubdirectory("customer-john/order-123/shipment-456");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-123/shipment-456");
+        temporaryDatabase.CreateSubdirectory("john/123/456");
+        temporaryDatabase.CreateTextFile("456.shipment.json", "john/123/456");
         
-        temporaryDatabase.CreateSubdirectory("customer-john/order-123/shipment-456/package-789");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-john/order-123/shipment-456/package-789");
+        temporaryDatabase.CreateSubdirectory("john/123/456/789");
+        temporaryDatabase.CreateTextFile("789.package.json", "john/123/456/789");
 
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

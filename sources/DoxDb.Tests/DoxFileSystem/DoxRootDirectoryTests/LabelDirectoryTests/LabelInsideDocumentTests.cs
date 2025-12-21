@@ -7,26 +7,26 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.LabelDir
 public sealed class LabelInsideDocumentTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public LabelInsideDocumentTests()
     {
         temporaryDatabase = new TemporaryDatabase();
 
         // Arrange
-        temporaryDatabase.CreateSubdirectory("customer-jane");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane");
+        temporaryDatabase.CreateSubdirectory("jane");
+        temporaryDatabase.CreateTextFile("jane.customer.json", "jane");
 
-        temporaryDatabase.CreateSubdirectory("customer-jane/orders");
+        temporaryDatabase.CreateSubdirectory("jane/orders");
 
-        temporaryDatabase.CreateSubdirectory("customer-jane/orders/order-12");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane/orders/order-12");
+        temporaryDatabase.CreateSubdirectory("jane/orders/12");
+        temporaryDatabase.CreateTextFile("12.order.json", "jane/orders/12");
 
-        temporaryDatabase.CreateSubdirectory("customer-jane/orders/order-11");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customer-jane/orders/order-11");
+        temporaryDatabase.CreateSubdirectory("jane/orders/11");
+        temporaryDatabase.CreateTextFile("11.order.json", "jane/orders/11");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

@@ -15,7 +15,7 @@ public class ConstructorTests
     [Fact]
     public void HavingNullEntity_WhenConstructorIsCalled_ThenThrowsArgumentNullException()
     {
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         Action action = () => new TrackerEntry<TestEntity>(null, doxDocument);
 
@@ -38,7 +38,7 @@ public class ConstructorTests
     public void HavingInvalidState_WhenConstructorIsCalled_ThenThrowsInvalidEnumArgumentException()
     {
         TestEntity entity = new();
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         EntityState invalidState = (EntityState)999;
 
         Action action = () => new TrackerEntry<TestEntity>(entity, doxDocument, invalidState);
@@ -55,7 +55,7 @@ public class ConstructorTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument);
 
@@ -66,7 +66,7 @@ public class ConstructorTests
     public void HavingValidParameters_WhenConstructorIsCalled_ThenStoresDoxDocument()
     {
         TestEntity entity = new();
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument);
 
@@ -77,7 +77,7 @@ public class ConstructorTests
     public void HavingNoStateParameter_WhenConstructorIsCalled_ThenDefaultsToUnchanged()
     {
         TestEntity entity = new();
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument);
 
@@ -92,7 +92,7 @@ public class ConstructorTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
@@ -107,7 +107,7 @@ public class ConstructorTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Modified);
 
@@ -122,7 +122,7 @@ public class ConstructorTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Deleted);
 
@@ -138,7 +138,7 @@ public class ConstructorTests
             Id = 1,
             Name = "Test"
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Added);
 
@@ -150,7 +150,7 @@ public class ConstructorTests
     public void HavingStateParameter_WhenConstructorIsCalled_ThenStoresState()
     {
         TestEntity entity = new();
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Added);
 
@@ -161,7 +161,7 @@ public class ConstructorTests
     public void HavingEntityWithReadOnlyProperty_WhenConstructorIsCalled_ThenIgnoresIt()
     {
         EntityWithReadOnlyProperty entity = new();
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<EntityWithReadOnlyProperty> trackerEntry = new(entity, doxDocument);
 
@@ -173,7 +173,7 @@ public class ConstructorTests
     public void HavingEntityWithWriteOnlyProperty_WhenConstructorIsCalled_ThenIgnoresIt()
     {
         EntityWithWriteOnlyProperty entity = new();
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<EntityWithWriteOnlyProperty> trackerEntry = new(entity, doxDocument);
 
@@ -189,7 +189,7 @@ public class ConstructorTests
             Id = 1,
             Name = null
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
 
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument);
 

@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.LabelDir
 public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public SingleLabelContainsMultipleDocumentFilesTests()
     {
@@ -16,11 +16,11 @@ public sealed class SingleLabelContainsMultipleDocumentFilesTests : IDisposable
         // Arrange
         temporaryDatabase.CreateSubdirectory("customers");
 
-        temporaryDatabase.CreateTextFile("dox-customer-john.json", "customers");
-        temporaryDatabase.CreateTextFile("dox-customer-jane.json", "customers");
+        temporaryDatabase.CreateTextFile("dox-john.customer.json", "customers");
+        temporaryDatabase.CreateTextFile("dox-jane.customer.json", "customers");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

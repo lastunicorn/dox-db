@@ -1,5 +1,4 @@
-﻿using DoxDb.Demo.Domain;
-using DustInTheWind.DoxDb;
+﻿using DustInTheWind.DoxDb;
 
 namespace DoxDb.Demo.DataAccess;
 

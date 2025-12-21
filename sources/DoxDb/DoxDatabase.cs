@@ -6,40 +6,41 @@ namespace DustInTheWind.DoxDb;
 
 public class DoxDatabase
 {
-    private readonly string rootPath;
     private readonly TrackerPool trackers = new();
-    private readonly List<DoxDocument> documents = [];
 
-    public bool IsOpened { get; private set; }
+    protected DoxRootDocument RootDocument { get; }
+
+    public bool IsOpened => RootDocument.IsLoaded;
 
     protected PersisterPool Persisters { get; }
 
+    public string RootPath { get; }
+
     public DoxDatabase(string rootPath)
     {
-        this.rootPath = rootPath ?? throw new ArgumentNullException(nameof(rootPath));
+        RootPath = rootPath ?? throw new ArgumentNullException(nameof(rootPath));
 
         IPersisterFactory persisterFactory = new DefaultPersisterFactory();
         Persisters = new PersisterPool(persisterFactory);
+
+        RootDocument = new DoxRootDocument(this);
     }
 
     public DoxDatabase(DoxDatabaseOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
 
-        rootPath = options.RootPath ?? throw new ArgumentNullException(nameof(options.RootPath));
+        RootPath = options.RootPath ?? throw new ArgumentNullException(nameof(options.RootPath));
 
         IPersisterFactory persisterFactory = options.PersisterFactory ?? new DefaultPersisterFactory();
         Persisters = new PersisterPool(persisterFactory);
+
+        RootDocument = new DoxRootDocument(this);
     }
 
     public void Open()
     {
-        StorageCrawler storageCrawler = new(rootPath);
-        storageCrawler.Run();
-
-        documents.AddRange(storageCrawler.Documents);
-
-        IsOpened = true;
+        RootDocument.Load();
     }
 
     public IEnumerable<TEntity> Get<TEntity>()
@@ -48,7 +49,7 @@ public class DoxDatabase
         if (!IsOpened)
             Open();
 
-        return documents
+        return RootDocument.Children
             .Where(x => x.IsOfType<TEntity>())
             .Select(ToEntity<TEntity>);
     }
@@ -105,7 +106,8 @@ public class DoxDatabase
             Open();
 
         string enntityType = entity.GetType().Name.ToLower();
-        DoxDocument doxDocument = new(enntityType, name, rootPath);
+        DoxDocument doxDocument = new(enntityType, name);
+        RootDocument.Children.Add(doxDocument);
 
         trackers.MarkAsAdded(entity, doxDocument);
     }
@@ -129,7 +131,7 @@ public class DoxDatabase
         string documentType = entity.GetType().Name.ToLower();
         string parentDocumentPath = parentDocument.FullPath ?? throw new InvalidOperationException("Parent document has no path.");
 
-        DoxDocument doxDocument = new(documentType, name, parentDocumentPath);
+        DoxDocument doxDocument = new(documentType, name);
         parentDocument.Children.Add(doxDocument);
 
         trackers.MarkAsAdded(entity, doxDocument);

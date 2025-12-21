@@ -13,6 +13,8 @@ public class DoxDocument
 
     public string Name { get; }
 
+    public virtual DoxDatabase Database => Parent?.Database;
+
     public string FullPath
     {
         get
@@ -42,39 +44,39 @@ public class DoxDocument
 
     public DoxDocumentCollection Children { get; }
 
+    public DoxAttachmentCollection Attachments { get; }
+
     public event EventHandler<ParentChangedEventArgs> ParentChanged;
 
     public DoxDocument(DoxFile underlyingFile)
+        : this()
     {
         this.underlyingFile = underlyingFile ?? throw new ArgumentNullException(nameof(underlyingFile));
 
         Type = underlyingFile.DocumentType;
         Name = underlyingFile.DocumentName;
-
-        Children = new DoxDocumentCollection(this);
     }
 
     public DoxDocument(DoxDirectory underlyingDirectory)
+        : this()
     {
         this.underlyingDirectory = underlyingDirectory ?? throw new ArgumentNullException(nameof(underlyingDirectory));
 
         Type = underlyingDirectory.DocumentType;
         Name = underlyingDirectory.DocumentName;
-
-        Children = new DoxDocumentCollection(this);
     }
 
-    public DoxDocument(string type, string name, string parentPath)
+    public DoxDocument(string type, string name)
+        : this()
     {
-        ArgumentNullException.ThrowIfNull(parentPath);
-
         Type = type ?? throw new ArgumentNullException(nameof(type));
         Name = name ?? throw new ArgumentNullException(nameof(name));
+    }
 
+    internal DoxDocument()
+    {
         Children = new DoxDocumentCollection(this);
-
-        string fullPath = Path.Combine(parentPath, $"{type}-{name}");
-        underlyingDirectory = new DoxDirectory(fullPath);
+        Attachments = new DoxAttachmentCollection(this);
     }
 
     public Stream OpenDataStreamForRead()
@@ -88,7 +90,7 @@ public class DoxDocument
         throw new InvalidOperationException("Document has no associated file or directory.");
     }
 
-    public BackupStream OpenDataStreamForWrite()
+    public TransactionalStream OpenDataStreamForWrite()
     {
         if (underlyingFile != null)
             return underlyingFile.OpenDataStreamForWrite();
@@ -96,7 +98,14 @@ public class DoxDocument
         if (underlyingDirectory != null)
             return underlyingDirectory.OpenDataStreamForWrite();
 
-        throw new InvalidOperationException("Document has no associated file or directory.");
+        string parentPath = Parent?.FullPath ?? Database?.RootPath;
+
+        if (parentPath == null)
+            throw new InvalidOperationException("Cannot create document data stream because parent path is not available.");
+
+        underlyingDirectory = DoxDirectory.CreateNewDocument(parentPath, Name, Type);
+
+        return underlyingDirectory.OpenDataStreamForWrite();
     }
 
     public bool Delete()
@@ -110,7 +119,7 @@ public class DoxDocument
         return false;
     }
 
-    private void OnParentChanged(ParentChangedEventArgs args)
+    protected virtual void OnParentChanged(ParentChangedEventArgs args)
     {
         ParentChanged?.Invoke(this, args);
     }

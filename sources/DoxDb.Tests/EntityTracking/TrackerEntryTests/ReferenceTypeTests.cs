@@ -28,7 +28,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = originalList
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items = new List<string> { "Item1" };
@@ -45,7 +45,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = new List<string> { "Item1" }
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items = null;
@@ -62,7 +62,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = null
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items = new List<string> { "Item1" };
@@ -80,7 +80,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = originalList
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         bool hasChanges = trackerEntry.DetectChanges();
@@ -97,7 +97,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = originalList
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items.Add("Item2");
@@ -118,7 +118,7 @@ public class ReferenceTypeTests
             Id = 1,
             ComplexProperty = complexObj
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.ComplexProperty.Value = "Modified";
@@ -139,7 +139,7 @@ public class ReferenceTypeTests
             Id = 1,
             ComplexProperty = complexObj
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.ComplexProperty = new ComplexObject
@@ -160,7 +160,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = originalList
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items = originalList;
@@ -177,7 +177,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = new List<string> { "Item1" }
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items = new List<string> { "Item2" };
@@ -195,7 +195,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = originalList
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items.Add("Item2");
@@ -216,7 +216,7 @@ public class ReferenceTypeTests
             Items = null,
             ComplexProperty = null
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Items = new List<string> { "Item1" };
@@ -237,7 +237,7 @@ public class ReferenceTypeTests
             Id = 1,
             Items = new List<string> { "Item1" }
         };
-        DoxDocument doxDocument = new("test", "document", Path.GetTempPath());
+        DoxDocument doxDocument = new("test", "document");
         TrackerEntry<TestEntity> trackerEntry = new(entity, doxDocument, EntityState.Unchanged);
 
         entity.Id = 2;

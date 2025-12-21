@@ -49,7 +49,7 @@ public class DoxDirectoryAnalysis
     private void AnalyzeDirectories()
     {
         IEnumerable<DoxDirectory> doxDirectories = Directory.GetDirectories(path)
-            .Select(x => new DoxDirectory(x));
+            .Select(DoxDirectory.Load);
 
         foreach (DoxDirectory doxDirectory in doxDirectories)
         {

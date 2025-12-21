@@ -5,15 +5,17 @@ namespace DustInTheWind.DoxDb;
 public class DoxDocumentCollection : ICollection<DoxDocument>
 {
     private readonly List<DoxDocument> items = [];
+    private readonly DoxDatabase parentDatabase;
     private readonly DoxDocument parent;
-
-    public DoxDocumentCollection()
-    {
-    }
 
     public DoxDocumentCollection(DoxDocument parent)
     {
-        this.parent = parent;
+        this.parent = parent ?? throw new ArgumentNullException(nameof(parent));
+    }
+
+    public DoxDocumentCollection(DoxDatabase parentDatabase)
+    {
+        this.parentDatabase = parentDatabase ?? throw new ArgumentNullException(nameof(parentDatabase));
     }
 
     public int Count => items.Count;

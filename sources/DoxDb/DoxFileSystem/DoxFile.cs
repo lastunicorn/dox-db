@@ -6,17 +6,16 @@ public class DoxFile
 {
     private const string DocumentPrefix = "dox-";
     private const string DocumentExtension = ".json";
-    private readonly string path;
 
-    public string FilePath => path;
+    public string FilePath { get; }
 
-    public bool IsDoxData { get; }
+    public bool IsDoxData { get; private set; }
 
     public bool IsDoxDocument { get; }
 
-    public string DocumentType { get; set; }
+    public string DocumentType { get; private set; }
 
-    public string DocumentName { get; set; }
+    public string DocumentName { get; private set; }
 
     public DoxDirectory Parent { get; set; }
 
@@ -24,63 +23,92 @@ public class DoxFile
     {
         ArgumentNullException.ThrowIfNull(path);
 
-        this.path = path;
+        FilePath = path;
 
         string fileName = Path.GetFileName(path);
 
-        IsDoxData = fileName.Equals("dox-data.json", StringComparison.OrdinalIgnoreCase);
+        // Check if it's a dox document file (pattern: dox-<name>.<type>.json)
+        IsDoxDocument = fileName.StartsWith(DocumentPrefix, StringComparison.OrdinalIgnoreCase) &&
+            fileName.EndsWith(DocumentExtension, StringComparison.OrdinalIgnoreCase) &&
+            fileName.Length > DocumentPrefix.Length + DocumentExtension.Length;
 
-        if (!IsDoxData)
+        if (IsDoxDocument)
+            ParseDocumentNameAndType(fileName);
+
+        UpdateIsDoxData();
+    }
+
+    private void ParseDocumentNameAndType(string fileName)
+    {
+        string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(fileName);
+
+        // Remove the "dox-" prefix
+        string nameAndType = fileNameWithoutExtension.Substring(DocumentPrefix.Length);
+
+        // Find the last dot to separate name and type
+        int lastDotIndex = nameAndType.LastIndexOf('.');
+
+        if (lastDotIndex > 0 && lastDotIndex < nameAndType.Length - 1)
         {
-            IsDoxDocument = fileName.Length > DocumentPrefix.Length + DocumentExtension.Length &&
-                fileName.StartsWith(DocumentPrefix, StringComparison.OrdinalIgnoreCase) &&
-                fileName.EndsWith(DocumentExtension, StringComparison.OrdinalIgnoreCase);
-
-            if (IsDoxDocument)
-            {
-                DocumentType = GetDocumentType(fileName);
-                DocumentName = GetDocumentName(fileName);
-            }
+            DocumentName = nameAndType.Substring(0, lastDotIndex);
+            DocumentType = nameAndType.Substring(lastDotIndex + 1);
+        }
+        else
+        {
+            DocumentName = nameAndType;
+            DocumentType = string.Empty;
         }
     }
 
-    private static string GetDocumentType(string fileName)
+    private void UpdateIsDoxData()
     {
-        int startIndex = DocumentPrefix.Length;
-        int endIndex = fileName.IndexOf('-', startIndex);
+        string fileName = Path.GetFileNameWithoutExtension(FilePath);
+        string directoryName = Path.GetDirectoryName(FilePath);
 
-        if (endIndex == -1)
-            return string.Empty;
+        if (directoryName == null)
+        {
+            IsDoxData = false;
+            return;
+        }
 
-        return fileName.Substring(startIndex, endIndex - startIndex);
-    }
+        directoryName = Path.GetFileName(directoryName);
 
-    private string GetDocumentName(string fileName)
-    {
-        int startIndex = DocumentPrefix.Length + DocumentType.Length + 1;
-        int endIndex = fileName.Length - DocumentExtension.Length;
+        // Check if the file name follows the pattern <directoryName>.<type>.json
+        if (fileName.StartsWith(directoryName + ".", StringComparison.OrdinalIgnoreCase))
+        {
+            string extension = Path.GetExtension(FilePath);
+            if (extension.Equals(".json", StringComparison.OrdinalIgnoreCase))
+            {
+                // Extract the document type from the file name
+                int startIndex = directoryName.Length + 1; // +1 for the dot
+                if (startIndex < fileName.Length)
+                {
+                    DocumentType = fileName.Substring(startIndex);
+                    DocumentName = directoryName;
+                    IsDoxData = true;
+                    return;
+                }
+            }
+        }
 
-        if (startIndex >= endIndex)
-            return string.Empty;
-
-        return fileName.Substring(startIndex, endIndex - startIndex);
+        IsDoxData = false;
     }
 
     public Stream OpenDataStreamForRead()
     {
-        return File.OpenRead(path);
+        return File.OpenRead(FilePath);
     }
 
-    public BackupStream OpenDataStreamForWrite()
+    public TransactionalStream OpenDataStreamForWrite()
     {
-        return new BackupStream(path);
+        return new TransactionalStream(FilePath);
     }
 
     public bool Delete()
     {
-        if (File.Exists(path))
+        if (File.Exists(FilePath))
         {
-            File.Delete(path);
+            File.Delete(FilePath);
             return true;
         }
 
@@ -93,7 +121,7 @@ public class DoxFile
 
         if (IsDoxData)
         {
-            sb.Append("Dox Data File");
+            sb.Append("Dox Data File: " + FilePath);
         }
         else if (IsDoxDocument)
         {

@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.OrphanFi
 public sealed class MultipleOrphansInRootTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public MultipleOrphansInRootTests()
     {
@@ -15,7 +15,7 @@ public sealed class MultipleOrphansInRootTests : IDisposable
         temporaryDatabase.CreateTextFile("file.txt");
         temporaryDatabase.CreateTextFile("file.xml");
 
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

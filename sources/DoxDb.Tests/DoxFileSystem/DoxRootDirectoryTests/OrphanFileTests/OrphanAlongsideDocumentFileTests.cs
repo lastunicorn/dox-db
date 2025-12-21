@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.OrphanFi
 public sealed class OrphanAlongsideDocumentFileTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public OrphanAlongsideDocumentFileTests()
     {
@@ -15,7 +15,7 @@ public sealed class OrphanAlongsideDocumentFileTests : IDisposable
         temporaryDatabase.CreateTextFile("dox-customer-john.json");
         temporaryDatabase.CreateTextFile("file.txt");
 
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

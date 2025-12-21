@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.LabelDir
 public sealed class NestedLabelsContainsOneDocumentTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public NestedLabelsContainsOneDocumentTests()
     {
@@ -17,11 +17,11 @@ public sealed class NestedLabelsContainsOneDocumentTests : IDisposable
         temporaryDatabase.CreateSubdirectory("label1");
         temporaryDatabase.CreateSubdirectory("label1/label2");
 
-        temporaryDatabase.CreateSubdirectory("label1/label2/customer-jane");
-        temporaryDatabase.CreateTextFile("dox-data.json", "label1/label2/customer-jane");
+        temporaryDatabase.CreateSubdirectory("label1/label2/jane");
+        temporaryDatabase.CreateTextFile("jane.customer.json", "label1/label2/jane");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.LabelDir
 public sealed class MultipleLabelsInRootTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public MultipleLabelsInRootTests()
     {
@@ -15,19 +15,19 @@ public sealed class MultipleLabelsInRootTests : IDisposable
 
         // Arrange
         temporaryDatabase.CreateSubdirectory("customers");
-        temporaryDatabase.CreateSubdirectory("customers/customer-john");
-        temporaryDatabase.CreateTextFile("dox-data.json", "customers/customer-john");
+        temporaryDatabase.CreateSubdirectory("customers/john");
+        temporaryDatabase.CreateTextFile("john.customer.json", "customers/john");
         
         temporaryDatabase.CreateSubdirectory("orders");
-        temporaryDatabase.CreateSubdirectory("orders/order-123");
-        temporaryDatabase.CreateTextFile("dox-data.json", "orders/order-123");
+        temporaryDatabase.CreateSubdirectory("orders/123");
+        temporaryDatabase.CreateTextFile("123.order.json", "orders/123");
         
         temporaryDatabase.CreateSubdirectory("invoices");
-        temporaryDatabase.CreateSubdirectory("invoices/invoice-001");
-        temporaryDatabase.CreateTextFile("dox-data.json", "invoices/invoice-001");
+        temporaryDatabase.CreateSubdirectory("invoices/001");
+        temporaryDatabase.CreateTextFile("001.invoice.json", "invoices/001");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()

@@ -22,10 +22,10 @@ public sealed class SingleDocumentFileTests : IDisposable
     public void Create_OneDocumentFile_RecognizesCorrectCounts()
     {
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         doxRootDirectory.ChildDocumentFiles.Should().ContainSingle();
@@ -39,10 +39,10 @@ public sealed class SingleDocumentFileTests : IDisposable
     public void Create_OneDocumentFile_FileIsRecognizedAsDocument()
     {
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         DoxFile doxFile = doxRootDirectory.ChildDocumentFiles[0];
@@ -55,10 +55,10 @@ public sealed class SingleDocumentFileTests : IDisposable
     public void Create_OneDocumentFile_DocumentTypeIsParsedCorrectly()
     {
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         DoxFile doxFile = doxRootDirectory.ChildDocumentFiles[0];
@@ -69,10 +69,10 @@ public sealed class SingleDocumentFileTests : IDisposable
     public void Create_OneDocumentFile_ParentIsNull()
     {
         // Arrange
-        temporaryDatabase.CreateTextFile("dox-customer-john-doe.json");
+        temporaryDatabase.CreateTextFile("dox-john-doe.customer.json");
 
         // Act
-        DoxRootDirectory doxRootDirectory = new(temporaryDatabase.RootPath);
+        DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
 
         // Assert
         DoxFile doxFile = doxRootDirectory.ChildDocumentFiles[0];

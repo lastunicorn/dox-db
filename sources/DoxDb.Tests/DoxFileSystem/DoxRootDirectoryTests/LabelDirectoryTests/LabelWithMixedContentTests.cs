@@ -7,7 +7,7 @@ namespace DustInTheWind.DoxDb.Tests.DoxFileSystem.DoxRootDirectoryTests.LabelDir
 public sealed class LabelWithMixedContentTests : IDisposable
 {
     private readonly TemporaryDatabase temporaryDatabase;
-    private readonly DoxRootDirectory doxRootDirectory;
+    private readonly DoxDirectory doxRootDirectory;
 
     public LabelWithMixedContentTests()
     {
@@ -16,10 +16,10 @@ public sealed class LabelWithMixedContentTests : IDisposable
         // Arrange
         temporaryDatabase.CreateSubdirectory("archive");
 
-        temporaryDatabase.CreateTextFile("dox-customer-old.json", "archive");
+        temporaryDatabase.CreateTextFile("dox-old.customer.json", "archive");
 
-        temporaryDatabase.CreateSubdirectory("archive/customer-active");
-        temporaryDatabase.CreateTextFile("dox-data.json", "archive/customer-active");
+        temporaryDatabase.CreateSubdirectory("archive/active");
+        temporaryDatabase.CreateTextFile("active.customer.json", "archive/active");
 
         temporaryDatabase.CreateSubdirectory("archive/legacy");
         temporaryDatabase.CreateTextFile("old-file.txt", "archive/legacy");
@@ -27,7 +27,7 @@ public sealed class LabelWithMixedContentTests : IDisposable
         temporaryDatabase.CreateTextFile("readme.txt", "archive");
 
         // Act
-        doxRootDirectory = new DoxRootDirectory(temporaryDatabase.RootPath);
+        doxRootDirectory = DoxDirectory.LoadAsRoot(temporaryDatabase.RootPath);
     }
 
     public void Dispose()
