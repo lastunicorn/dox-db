@@ -6,7 +6,7 @@ namespace DustInTheWind.DoxDb.EntityTracking;
 /// </summary>
 public class TrackerPool
 {
-    private readonly Dictionary<Type, object> changeTrackers = [];
+    private readonly Dictionary<Type, object> trackers = [];
 
     /// <summary>
     /// Gets all tracker entries in the pool.
@@ -14,7 +14,7 @@ public class TrackerPool
     /// <returns>A collection of key-value pairs containing entity types and their corresponding trackers.</returns>
     public IEnumerable<KeyValuePair<Type, object>> GetAll()
     {
-        return changeTrackers;
+        return trackers;
     }
 
     /// <summary>
@@ -27,10 +27,10 @@ public class TrackerPool
     {
         Type entityType = typeof(T);
 
-        if (!changeTrackers.TryGetValue(entityType, out object tracker))
+        if (!trackers.TryGetValue(entityType, out object tracker))
         {
             tracker = new Tracker<T>();
-            changeTrackers[entityType] = tracker;
+            trackers[entityType] = tracker;
         }
 
         return (Tracker<T>)tracker;
@@ -46,7 +46,7 @@ public class TrackerPool
     {
         Type entityType = typeof(T);
 
-        if (changeTrackers.TryGetValue(entityType, out object tracker))
+        if (trackers.TryGetValue(entityType, out object tracker))
             return (Tracker<T>)tracker;
 
         return null;
@@ -57,7 +57,7 @@ public class TrackerPool
     {
         Type entityType = typeof(TEntity);
 
-        bool isTrackerFound = changeTrackers.TryGetValue(entityType, out object tracker);
+        bool isTrackerFound = trackers.TryGetValue(entityType, out object tracker);
 
         if (!isTrackerFound)
             return null;
@@ -71,12 +71,26 @@ public class TrackerPool
         return entry?.DoxDocument;
     }
 
+    public TEntity FindEntityByDocument<TEntity>(DoxDocument doxDocument)
+        where TEntity : class
+    {
+        ArgumentNullException.ThrowIfNull(doxDocument);
+
+        Type entityType = typeof(TEntity);
+
+        if (!trackers.TryGetValue(entityType, out object tracker))
+            return null;
+
+        Tracker<TEntity> changeTracker = (Tracker<TEntity>)tracker;
+        return changeTracker.FindEntityByDocument(doxDocument);
+    }
+
     public bool MarkAsDeleted<TEntity>(TEntity entity)
         where TEntity : class
     {
         Type entityType = typeof(TEntity);
 
-        bool isTrackerFound = changeTrackers.TryGetValue(entityType, out object tracker);
+        bool isTrackerFound = trackers.TryGetValue(entityType, out object tracker);
 
         if (!isTrackerFound)
             throw new EntityNotTrackedException(entity);

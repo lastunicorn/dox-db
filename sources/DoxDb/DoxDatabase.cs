@@ -51,7 +51,7 @@ public class DoxDatabase
 
         return RootDocument.Children
             .Where(x => x.IsOfType<TEntity>())
-            .Select(ToEntity<TEntity>);
+            .Select(GetOrCreateEntityFor<TEntity>);
     }
 
     public IEnumerable<TEntity> Get<TEntity, TParent>(TParent parentEntity)
@@ -70,16 +70,21 @@ public class DoxDatabase
 
         return parentDocument.Children
             .Where(x => x.IsOfType<TEntity>())
-            .Select(ToEntity<TEntity>);
+            .Select(GetOrCreateEntityFor<TEntity>);
     }
 
-    private T ToEntity<T>(DoxDocument doxDocument)
+    private T GetOrCreateEntityFor<T>(DoxDocument doxDocument)
         where T : class
     {
+        Tracker<T> tracker = trackers.GetOrCreateTracker<T>();
+        
+        T existingEntity = tracker.FindEntityByDocument(doxDocument);
+        if (existingEntity != null)
+            return existingEntity;
+
         IEntityPersister<T> persister = Persisters.GetPersisterInstance<T>();
         T entity = persister.Read(doxDocument);
 
-        Tracker<T> tracker = trackers.GetOrCreateTracker<T>();
         tracker.TrackEntity(entity, doxDocument);
 
         return entity;

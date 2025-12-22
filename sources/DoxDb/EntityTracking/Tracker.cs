@@ -129,6 +129,20 @@ public class Tracker<TEntity>
     }
 
     /// <summary>
+    /// Finds an entity associated with the specified document.
+    /// </summary>
+    /// <param name="doxDocument">The document to search for.</param>
+    /// <returns>The entity associated with the document, or null if not found.</returns>
+    public TEntity FindEntityByDocument(DoxDocument doxDocument)
+    {
+        ArgumentNullException.ThrowIfNull(doxDocument);
+
+        return entries.Values
+            .FirstOrDefault(x => x.DoxDocument == doxDocument)
+            ?.Entity;
+    }
+
+    /// <summary>
     /// Accepts all changes and resets the change tracker.
     /// Takes new snapshots of all unchanged/modified entities and removes deleted entities.
     /// </summary>

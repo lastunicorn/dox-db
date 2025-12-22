@@ -16,49 +16,54 @@ public class DoxRootDocument : DoxDocument
         this.parentDatabase = parentDatabase ?? throw new ArgumentNullException(nameof(parentDatabase));
     }
 
-    internal void Load()
+    public void Load()
     {
         Children.Clear();
 
         DoxDirectory doxRootDirectory = DoxDirectory.LoadAsRoot(parentDatabase.RootPath);
-        ProcessChildDocuments(doxRootDirectory);
+        ProcessChildDocuments(doxRootDirectory, this);
 
         IsLoaded = true;
     }
 
-    private void ProcessChildDocuments(DoxDirectory doxDirectory, DoxDocument parentDocument = null)
+    private static void ProcessChildDocuments(DoxDirectory currentDirectory, DoxDocument parentDocument)
     {
-        foreach (DoxFile doxFile in doxDirectory.ChildDocumentFiles)
+        ProcessChildDocumentFiles(currentDirectory, parentDocument);
+        ProcessChildDocumentDirectories(currentDirectory, parentDocument);
+        ProcessChildLabelDirectories(currentDirectory, parentDocument);
+    }
+
+    private static void ProcessChildDocumentFiles(DoxDirectory currentDirectory, DoxDocument parentDocument)
+    {
+        foreach (DoxFile doxFile in currentDirectory.ChildDocumentFiles)
         {
             DoxDocument childDocument = new(doxFile)
             {
                 Parent = parentDocument
             };
 
-            if (parentDocument != null)
-                parentDocument.Children.Add(childDocument);
-            else
-                Children.Add(childDocument);
+            parentDocument.Children.Add(childDocument);
         }
+    }
 
-        foreach (DoxDirectory childDoxDirectory in doxDirectory.ChildDocumentDirectories)
+    private static void ProcessChildDocumentDirectories(DoxDirectory currentDirectory, DoxDocument parentDocument)
+    {
+        foreach (DoxDirectory childDoxDirectory in currentDirectory.ChildDocumentDirectories)
         {
             DoxDocument childDocument = new(childDoxDirectory)
             {
                 Parent = parentDocument
             };
 
-            if (parentDocument != null)
-                parentDocument.Children.Add(childDocument);
-            else
-                Children.Add(childDocument);
+            parentDocument.Children.Add(childDocument);
 
             ProcessChildDocuments(childDoxDirectory, childDocument);
         }
+    }
 
-        foreach (DoxDirectory childLabelDirectory in doxDirectory.LabelDirectories)
-        {
+    private static void ProcessChildLabelDirectories(DoxDirectory currentDirectory, DoxDocument parentDocument)
+    {
+        foreach (DoxDirectory childLabelDirectory in currentDirectory.LabelDirectories)
             ProcessChildDocuments(childLabelDirectory, parentDocument);
-        }
     }
 }

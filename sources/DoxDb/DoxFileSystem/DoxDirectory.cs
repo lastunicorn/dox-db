@@ -43,16 +43,6 @@ public class DoxDirectory
         childDocumentDirectories.Count != 0 |
         labelDirectories.Count != 0;
 
-    //public DoxDirectory(string path, bool isRoot = false)
-    //{
-    //    this.path = path ?? throw new ArgumentNullException(nameof(path));
-
-    //    if (isRoot)
-    //        AnalyzeAsRoot();
-    //    else
-    //        AnalyzeAsNormal();
-    //}
-
     private DoxDirectory()
     {
     }
